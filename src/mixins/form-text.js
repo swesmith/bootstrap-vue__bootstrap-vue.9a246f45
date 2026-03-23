@@ -107,9 +107,7 @@ export const formTextMixin = extend({
         // Clear any pending debounce timeout, as we are overwriting the user input
         this.clearDebounce()
         // Update the local values
-        this.localValue = stringifyValue
-        this.vModelValue = modifiedValue
-      }
+              }
     }
   },
   created() {
