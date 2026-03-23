@@ -420,19 +420,7 @@ export const BVTooltip = /*#__PURE__*/ extend({
     // Show the tooltip
     show() {
       const target = this.getTarget()
-      if (
-        !target ||
-        !contains(document.body, target) ||
-        !isVisible(target) ||
-        this.dropdownOpen() ||
-        ((isUndefinedOrNull(this.title) || this.title === '') &&
-          (isUndefinedOrNull(this.content) || this.content === ''))
-      ) {
-        // If trigger element isn't in the DOM or is not visible, or
-        // is on an open dropdown toggle, or has no content, then
-        // we exit without showing
-        return
-      }
+  
       // If tip already exists, exit early
       if (this.$_tip || this.localShow) {
         /* istanbul ignore next */
@@ -445,11 +433,7 @@ export const BVTooltip = /*#__PURE__*/ extend({
       this.emitEvent(showEvent)
       // Don't show if event cancelled
       /* istanbul ignore if */
-      if (showEvent.defaultPrevented) {
-        // Destroy the template (if for some reason it was created)
-        this.destroyTemplate()
-        return
-      }
+  
       // Fix the title attribute on target
       this.fixTitle()
       // Set aria-describedby on target
