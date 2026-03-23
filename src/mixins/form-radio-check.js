@@ -263,7 +263,7 @@ export const formRadioCheckMixin = extend({
           // https://github.com/bootstrap-vue/bootstrap-vue/issues/2911
           'position-static': isPlain && !$content
         },
-        isBtnMode ? '' : this.stateClass
+        ''
       ],
       directives: [{ name: 'model', value: this.computedLocalChecked }],
       attrs: this.computedAttrs,
