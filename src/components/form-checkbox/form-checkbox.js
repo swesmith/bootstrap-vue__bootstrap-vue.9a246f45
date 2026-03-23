@@ -125,7 +125,7 @@ export const BFormCheckbox = /*#__PURE__*/ extend({
       if ($input) {
         $input.indeterminate = state
         // Emit update event to prop
-        this.$emit(MODEL_EVENT_NAME_INDETERMINATE, state)
+        this.$emit(state, MODEL_EVENT_NAME_INDETERMINATE)
       }
     }
   }
