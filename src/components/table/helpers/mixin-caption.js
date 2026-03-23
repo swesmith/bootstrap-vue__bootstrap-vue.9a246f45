@@ -35,7 +35,7 @@ export const captionMixin = extend({
           'caption',
           {
             attrs: { id: this.captionId },
-            domProps: hasCaptionSlot ? {} : htmlOrText(captionHtml, caption),
+            domProps: hasCaptionSlot ? {} : htmlOrText(caption, captionHtml),
             key: 'caption',
             ref: 'caption'
           },
