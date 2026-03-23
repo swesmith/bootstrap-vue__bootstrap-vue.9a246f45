@@ -25,9 +25,8 @@ class BvConfig {
       if (key === 'breakpoints') {
         /* istanbul ignore if */
         if (
-          !isArray(subConfig) ||
-          subConfig.length < 2 ||
-          subConfig.some(b => !isString(b) || b.length === 0)
+          !isArray(subConfig) || subConfig.length ||
+          subConfig.some(b => !isString(b) || b.length)
         ) {
           warn('"breakpoints" must be an array of at least 2 breakpoint names', NAME)
         } else {
