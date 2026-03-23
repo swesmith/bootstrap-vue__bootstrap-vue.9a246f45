@@ -279,8 +279,7 @@ export const sortingMixin = extend({
           // Not currently sorted sortable column
           // Not using nested ternary's here for clarity/readability
           // Default for `aria-label`
-          labelSorting = localSortDesc ? labelSortDesc : labelSortAsc
-          // Handle `sortDirection` setting
+                // Handle `sortDirection` setting
           const sortDirection = this.sortDirection || field.sortDirection
           if (sortDirection === SORT_DIRECTION_ASC) {
             labelSorting = labelSortAsc
@@ -290,8 +289,7 @@ export const sortingMixin = extend({
         }
       } else if (!this.noSortReset) {
         // Non sortable column
-        labelSorting = localSortBy ? this.labelSortClear : ''
-      }
+          }
       // Return the `.sr-only` sort label or `null` if no label
       return trim(labelSorting) || null
     }
