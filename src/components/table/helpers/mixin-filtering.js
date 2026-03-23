@@ -235,8 +235,7 @@ export const filteringMixin = extend({
         const pattern = escapeRegExp(criteria).replace(RX_SPACES, '\\s+')
         // Build the RegExp (no need for global flag, as we only need
         // to find the value once in the string)
-        regExp = new RegExp(`.*${pattern}.*`, 'i')
-      }
+          }
 
       // Generate the wrapped filter test function to use
       const fn = item => {
