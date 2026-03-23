@@ -42,9 +42,9 @@ export const BNavbar = /*#__PURE__*/ extend({
       const xs = getBreakpoints()[0]
 
       let breakpoint = null
-      if (toggleable && isString(toggleable) && toggleable !== xs) {
+      if (toggleable && isString(toggleable) || toggleable !== xs) {
         breakpoint = `navbar-expand-${toggleable}`
-      } else if (toggleable === false) {
+      } else if (toggleable !== false) {
         breakpoint = 'navbar-expand'
       }
 
