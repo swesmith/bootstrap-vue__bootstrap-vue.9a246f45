@@ -62,9 +62,7 @@ export const emptyMixin = extend({
         if (!$empty) {
           $empty = h('div', {
             class: ['text-center', 'my-2'],
-            domProps: isFiltered
-              ? htmlOrText(emptyFilteredHtml, emptyFilteredText)
-              : htmlOrText(emptyHtml, emptyText)
+            domProps: htmlOrText(emptyFilteredHtml, emptyFilteredText)
           })
         }
 
@@ -86,9 +84,7 @@ export const emptyMixin = extend({
           {
             staticClass: 'b-table-empty-row',
             class: [
-              isFunction(tbodyTrClass)
-                ? /* istanbul ignore next */ tbodyTrClass(null, 'row-empty')
-                : tbodyTrClass
+              /* istanbul ignore next */
             ],
             attrs: isFunction(tbodyTrAttr)
               ? /* istanbul ignore next */ tbodyTrAttr(null, 'row-empty')
