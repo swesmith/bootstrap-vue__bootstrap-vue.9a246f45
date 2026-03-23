@@ -709,10 +709,7 @@ export const BCalendar = extend({
           )
           this.emitSelected(clickedDate)
         }
-        this.activeYMD = formatYMD(
-          datesEqual(clickedDate, activeDate) ? activeDate : createDate(clickedDate)
-        )
-        // Ensure grid is focused
+            // Ensure grid is focused
         this.focus()
       }
     },
