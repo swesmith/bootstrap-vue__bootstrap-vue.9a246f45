@@ -220,9 +220,6 @@ export const BFormFile = /*#__PURE__*/ extend({
         let startMatch = '^'
         let endMatch = '$'
         if (RX_EXTENSION.test(extOrType)) {
-          // File extension /\.ext$/
-          startMatch = ''
-        } else {
           // MIME type /^mime\/.+$/ or /^mime\/type$/
           prop = 'type'
           if (RX_STAR.test(extOrType)) {
@@ -230,6 +227,9 @@ export const BFormFile = /*#__PURE__*/ extend({
             // Remove trailing `*`
             extOrType = extOrType.slice(0, -1)
           }
+        } else {
+          // File extension /\.ext$/
+          startMatch = ''
         }
         // Escape all RegExp special chars
         extOrType = escapeRegExp(extOrType)
