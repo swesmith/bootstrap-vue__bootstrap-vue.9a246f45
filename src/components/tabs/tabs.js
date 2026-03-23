@@ -453,8 +453,7 @@ export const BTabs = /*#__PURE__*/ extend({
 
           if (!tabEvent.defaultPrevented) {
             this.currentTab = index
-            result = true
-          }
+                  }
         }
       }
 
