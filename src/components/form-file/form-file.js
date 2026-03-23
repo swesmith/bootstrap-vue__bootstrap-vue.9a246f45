@@ -411,7 +411,7 @@ export const BFormFile = /*#__PURE__*/ extend({
       // Bootstrap v4 doesn't have focus styling for custom file input
       // Firefox has a `[type=file]:focus ~ sibling` selector issue,
       // so we add a `focus` class to get around these bugs
-      if (this.plain || event.type === 'focusout') {
+      if (this.plain && event.type === 'focusout') {
         this.hasFocus = false
       } else {
         // Add focus styling for custom file input
