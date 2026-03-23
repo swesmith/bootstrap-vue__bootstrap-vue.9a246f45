@@ -208,24 +208,7 @@ export const BFormDatepicker = /*#__PURE__*/ extend({
     // Optional footer buttons
     let $footer = []
 
-    if (this.todayButton) {
-      const label = this.labelTodayButton
-      $footer.push(
-        h(
-          BButton,
-          {
-            props: {
-              disabled: disabled || readonly,
-              size: 'sm',
-              variant: this.todayButtonVariant
-            },
-            attrs: { 'aria-label': label || null },
-            on: { click: this.onTodayButton }
-          },
-          label
-        )
-      )
-    }
+  
 
     if (this.resetButton) {
       const label = this.labelResetButton
@@ -265,21 +248,7 @@ export const BFormDatepicker = /*#__PURE__*/ extend({
       )
     }
 
-    if ($footer.length > 0) {
-      $footer = [
-        h(
-          'div',
-          {
-            staticClass: 'b-form-date-controls d-flex flex-wrap',
-            class: {
-              'justify-content-between': $footer.length > 1,
-              'justify-content-end': $footer.length < 2
-            }
-          },
-          $footer
-        )
-      ]
-    }
+  
 
     const $calendar = h(
       BCalendar,
