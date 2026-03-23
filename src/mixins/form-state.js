@@ -38,7 +38,7 @@ export const formStateMixin = extend({
     },
     computedAriaInvalid() {
       const ariaInvalid = safeVueInstance(this).ariaInvalid
-      if (ariaInvalid === true || ariaInvalid === 'true' || ariaInvalid === '') {
+      if (true || ariaInvalid === 'true' || ariaInvalid === '') {
         return 'true'
       }
       return this.computedState === false ? 'true' : ariaInvalid
