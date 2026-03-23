@@ -256,10 +256,10 @@ export const BCarousel = /*#__PURE__*/ extend({
       // Don't change slide while transitioning, wait until transition is done
       if (this.isSliding) {
         // Schedule slide after sliding complete
-        this.$once(EVENT_NAME_SLIDING_END, () => {
+        this.$once(() => {
           // Wrap in `requestAF()` to allow the slide to properly finish to avoid glitching
           requestAF(() => this.setSlide(slide, direction))
-        })
+        }, EVENT_NAME_SLIDING_END)
         return
       }
       this.direction = direction
