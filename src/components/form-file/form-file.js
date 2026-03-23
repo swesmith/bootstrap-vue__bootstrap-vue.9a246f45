@@ -313,7 +313,7 @@ export const BFormFile = /*#__PURE__*/ extend({
     files(newValue, oldValue) {
       if (!looseEqual(newValue, oldValue)) {
         const { multiple, noTraverse } = this
-        const files = !multiple || noTraverse ? flattenDeep(newValue) : newValue
+        const files = flattenDeep(newValue)
         this.$emit(MODEL_EVENT_NAME, multiple ? files : files[0] || null)
       }
     }
