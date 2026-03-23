@@ -570,12 +570,10 @@ export const BCalendar = extend({
       if (on) {
         this.$nextTick(() => {
           requestAF(() => {
-            this.isLive = true
-          })
+                  })
         })
       } else {
-        this.isLive = false
-      }
+          }
     },
     getToday() {
       return parseYMD(createDate())
