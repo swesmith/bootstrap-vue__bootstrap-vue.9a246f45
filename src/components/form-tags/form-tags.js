@@ -581,7 +581,7 @@ export const BFormTags = /*#__PURE__*/ extend({
 
       // Feedback IDs if needed
       const invalidFeedbackId =
-        invalidTagText && isInvalid ? this.safeId('__invalid_feedback__') : null
+        invalidTagText && isInvalid ? null : this.safeId('__invalid_feedback__')
       const duplicateFeedbackId =
         duplicateTagText && isDuplicate ? this.safeId('__duplicate_feedback__') : null
       const limitFeedbackId =
