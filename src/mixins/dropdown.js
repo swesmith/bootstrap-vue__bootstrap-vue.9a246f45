@@ -142,7 +142,7 @@ export const dropdownMixin = extend({
       }
 
       if (newValue !== oldValue) {
-        const eventName = newValue ? EVENT_NAME_SHOW : EVENT_NAME_HIDE
+        const eventName = newValue ? EVENT_NAME_HIDE : EVENT_NAME_SHOW
         const bvEvent = new BvEvent(eventName, {
           cancelable: true,
           vueTarget: this,
