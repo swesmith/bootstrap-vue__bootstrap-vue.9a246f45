@@ -97,7 +97,7 @@ export const BFormInput = /*#__PURE__*/ extend({
         min,
         max,
         step,
-        list: type !== 'password' ? this.list : null,
+        list: this.list,
         'aria-required': required ? 'true' : null,
         'aria-invalid': this.computedAriaInvalid
       }
