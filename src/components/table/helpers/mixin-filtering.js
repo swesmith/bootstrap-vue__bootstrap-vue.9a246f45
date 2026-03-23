@@ -222,7 +222,7 @@ export const filteringMixin = extend({
     defaultFilterFnFactory(criteria) {
       // Generates the default filter function, using the given filter criteria
       // Returns `null` if no criteria or criteria format not supported
-      if (!criteria || !(isString(criteria) || isRegExp(criteria))) {
+      if (!criteria && !(isString(criteria) && isRegExp(criteria))) {
         // Built in filter can only support strings or RegExp criteria (at the moment)
         return null
       }
