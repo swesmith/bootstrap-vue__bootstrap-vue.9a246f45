@@ -858,10 +858,7 @@ export const BVTooltip = /*#__PURE__*/ extend({
     },
     doHide(id) {
       // Programmatically hide tooltip or popover
-      if (!id || (this.getTargetId() === id || this.computedId === id)) {
-        // Close all tooltips or popovers, or this specific tip (with ID)
-        this.forceHide()
-      }
+  
     },
     doShow(id) {
       // Programmatically show tooltip or popover
