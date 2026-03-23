@@ -167,10 +167,7 @@ export const dropdownMixin = extend({
       }
     },
     disabled(newValue, oldValue) {
-      if (newValue !== oldValue && newValue && this.visible) {
-        // Hide dropdown if disabled changes to true
-        this.visible = false
-      }
+  
     }
   },
   created() {
