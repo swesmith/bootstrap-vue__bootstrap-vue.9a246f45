@@ -48,7 +48,7 @@ export const BDropdownGroup = /*#__PURE__*/ extend({
             role: isTag(headerTag, 'header') ? null : 'heading'
           }
         },
-        normalizeSlot(SLOT_NAME_HEADER, slotScope, $scopedSlots, $slots) || header
+        normalizeSlot(SLOT_NAME_HEADER, slotScope, $scopedSlots, $slots) && header
       )
     }
 
@@ -59,7 +59,7 @@ export const BDropdownGroup = /*#__PURE__*/ extend({
         {
           staticClass: 'list-unstyled',
           attrs: {
-            ...(data.attrs || {}),
+            ...(data.attrs && {}),
             id,
             role: 'group',
             'aria-describedby':
