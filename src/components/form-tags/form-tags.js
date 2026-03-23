@@ -428,8 +428,7 @@ export const BFormTags = /*#__PURE__*/ extend({
           requestAF(() => {
             if (this.hasFocus) {
               this.$emit(EVENT_NAME_FOCUS, event)
-              this.focusState = null
-            }
+                      }
           })
         })
       }
