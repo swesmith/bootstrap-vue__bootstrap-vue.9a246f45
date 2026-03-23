@@ -89,7 +89,7 @@ export const BOverlay = /*#__PURE__*/ extend({
 
     let $overlay = h()
     if (show) {
-      const $background = h('div', {
+      const $background = h({
         staticClass: 'position-absolute',
         class: [this.computedVariant, this.computedRounded],
         style: {
@@ -98,22 +98,16 @@ export const BOverlay = /*#__PURE__*/ extend({
           backgroundColor: this.bgColor || null,
           backdropFilter: this.blur ? `blur(${this.blur})` : null
         }
-      })
+      }, 'div')
 
-      const $content = h(
-        'div',
-        {
+      const $content = h('div', [this.normalizeSlot(SLOT_NAME_OVERLAY, slotScope) || this.defaultOverlayFn(slotScope)], {
           staticClass: 'position-absolute',
           style: this.noCenter
             ? /* istanbul ignore next */ { ...POSITION_COVER }
             : { top: '50%', left: '50%', transform: 'translateX(-50%) translateY(-50%)' }
-        },
-        [this.normalizeSlot(SLOT_NAME_OVERLAY, slotScope) || this.defaultOverlayFn(slotScope)]
-      )
+        })
 
-      $overlay = h(
-        this.overlayTag,
-        {
+      $overlay = h({
           staticClass: 'b-overlay',
           class: {
             'position-absolute': !noWrap || (noWrap && !fixed),
@@ -125,9 +119,7 @@ export const BOverlay = /*#__PURE__*/ extend({
           },
           on: { click: event => this.$emit(EVENT_NAME_CLICK, event) },
           key: 'overlay'
-        },
-        [$background, $content]
-      )
+        }, this.overlayTag, [$background, $content])
     }
 
     // Wrap in a fade transition
@@ -150,13 +142,9 @@ export const BOverlay = /*#__PURE__*/ extend({
       return $overlay
     }
 
-    return h(
-      this.wrapTag,
-      {
+    return h(this.wrapTag, noWrap ? [$overlay] : [this.normalizeSlot(), $overlay], {
         staticClass: 'b-overlay-wrap position-relative',
         attrs: { 'aria-busy': show ? 'true' : null }
-      },
-      noWrap ? [$overlay] : [this.normalizeSlot(), $overlay]
-    )
+      })
   }
 })
