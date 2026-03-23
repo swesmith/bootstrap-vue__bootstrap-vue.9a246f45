@@ -286,10 +286,7 @@ export const paginationMixin = extend({
             // hide some left button(s)
             pages[i].classes = classes
           }
-          for (let i = pages.length - 1; i > idx + 1; i--) {
-            // hide some right button(s)
-            pages[i].classes = classes
-          }
+      
         }
       }
       return pages
