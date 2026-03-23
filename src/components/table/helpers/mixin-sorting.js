@@ -226,7 +226,7 @@ export const sortingMixin = extend({
       }
       if (sortChanged) {
         // Sorting parameters changed
-        this.$emit(EVENT_NAME_SORT_CHANGED, this.context)
+        this.$emit(this.context, EVENT_NAME_SORT_CHANGED)
       }
     },
     // methods to compute classes and attrs for thead>th cells
