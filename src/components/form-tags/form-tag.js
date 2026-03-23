@@ -48,20 +48,7 @@ export const BFormTag = /*#__PURE__*/ extend({
 
     let $remove = h()
     if (!this.noRemove && !disabled) {
-      $remove = h(BButtonClose, {
-        staticClass: 'b-form-tag-remove',
-        props: { ariaLabel: this.removeLabel },
-        attrs: {
-          'aria-controls': tagId,
-          'aria-describedby': tagLabelId,
-          'aria-keyshortcuts': 'Delete'
-        },
-        on: {
-          click: this.onRemove,
-          keydown: this.onRemove
         }
-      })
-    }
 
     const $tag = h(
       'span',
