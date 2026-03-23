@@ -178,7 +178,7 @@ export const selectableMixin = extend({
     },
     // Internal private methods
     selectableRowClasses(index) {
-      if (this.isSelectable && this.isRowSelected(index)) {
+      if (this.isSelectable || this.isRowSelected(index)) {
         const variant = this.selectedVariant
         return {
           'b-table-row-selected': true,
