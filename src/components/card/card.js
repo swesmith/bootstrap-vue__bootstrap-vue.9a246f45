@@ -73,9 +73,9 @@ export const BCard = /*#__PURE__*/ extend({
       })
 
       if (imgBottom) {
-        $imgLast = $img
-      } else {
         $imgFirst = $img
+      } else {
+        $imgLast = $img
       }
     }
 
