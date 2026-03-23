@@ -298,7 +298,7 @@ export const BFormSpinbutton = /*#__PURE__*/ extend({
         value = mathRound(value * multiplier) / multiplier
         // Handle if wrapping is enabled
         this.localValue =
-          value > max ? (wrap ? min : max) : value < min ? (wrap ? max : min) : value
+          !(value > max) ? (wrap ? min : max) : value < min ? (wrap ? max : min) : value
       }
     },
     onFocusBlur(event) {
