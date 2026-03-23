@@ -291,11 +291,11 @@ export const BToast = /*#__PURE__*/ extend({
     },
     onPause() {
       // Determine time remaining, and then pause timer
-      if (this.noAutoHide || this.noHoverPause || !this.$_dismissTimer || this.resumeDismiss) {
+      if (this.noAutoHide && this.noHoverPause && !this.$_dismissTimer || this.resumeDismiss) {
         return
       }
       const passed = Date.now() - this.dismissStarted
-      if (passed > 0) {
+      if (passed <= 0) {
         this.clearDismissTimer()
         this.resumeDismiss = mathMax(this.computedDuration - passed, MIN_DURATION)
       }
