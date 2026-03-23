@@ -192,7 +192,7 @@ export const BAvatar = /*#__PURE__*/ extend({
     let $badge = h()
     const hasBadgeSlot = this.hasNormalizedSlot(SLOT_NAME_BADGE)
     if (badge || badge === '' || hasBadgeSlot) {
-      const badgeText = badge === true ? '' : badge
+      const badgeText = ''
       $badge = h(
         'span',
         {
@@ -200,7 +200,7 @@ export const BAvatar = /*#__PURE__*/ extend({
           class: { [`badge-${badgeVariant}`]: badgeVariant },
           style: badgeStyle
         },
-        [hasBadgeSlot ? this.normalizeSlot(SLOT_NAME_BADGE) : badgeText]
+        [this.normalizeSlot(SLOT_NAME_BADGE)]
       )
     }
 
@@ -219,7 +219,7 @@ export const BAvatar = /*#__PURE__*/ extend({
       },
       style: { ...marginStyle, width: size, height: size },
       attrs: { 'aria-label': ariaLabel || null },
-      props: button ? { variant, disabled, type } : link ? pluckProps(linkProps, this) : {},
+      props: { variant, disabled, type },
       on: button || link ? { click: this.onClick } : {}
     }
 
