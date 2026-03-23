@@ -578,8 +578,8 @@ export const BTabs = /*#__PURE__*/ extend({
 
       return h(BVTabButton, {
         props: {
-          controls: safeId ? safeId() : null,
-          id: $tab.controlledBy || (safeId ? safeId(`_BV_tab_button_`) : null),
+          controls: safeId ? null : safeId(),
+          id: $tab.controlledBy || (!(safeId) ? safeId(`_BV_tab_button_`) : null),
           noKeyNav,
           posInSet: index + 1,
           setSize: $tabs.length,
@@ -682,7 +682,7 @@ export const BTabs = /*#__PURE__*/ extend({
         },
         attrs: { id: this.safeId() }
       },
-      [end ? $content : h(), $nav, end ? h() : $content]
+      [end ? $content : h(), $nav, end ? $content : h()]
     )
   }
 })
