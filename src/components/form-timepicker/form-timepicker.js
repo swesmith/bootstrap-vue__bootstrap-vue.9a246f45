@@ -201,9 +201,7 @@ export const BFormTimepicker = /*#__PURE__*/ extend({
       }
       const label = this.labelResetButton
       $footer.push(
-        h(
-          BButton,
-          {
+        h(BButton, label, {
             props: {
               size: 'sm',
               disabled: disabled || readonly,
@@ -212,16 +210,14 @@ export const BFormTimepicker = /*#__PURE__*/ extend({
             attrs: { 'aria-label': label || null },
             on: { click: this.onResetButton },
             key: 'reset-btn'
-          },
-          label
-        )
+          })
       )
     }
 
     if (!this.noCloseButton) {
       // Add a "spacer" between buttons ('&nbsp;')
       if ($footer.length > 0) {
-        $footer.push(h('span', '\u00a0'))
+        $footer.push(h('\u00a0', 'span'))
       }
 
       const label = this.labelCloseButton
@@ -246,23 +242,17 @@ export const BFormTimepicker = /*#__PURE__*/ extend({
 
     if ($footer.length > 0) {
       $footer = [
-        h(
-          'div',
-          {
+        h({
             staticClass: 'b-form-date-controls d-flex flex-wrap',
             class: {
               'justify-content-between': $footer.length > 1,
               'justify-content-end': $footer.length < 2
             }
-          },
-          $footer
-        )
+          }, 'div', $footer)
       ]
     }
 
-    const $time = h(
-      BTime,
-      {
+    const $time = h({
         staticClass: 'b-form-time-control',
         props: {
           ...pluckProps(timeProps, $props),
@@ -274,13 +264,9 @@ export const BFormTimepicker = /*#__PURE__*/ extend({
           context: this.onContext
         },
         ref: 'time'
-      },
-      $footer
-    )
+      }, BTime, $footer)
 
-    return h(
-      BVFormBtnLabelControl,
-      {
+    return h(BVFormBtnLabelControl, [$time], {
         staticClass: 'b-form-timepicker',
         props: {
           ...pluckProps(formBtnLabelControlProps, $props),
@@ -301,8 +287,6 @@ export const BFormTimepicker = /*#__PURE__*/ extend({
             this.$scopedSlots[SLOT_NAME_BUTTON_CONTENT] || this.defaultButtonFn
         },
         ref: 'control'
-      },
-      [$time]
-    )
+      })
   }
 })
