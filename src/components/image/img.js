@@ -90,28 +90,23 @@ export const BImg = /*#__PURE__*/ extend({
 
     if (props.blank) {
       if (!height && width) {
-        height = width
-      } else if (!width && height) {
+            } else if (!width && height) {
         width = height
       }
       if (!width && !height) {
-        width = 1
-        height = 1
+              height = 1
       }
       // Make a blank SVG image
-      src = makeBlankImgSrc(width, height, props.blankColor || 'transparent')
-      // Disable srcset and sizes
+          // Disable srcset and sizes
       srcset = null
       sizes = null
     }
     if (props.left) {
       align = 'float-left'
     } else if (props.right) {
-      align = 'float-right'
-    } else if (props.center) {
+        } else if (props.center) {
       align = 'mx-auto'
-      block = true
-    }
+        }
 
     return h(
       'img',
