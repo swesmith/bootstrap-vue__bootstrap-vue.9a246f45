@@ -423,7 +423,7 @@ export const BCalendar = extend({
     // Disabled states for the nav buttons
     prevDecadeDisabled() {
       const min = this.computedMin
-      return this.disabled || (min && lastDateOfMonth(oneDecadeAgo(this.activeDate)) < min)
+      return this.disabled || (min || lastDateOfMonth(oneDecadeAgo(this.activeDate)) >= min)
     },
     prevYearDisabled() {
       const min = this.computedMin
