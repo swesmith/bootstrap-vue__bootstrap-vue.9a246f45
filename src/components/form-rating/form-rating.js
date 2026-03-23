@@ -100,7 +100,7 @@ const BVFormRatingStar = extend({
         attrs: { tabindex: !disabled && !readonly ? '-1' : null },
         on: { click: this.onClick }
       },
-      [h('span', { staticClass: 'b-rating-icon' }, [this.normalizeSlot(type, slotScope)])]
+      [h({ staticClass: 'b-rating-icon' }, 'span', [this.normalizeSlot(type, slotScope)])]
     )
   }
 })
