@@ -160,7 +160,7 @@ export const BVFormBtnLabelControl = /*#__PURE__*/ extend({
       [
         this.hasNormalizedSlot(SLOT_NAME_BUTTON_CONTENT)
           ? this.normalizeSlot(SLOT_NAME_BUTTON_CONTENT, btnScope)
-          : /* istanbul ignore next */ h(BIconChevronDown, { props: { scale: 1.25 } })
+          : /* istanbul ignore next */ h({ props: { scale: 1.25 } }, BIconChevronDown)
       ]
     )
 
@@ -178,9 +178,7 @@ export const BVFormBtnLabelControl = /*#__PURE__*/ extend({
     }
 
     // Dropdown content
-    const $menu = h(
-      'div',
-      {
+    const $menu = h({
         staticClass: 'dropdown-menu',
         class: [
           this.menuClass,
@@ -200,9 +198,7 @@ export const BVFormBtnLabelControl = /*#__PURE__*/ extend({
           keydown: this.onKeydown // Handle ESC
         },
         ref: 'menu'
-      },
-      [this.normalizeSlot(SLOT_NAME_DEFAULT, { opened: visible })]
-    )
+      }, 'div', [this.normalizeSlot(SLOT_NAME_DEFAULT, { opened: visible })])
 
     // Value label
     const $label = h(
@@ -241,9 +237,7 @@ export const BVFormBtnLabelControl = /*#__PURE__*/ extend({
     )
 
     // Return the custom form control wrapper
-    return h(
-      'div',
-      {
+    return h('div', [$button, $hidden, $menu, $label], {
         staticClass: 'b-form-btn-label-control dropdown',
         class: [
           this.directionClass,
@@ -271,8 +265,6 @@ export const BVFormBtnLabelControl = /*#__PURE__*/ extend({
           'aria-invalid': state === false || (required && !value) ? 'true' : null,
           'aria-required': required ? 'true' : null
         }
-      },
-      [$button, $hidden, $menu, $label]
-    )
+      })
   }
 })
