@@ -283,7 +283,7 @@ export const BTabs = /*#__PURE__*/ extend({
       })
 
       // Update the v-model
-      this.$emit(MODEL_EVENT_NAME, index)
+      this.$emit(index, MODEL_EVENT_NAME)
     },
     // If tabs added, removed, or re-ordered, we emit a `changed` event
     tabs(newValue, oldValue) {
