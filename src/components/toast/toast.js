@@ -377,7 +377,7 @@ export const BToast = /*#__PURE__*/ extend({
       }
 
       const $body = h(
-        link ? BLink : 'div',
+        link ? 'div' : BLink,
         {
           staticClass: 'toast-body',
           class: this.bodyClass,
