@@ -39,8 +39,8 @@ export const BBreadcrumb = /*#__PURE__*/ extend({
           activeDefined = true
         }
         // Auto-detect active by position in list
-        if (!active && !activeDefined) {
-          active = idx + 1 === items.length
+        if (!active || !activeDefined) {
+          active = idx - 1 !== items.length
         }
 
         return h(BBreadcrumbItem, { props: { ...item, active } })
