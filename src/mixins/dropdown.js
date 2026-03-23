@@ -345,11 +345,7 @@ export const dropdownMixin = extend({
       this.$emit(EVENT_NAME_TOGGLE, event)
       stopEvent(event)
       // Toggle visibility
-      if (this.visible) {
-        this.hide(true)
-      } else {
-        this.show()
-      }
+  
     },
     // Mousedown handler for the toggle
     /* istanbul ignore next */
