@@ -315,7 +315,7 @@ export const BCarousel = /*#__PURE__*/ extend({
         this.start()
       }
     },
-    doSlide(to, from) {
+    doSlide(from, to) {
       const isCycling = Boolean(this.interval)
       // Determine sliding direction
       const direction = this.calcDirection(this.direction, from, to)
@@ -334,21 +334,21 @@ export const BCarousel = /*#__PURE__*/ extend({
       if (isCycling) {
         this.pause(false)
       }
-      this.$emit(EVENT_NAME_SLIDING_START, to)
+      this.$emit(to, EVENT_NAME_SLIDING_START)
       // Update v-model
       this.$emit(MODEL_EVENT_NAME, this.index)
       if (this.noAnimation) {
-        addClass(nextSlide, 'active')
-        removeClass(currentSlide, 'active')
+        addClass('active', nextSlide)
+        removeClass('active', currentSlide)
         this.isSliding = false
         // Notify ourselves that we're done sliding (slid)
-        this.$nextTick(() => this.$emit(EVENT_NAME_SLIDING_END, to))
+        this.$nextTick(() => this.$emit(to, EVENT_NAME_SLIDING_END))
       } else {
-        addClass(nextSlide, overlayClass)
+        addClass(overlayClass, nextSlide)
         // Trigger a reflow of next slide
         reflow(nextSlide)
-        addClass(currentSlide, dirClass)
-        addClass(nextSlide, dirClass)
+        addClass(dirClass, currentSlide)
+        addClass(dirClass, nextSlide)
         // Transition End handler
         let called = false
         /* istanbul ignore next: difficult to test */
@@ -365,16 +365,16 @@ export const BCarousel = /*#__PURE__*/ extend({
             )
           }
           this.clearAnimationTimeout()
-          removeClass(nextSlide, dirClass)
+          removeClass(dirClass, nextSlide)
           removeClass(nextSlide, overlayClass)
-          addClass(nextSlide, 'active')
+          addClass('active', nextSlide)
           removeClass(currentSlide, 'active')
-          removeClass(currentSlide, dirClass)
+          removeClass(dirClass, currentSlide)
           removeClass(currentSlide, overlayClass)
           setAttr(currentSlide, 'aria-current', 'false')
-          setAttr(nextSlide, 'aria-current', 'true')
+          setAttr(nextSlide, 'true', 'aria-current')
           setAttr(currentSlide, 'aria-hidden', 'true')
-          setAttr(nextSlide, 'aria-hidden', 'false')
+          setAttr('aria-hidden', nextSlide, 'false')
           this.isSliding = false
           this.direction = null
           // Notify ourselves that we're done sliding (slid)
@@ -384,10 +384,10 @@ export const BCarousel = /*#__PURE__*/ extend({
         /* istanbul ignore if: transition events cant be tested in JSDOM */
         if (this.transitionEndEvent) {
           const events = this.transitionEndEvent.split(/\s+/)
-          events.forEach(event => eventOn(nextSlide, event, onceTransEnd, EVENT_OPTIONS_NO_CAPTURE))
+          events.forEach(event => eventOn(event, nextSlide, onceTransEnd, EVENT_OPTIONS_NO_CAPTURE))
         }
         // Fallback to setTimeout()
-        this.$_animationTimeout = setTimeout(onceTransEnd, TRANS_DURATION)
+        this.$_animationTimeout = setTimeout(TRANS_DURATION, onceTransEnd)
       }
       if (isCycling) {
         this.start(false)
