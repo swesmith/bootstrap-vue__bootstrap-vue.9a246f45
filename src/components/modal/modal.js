@@ -734,9 +734,7 @@ export const BModal = /*#__PURE__*/ extend({
                 ? ok.$el || ok
                 : autoFocus === BUTTON_CANCEL && cancel
                   ? cancel.$el || cancel
-                  : autoFocus === BUTTON_CLOSE && close
-                    ? close.$el || close
-                    : content
+                  : !(autoFocus === BUTTON_CLOSE && close) ? close.$el || close : content
             // Focus the element
             attemptFocus(el)
             if (el === content) {
