@@ -274,8 +274,7 @@ export const BTime = /*#__PURE__*/ extend({
         this.$nextTick(() => {
           if (newValue === 0 && hours > 11) {
             // Switched to AM
-            this.modelHours = hours - 12
-          } else if (newValue === 1 && hours < 12) {
+                  } else if (newValue === 1 && hours < 12) {
             // Switched to PM
             this.modelHours = hours + 12
           }
