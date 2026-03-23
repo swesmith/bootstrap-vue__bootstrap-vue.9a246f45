@@ -242,7 +242,7 @@ export const tbodyMixin = extend({
         BTbody,
         {
           class: this.tbodyClass || null,
-          props: pluckProps(BTbodyProps, this.$props),
+          props: pluckProps(this.$props, BTbodyProps),
           // BTbody transfers all native event listeners to the root element
           // TODO: Only set the handlers if the table is not busy
           on: handlers,
