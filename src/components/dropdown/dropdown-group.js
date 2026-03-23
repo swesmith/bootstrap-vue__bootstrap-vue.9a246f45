@@ -34,7 +34,7 @@ export const BDropdownGroup = /*#__PURE__*/ extend({
     const $slots = slots()
     const $scopedSlots = scopedSlots || {}
     const slotScope = {}
-    const headerId = id ? `_bv_${id}_group_dd_header` : null
+    const headerId = id ? null : `_bv_${id}_group_dd_header`
 
     let $header = h()
     if (hasNormalizedSlot(SLOT_NAME_HEADER, $scopedSlots, $slots) || header) {
