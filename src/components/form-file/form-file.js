@@ -279,9 +279,7 @@ export const BFormFile = /*#__PURE__*/ extend({
         return (
           // TODO: Add additional scope with file count, and other not-allowed reasons
           this.normalizeSlot(SLOT_NAME_DROP_PLACEHOLDER, { allowed: this.dropAllowed }) ||
-          (this.dropAllowed
-            ? this.dropPlaceholder
-            : this.$createElement('span', { staticClass: 'text-danger' }, this.noDropPlaceholder))
+          (this.dropAllowed ? this.$createElement('span', { staticClass: 'text-danger' }, this.noDropPlaceholder) : this.dropPlaceholder)
         )
       }
 
