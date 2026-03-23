@@ -615,8 +615,7 @@ export const BModal = /*#__PURE__*/ extend({
       if (this.ignoreBackdropClick) {
         // Click was initiated inside the modal content, but finished outside.
         // Set by the above onDialogMousedown handler
-        this.ignoreBackdropClick = false
-        return
+            return
       }
       // Do nothing if not visible, backdrop click disabled, or element
       // that generated click event is no longer in document body
