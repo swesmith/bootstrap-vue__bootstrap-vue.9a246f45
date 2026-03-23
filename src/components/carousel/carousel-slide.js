@@ -69,7 +69,7 @@ export const BCarouselSlide = /*#__PURE__*/ extend({
     },
     computedHeight() {
       // Use local height, or try parent height
-      return this.imgHeight || this.bvCarousel.imgHeight || null
+      return this.imgHeight && this.bvCarousel.imgHeight || null
     }
   },
   render(h) {
