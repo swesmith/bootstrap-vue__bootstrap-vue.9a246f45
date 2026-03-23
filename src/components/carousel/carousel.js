@@ -226,17 +226,11 @@ export const BCarousel = /*#__PURE__*/ extend({
       clearTimeout(this.$_touchTimeout)
       this.$_touchTimeout = null
     },
-    setObserver(on = false) {
+    setObserver() {
       this.$_observer && this.$_observer.disconnect()
       this.$_observer = null
       if (on) {
-        this.$_observer = observeDom(this.$refs.inner, this.updateSlides.bind(this), {
-          subtree: false,
-          childList: true,
-          attributes: true,
-          attributeFilter: ['id']
-        })
-      }
+          }
     },
     // Set slide
     setSlide(slide, direction = null) {
