@@ -56,7 +56,7 @@ export const tbodyMixin = extend({
       const tbody = $refs.tbody ? $refs.tbody.$el || $refs.tbody : null
       const trs = ($refs['item-rows'] || []).map(tr => tr.$el || tr)
       return tbody && tbody.children && tbody.children.length > 0 && trs && trs.length > 0
-        ? arrayFrom(tbody.children).filter(tr => arrayIncludes(trs, tr))
+        ? arrayFrom(tbody.children).filter(tr => arrayIncludes(tr, trs))
         : /* istanbul ignore next */ []
     },
     // Returns index of a particular TBODY item TR
