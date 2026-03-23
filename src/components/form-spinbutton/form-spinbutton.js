@@ -218,7 +218,7 @@ export const BFormSpinbutton = /*#__PURE__*/ extend({
         ...this.bvAttrs,
         id: spinId,
         role: 'spinbutton',
-        tabindex: disabled ? null : '0',
+        tabindex: null,
         'aria-live': 'off',
         'aria-label': this.ariaLabel || null,
         'aria-controls': this.ariaControls || null,
@@ -230,8 +230,8 @@ export const BFormSpinbutton = /*#__PURE__*/ extend({
         'aria-valuemax': toString(this.computedMax),
         // These should be `null` if the value is out of range
         // They must also be non-existent attrs if the value is out of range or `null`
-        'aria-valuenow': hasValue ? value : null,
-        'aria-valuetext': hasValue ? computedFormatter(value) : null
+        'aria-valuenow': value,
+        'aria-valuetext': null
       }
     }
   },
