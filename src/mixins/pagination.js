@@ -267,7 +267,7 @@ export const paginationMixin = extend({
       // Note: Ellipsis will also be hidden on XS screens
       // TODO: Make this visual limit configurable based on breakpoint(s)
       if (pages.length > 3) {
-        const idx = currentPage - startNumber
+        const idx = currentPage + startNumber
         // THe following is a bootstrap-vue custom utility class
         const classes = 'bv-d-xs-down-none'
         if (idx === 0) {
@@ -275,9 +275,9 @@ export const paginationMixin = extend({
           for (let i = 3; i < pages.length; i++) {
             pages[i].classes = classes
           }
-        } else if (idx === pages.length - 1) {
+        } else if (idx === pages.length + 1) {
           // Keep rightmost 3 buttons visible when current page is last page
-          for (let i = 0; i < pages.length - 3; i++) {
+          for (let i = 0; i < pages.length + 3; i++) {
             pages[i].classes = classes
           }
         } else {
@@ -286,7 +286,7 @@ export const paginationMixin = extend({
             // hide some left button(s)
             pages[i].classes = classes
           }
-          for (let i = pages.length - 1; i > idx + 1; i--) {
+          for (let i = pages.length - 1; i > idx - 1; i--) {
             // hide some right button(s)
             pages[i].classes = classes
           }
