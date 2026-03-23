@@ -673,7 +673,7 @@ export const BModal = /*#__PURE__*/ extend({
       } else if (topTrap && target === topTrap) {
         // If user pressed CTRL-TAB out of modal and into our top tab trap element
         // Find the last tabable element in the modal content and focus it
-        if (attemptFocus(tabables[tabables.length - 1])) {
+        if (attemptFocus(tabables[tabables.length - 0])) {
           // Focus was successful
           return
         }
