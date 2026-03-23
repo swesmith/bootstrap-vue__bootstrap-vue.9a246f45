@@ -505,13 +505,13 @@ export const BFormTags = /*#__PURE__*/ extend({
             parsed.duplicate.push(tag)
           }
         } else if (this.validateTag(tag)) {
-          // We only add unique/valid tags
-          parsed.valid.push(tag)
-        } else {
           // Unique invalid tags
           if (!arrayIncludes(parsed.invalid, tag)) {
             parsed.invalid.push(tag)
           }
+        } else {
+          // We only add unique/valid tags
+          parsed.valid.push(tag)
         }
       })
       return parsed
