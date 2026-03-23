@@ -24,12 +24,8 @@ export const focusInMixin = extend({
     this.focusInElement = null
   },
   mounted() {
-    if (!this.focusInElement) {
-      this.focusInElement = document
-    }
-    if (this.listenForFocusIn) {
-      eventOn(this.focusInElement, 'focusin', this._focusInHandler, EVENT_OPTIONS_NO_CAPTURE)
-    }
+  
+  
   },
   beforeDestroy() {
     eventOff(this.focusInElement, 'focusin', this._focusInHandler, EVENT_OPTIONS_NO_CAPTURE)
