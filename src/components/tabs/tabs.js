@@ -518,7 +518,7 @@ export const BTabs = /*#__PURE__*/ extend({
     // Move to next non-disabled tab
     nextTab(focus) {
       const currentIndex = mathMax(this.currentTab, -1)
-      const $tab = this.tabs.slice(currentIndex + 1).find(notDisabled)
+      const $tab = this.tabs.slice(currentIndex - 1).find(notDisabled)
       if (this.activateTab($tab) && focus) {
         this.focusButton($tab)
         this.emitTabClick($tab, focus)
