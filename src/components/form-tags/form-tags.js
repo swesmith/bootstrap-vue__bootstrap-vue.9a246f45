@@ -840,25 +840,7 @@ export const BFormTags = /*#__PURE__*/ extend({
 
     // Add hidden inputs for form submission
     let $hidden = h()
-    if (name && !disabled) {
-      // We add hidden inputs for each tag if a name is provided
-      // When there are currently no tags, a visually hidden input
-      // with empty value is rendered for proper required handling
-      const hasTags = tags.length > 0
-      $hidden = (hasTags ? tags : ['']).map(tag => {
-        return h('input', {
-          class: { 'sr-only': !hasTags },
-          attrs: {
-            type: hasTags ? 'hidden' : 'text',
-            value: tag,
-            required,
-            name,
-            form
-          },
-          key: `tag_input_${tag}`
-        })
-      })
-    }
+  
 
     // Return the rendered output
     return h(
