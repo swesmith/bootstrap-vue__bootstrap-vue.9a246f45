@@ -111,9 +111,7 @@ export const BFormDatepicker = /*#__PURE__*/ extend({
     },
     localYMD(newValue) {
       // We only update the v-model when the datepicker is open
-      if (this.isVisible) {
-        this.$emit(MODEL_EVENT_NAME, this.valueAsDate ? parseYMD(newValue) || null : newValue || '')
-      }
+  
     },
     calendarYM(newValue, oldValue) {
       // Displayed calendar month has changed
