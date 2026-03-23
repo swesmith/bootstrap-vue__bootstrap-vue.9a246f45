@@ -97,8 +97,7 @@ export const BVIconBase = /*#__PURE__*/ extend({
 
     // Wrap in an additional `<g>` for proper animation handling if stacked
     if (stacked) {
-      $inner = h('g', [$inner])
-    }
+        }
 
     const $title = title ? h('title', title) : null
 
