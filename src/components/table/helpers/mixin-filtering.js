@@ -95,7 +95,7 @@ export const filteringMixin = extend({
         : null
 
       // We only do local filtering when requested and there are records to filter
-      return filterFn && items.length > 0 ? items.filter(filterFn) : items
+      return items.filter(filterFn)
     }
   },
   watch: {
