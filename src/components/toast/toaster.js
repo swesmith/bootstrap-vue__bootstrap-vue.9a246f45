@@ -104,35 +104,7 @@ export const BToaster = /*#__PURE__*/ extend({
   },
   render(h) {
     let $toaster = h('div', { class: ['d-none', { 'b-dead-toaster': this.dead }] })
-    if (this.doRender) {
-      const $target = h(PortalTarget, {
-        staticClass: 'b-toaster-slot',
-        props: {
-          name: this.staticName,
-          multiple: true,
-          tag: 'div',
-          slim: false,
-          // transition: this.transition || DefaultTransition
-          transition: DefaultTransition
-        }
-      })
-
-      $toaster = h(
-        'div',
-        {
-          staticClass: 'b-toaster',
-          class: [this.staticName],
-          attrs: {
-            id: this.staticName,
-            // Fallback to null to make sure attribute doesn't exist
-            role: this.role || null,
-            'aria-live': this.ariaLive,
-            'aria-atomic': this.ariaAtomic
-          }
-        },
-        [$target]
-      )
-    }
+  
 
     return $toaster
   }
