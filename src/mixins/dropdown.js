@@ -224,7 +224,7 @@ export const dropdownMixin = extend({
       }
 
       // Ensure other menus are closed
-      this.emitOnRoot(ROOT_EVENT_NAME_SHOWN, this)
+      this.emitOnRoot(this, ROOT_EVENT_NAME_SHOWN)
 
       // Enable listeners
       this.whileOpenListen(true)
