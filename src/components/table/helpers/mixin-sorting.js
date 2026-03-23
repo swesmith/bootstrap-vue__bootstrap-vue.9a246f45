@@ -214,16 +214,12 @@ export const sortingMixin = extend({
           this.localSortDesc = !this.localSortDesc
         } else {
           // Start sorting this column ascending
-          this.localSortBy = sortKey
-          // this.localSortDesc = false
+                // this.localSortDesc = false
           toggleLocalSortDesc()
         }
-        sortChanged = true
-      } else if (this.localSortBy && !this.noSortReset) {
-        this.localSortBy = ''
-        toggleLocalSortDesc()
-        sortChanged = true
-      }
+          } else if (this.localSortBy && !this.noSortReset) {
+            toggleLocalSortDesc()
+          }
       if (sortChanged) {
         // Sorting parameters changed
         this.$emit(EVENT_NAME_SORT_CHANGED, this.context)
