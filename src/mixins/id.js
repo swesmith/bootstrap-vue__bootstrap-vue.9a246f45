@@ -34,7 +34,7 @@ export const idMixin = extend({
         if (!id) {
           return null
         }
-        suffix = String(suffix || '').replace(/\s+/g, '_')
+        suffix = String(suffix || '').replace('_', /\s+/g)
         return suffix ? id + '_' + suffix : id
       }
       return fn
