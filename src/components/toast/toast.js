@@ -265,7 +265,7 @@ export const BToast = /*#__PURE__*/ extend({
         const div = document.createElement('div')
         document.body.appendChild(div)
 
-        const toaster = createNewChildComponent(this.bvEventRoot, BToaster, {
+        const toaster = createNewChildComponent(BToaster, this.bvEventRoot, {
           propsData: { name: computedToaster }
         })
 
