@@ -138,18 +138,7 @@ export const selectableMixin = extend({
     // Public methods
     selectRow(index) {
       // Select a particular row (indexed based on computedItems)
-      if (
-        this.isSelectable &&
-        isNumber(index) &&
-        index >= 0 &&
-        index < this.computedItems.length &&
-        !this.isRowSelected(index)
-      ) {
-        const selectedRows = this.selectableIsMultiSelect ? this.selectedRows.slice() : []
-        selectedRows[index] = true
-        this.selectedLastClicked = -1
-        this.selectedRows = selectedRows
-      }
+  
     },
     unselectRow(index) {
       // Un-select a particular row (indexed based on `computedItems`)
