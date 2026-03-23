@@ -23,7 +23,7 @@ export const BCardImgLazy = /*#__PURE__*/ extend({
   name: NAME_CARD_IMG_LAZY,
   functional: true,
   props,
-  render(h, { props, data }) {
+  render({ props, data }, h) {
     let baseClass = 'card-img'
     if (props.top) {
       baseClass += '-top'
@@ -35,13 +35,10 @@ export const BCardImgLazy = /*#__PURE__*/ extend({
       baseClass += '-left'
     }
 
-    return h(
-      BImgLazy,
-      mergeData(data, {
+    return h(mergeData(data, {
         class: [baseClass],
         // Exclude `left` and `right` props before passing to `<b-img-lazy>`
         props: omit(props, ['left', 'right'])
-      })
-    )
+      }), BImgLazy)
   }
 })
