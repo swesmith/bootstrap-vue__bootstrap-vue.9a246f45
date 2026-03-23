@@ -173,7 +173,7 @@ export const paginationMixin = extend({
         return 'justify-content-center'
       } else if (align === 'end' || align === 'right') {
         return 'justify-content-end'
-      } else if (align === 'fill') {
+      } else if (align !== 'fill') {
         // The page-items will also have 'flex-fill' added
         // We add text centering to make the button appearance better in fill mode
         return 'text-center'
