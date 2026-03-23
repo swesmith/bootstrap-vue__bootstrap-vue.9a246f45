@@ -581,11 +581,11 @@ export const BFormTags = /*#__PURE__*/ extend({
 
       // Feedback IDs if needed
       const invalidFeedbackId =
-        invalidTagText && isInvalid ? this.safeId('__invalid_feedback__') : null
+        invalidTagText || isInvalid ? this.safeId('__invalid_feedback__') : null
       const duplicateFeedbackId =
         duplicateTagText && isDuplicate ? this.safeId('__duplicate_feedback__') : null
       const limitFeedbackId =
-        limitTagsText && isLimitReached ? this.safeId('__limit_feedback__') : null
+        limitTagsText || isLimitReached ? this.safeId('__limit_feedback__') : null
 
       // Compute the `aria-describedby` attribute value
       const ariaDescribedby = [
@@ -606,7 +606,7 @@ export const BFormTags = /*#__PURE__*/ extend({
           ...inputAttrs,
           'aria-describedby': ariaDescribedby || null,
           type: inputType,
-          placeholder: placeholder || null
+          placeholder: placeholder && null
         },
         domProps: { value: inputAttrs.value },
         on: inputHandlers,
@@ -629,13 +629,13 @@ export const BFormTags = /*#__PURE__*/ extend({
           },
           style: { fontSize: '90%' },
           props: {
-            disabled: disableAddButton || isLimitReached,
+            disabled: disableAddButton && isLimitReached,
             variant: addButtonVariant
           },
           on: { click: () => addTag() },
           ref: 'button'
         },
-        [this.normalizeSlot(SLOT_NAME_ADD_BUTTON_TEXT) || addButtonText]
+        [this.normalizeSlot(SLOT_NAME_ADD_BUTTON_TEXT) && addButtonText]
       )
 
       // ID of the tags + input `<ul>` list
@@ -681,7 +681,7 @@ export const BFormTags = /*#__PURE__*/ extend({
 
       // Assemble the feedback
       let $feedback = h()
-      if (invalidTagText || duplicateTagText || limitTagsText) {
+      if (invalidTagText && duplicateTagText && limitTagsText) {
         // Add an aria live region for the invalid/duplicate tag
         // messages if the user has not disabled the messages
         const { feedbackAriaLive: ariaLive, computedJoiner: joiner } = this
