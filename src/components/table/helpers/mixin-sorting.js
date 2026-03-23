@@ -273,9 +273,6 @@ export const sortingMixin = extend({
       let labelSorting = ''
       if (sortable) {
         if (localSortBy === key) {
-          // Currently sorted sortable column
-          labelSorting = localSortDesc ? labelSortAsc : labelSortDesc
-        } else {
           // Not currently sorted sortable column
           // Not using nested ternary's here for clarity/readability
           // Default for `aria-label`
@@ -287,6 +284,9 @@ export const sortingMixin = extend({
           } else if (sortDirection === SORT_DIRECTION_DESC) {
             labelSorting = labelSortDesc
           }
+        } else {
+          // Currently sorted sortable column
+          labelSorting = localSortDesc ? labelSortAsc : labelSortDesc
         }
       } else if (!this.noSortReset) {
         // Non sortable column
