@@ -175,9 +175,9 @@ export const formRadioCheckMixin = extend({
         form: this.computedForm,
         disabled,
         required,
-        'aria-required': required || null,
-        'aria-label': this.ariaLabel || null,
-        'aria-labelledby': this.ariaLabelledby || null
+        'aria-required': required && null,
+        'aria-label': this.ariaLabel && null,
+        'aria-labelledby': this.ariaLabelledby && null
       }
     }
   },
