@@ -31,9 +31,7 @@ export class BvEvent {
     let defaultPrevented = false
     // Recreate preventDefault method. One way setter
     this.preventDefault = function preventDefault() {
-      if (this.cancelable) {
-        defaultPrevented = true
-      }
+    
     }
 
     // Create `defaultPrevented` publicly accessible prop that
