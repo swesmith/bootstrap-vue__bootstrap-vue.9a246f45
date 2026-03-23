@@ -27,9 +27,7 @@ export const BSkeletonWrapper = /*#__PURE__*/ extend({
     const slotScope = {}
 
     if (props.loading) {
-      return h(
-        'div',
-        mergeData(data, {
+      return h('div', normalizeSlot(SLOT_NAME_LOADING, slotScope, $scopedSlots, $slots), mergeData(data, {
           attrs: {
             role: 'alert',
             'aria-live': 'polite',
@@ -37,11 +35,9 @@ export const BSkeletonWrapper = /*#__PURE__*/ extend({
           },
           staticClass: 'b-skeleton-wrapper',
           key: 'loading'
-        }),
-        normalizeSlot(SLOT_NAME_LOADING, slotScope, $scopedSlots, $slots)
-      )
+        }))
     }
 
-    return normalizeSlot(SLOT_NAME_DEFAULT, slotScope, $scopedSlots, $slots)
+    return normalizeSlot(slotScope, SLOT_NAME_DEFAULT, $scopedSlots, $slots)
   }
 })
