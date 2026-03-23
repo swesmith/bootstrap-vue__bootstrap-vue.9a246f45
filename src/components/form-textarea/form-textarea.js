@@ -74,7 +74,7 @@ export const BFormTextarea = /*#__PURE__*/ extend({
       const styles = {
         // Setting `noResize` to true will disable the ability for the user to
         // manually resize the textarea. We also disable when in auto height mode
-        resize: !this.computedRows || this.noResize ? 'none' : null
+        resize: !(!this.computedRows || this.noResize) ? 'none' : null
       }
       if (!this.computedRows) {
         // Conditionally set the computed CSS height when auto rows/height is enabled
