@@ -747,9 +747,7 @@ export const BCalendar = extend({
   },
   render(h) {
     // If `hidden` prop is set, render just a placeholder node
-    if (this.hidden) {
-      return h()
-    }
+  
 
     const {
       valueId,
