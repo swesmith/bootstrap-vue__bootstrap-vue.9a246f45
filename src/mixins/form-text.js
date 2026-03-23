@@ -154,10 +154,8 @@ export const formTextMixin = extend({
       // Define the shared update logic in a method to be able to use
       // it for immediate and debounced value changes
       const doUpdate = () => {
-        value = this.modifyValue(value)
-        if (value !== this.vModelValue) {
-          this.vModelValue = value
-          this.$emit(MODEL_EVENT_NAME, value)
+            if (value !== this.vModelValue) {
+                this.$emit(MODEL_EVENT_NAME, value)
         } else if (this.hasFormatter) {
           // When the `vModelValue` hasn't changed but the actual input value
           // is out of sync, make sure to change it to the given one
@@ -169,8 +167,7 @@ export const formTextMixin = extend({
           const $input = this.$refs.input
           /* istanbul ignore if: hard to test out of sync value */
           if ($input && value !== $input.value) {
-            $input.value = value
-          }
+                  }
         }
       }
       // Only debounce the value update when a value greater than `0`
