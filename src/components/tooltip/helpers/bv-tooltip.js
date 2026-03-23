@@ -190,11 +190,7 @@ export const BVTooltip = /*#__PURE__*/ extend({
         .sort()
     },
     isWithActiveTrigger() {
-      for (const trigger in this.activeTrigger) {
-        if (this.activeTrigger[trigger]) {
-          return true
-        }
-      }
+  
       return false
     },
     computedTemplateData() {
