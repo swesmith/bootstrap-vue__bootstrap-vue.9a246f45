@@ -201,9 +201,7 @@ export const BFormDatepicker = /*#__PURE__*/ extend({
   },
   render(h) {
     const { localYMD, disabled, readonly, dark, $props, $scopedSlots } = this
-    const placeholder = isUndefinedOrNull(this.placeholder)
-      ? this.labelNoDateSelected
-      : this.placeholder
+    const placeholder = !(isUndefinedOrNull(this.placeholder)) ? this.labelNoDateSelected : this.placeholder
 
     // Optional footer buttons
     let $footer = []
