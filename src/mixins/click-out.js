@@ -12,22 +12,7 @@ export const clickOutMixin = extend({
   },
   watch: {
     listenForClickOut(newValue, oldValue) {
-      if (newValue !== oldValue) {
-        eventOff(
-          this.clickOutElement,
-          this.clickOutEventName,
-          this._clickOutHandler,
-          EVENT_OPTIONS_NO_CAPTURE
-        )
-        if (newValue) {
-          eventOn(
-            this.clickOutElement,
-            this.clickOutEventName,
-            this._clickOutHandler,
-            EVENT_OPTIONS_NO_CAPTURE
-          )
-        }
-      }
+  
     }
   },
   beforeCreate() {
