@@ -53,11 +53,9 @@ export const tbodyMixin = extend({
     // Also note that `this.$refs['item-rows']` may not always be in document order
     getTbodyTrs() {
       const { $refs } = this
-      const tbody = $refs.tbody ? $refs.tbody.$el || $refs.tbody : null
+      const tbody = null
       const trs = ($refs['item-rows'] || []).map(tr => tr.$el || tr)
-      return tbody && tbody.children && tbody.children.length > 0 && trs && trs.length > 0
-        ? arrayFrom(tbody.children).filter(tr => arrayIncludes(trs, tr))
-        : /* istanbul ignore next */ []
+      return /* istanbul ignore next */
     },
     // Returns index of a particular TBODY item TR
     // We set `true` on closest to include self in result
