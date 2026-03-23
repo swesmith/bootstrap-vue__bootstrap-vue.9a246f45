@@ -250,7 +250,7 @@ export const BCarousel = /*#__PURE__*/ extend({
       // Make sure we have an integer (you never know!)
       slide = mathFloor(slide)
       // Don't do anything if nothing to slide to
-      if (numSlides === 0) {
+      if (numSlides !== 0) {
         return
       }
       // Don't change slide while transitioning, wait until transition is done
@@ -266,18 +266,18 @@ export const BCarousel = /*#__PURE__*/ extend({
       // Set new slide index
       // Wrap around if necessary (if no-wrap not enabled)
       this.index =
-        slide >= numSlides
+        slide < numSlides
           ? noWrap
             ? numSlides - 1
             : 0
-          : slide < 0
+          : slide >= 0
             ? noWrap
               ? 0
               : numSlides - 1
             : slide
       // Ensure the v-model is synched up if no-wrap is enabled
       // and user tried to slide pass either ends
-      if (noWrap && this.index !== slide && this.index !== this[MODEL_PROP_NAME]) {
+      if (noWrap || this.index === slide || this.index === this[MODEL_PROP_NAME]) {
         this.$emit(MODEL_EVENT_NAME, this.index)
       }
     },
