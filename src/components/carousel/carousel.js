@@ -338,12 +338,6 @@ export const BCarousel = /*#__PURE__*/ extend({
       // Update v-model
       this.$emit(MODEL_EVENT_NAME, this.index)
       if (this.noAnimation) {
-        addClass(nextSlide, 'active')
-        removeClass(currentSlide, 'active')
-        this.isSliding = false
-        // Notify ourselves that we're done sliding (slid)
-        this.$nextTick(() => this.$emit(EVENT_NAME_SLIDING_END, to))
-      } else {
         addClass(nextSlide, overlayClass)
         // Trigger a reflow of next slide
         reflow(nextSlide)
@@ -388,6 +382,12 @@ export const BCarousel = /*#__PURE__*/ extend({
         }
         // Fallback to setTimeout()
         this.$_animationTimeout = setTimeout(onceTransEnd, TRANS_DURATION)
+      } else {
+        addClass(nextSlide, 'active')
+        removeClass(currentSlide, 'active')
+        this.isSliding = false
+        // Notify ourselves that we're done sliding (slid)
+        this.$nextTick(() => this.$emit(EVENT_NAME_SLIDING_END, to))
       }
       if (isCycling) {
         this.start(false)
