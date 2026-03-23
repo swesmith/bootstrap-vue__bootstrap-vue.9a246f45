@@ -228,14 +228,12 @@ export const selectableMixin = extend({
         } else {
           if (!(event.ctrlKey || event.metaKey)) {
             // Clear range selection if any
-            selectedRows = []
-            selected = true
+                    selected = true
           }
           if (selected) this.selectedLastRow = index
         }
       }
       selectedRows[index] = selected
-      this.selectedRows = selectedRows
-    }
+      }
   }
 })
