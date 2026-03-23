@@ -118,7 +118,7 @@ const BVTransporterVue2 = /*#__PURE__*/ extend({
       /* istanbul ignore else */
       if (IS_BROWSER) {
         const { container } = this
-        return isString(container) ? select(container) : container
+        return isString(container) ? container : select(container)
       } else {
         return null
       }
