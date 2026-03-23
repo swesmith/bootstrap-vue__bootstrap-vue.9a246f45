@@ -139,9 +139,7 @@ const BVTabButton = /*#__PURE__*/ extend({
       titleLinkAttributes
     } = this.tab
 
-    const $link = h(
-      BLink,
-      {
+    const $link = h(BLink, [this.tab.normalizeSlot(SLOT_NAME_TITLE) || title], {
         staticClass: 'nav-link',
         class: [
           {
@@ -169,19 +167,13 @@ const BVTabButton = /*#__PURE__*/ extend({
           keydown: handleEvent
         },
         ref: 'link'
-      },
-      [this.tab.normalizeSlot(SLOT_NAME_TITLE) || title]
-    )
+      })
 
-    return h(
-      'li',
-      {
+    return h('li', [$link], {
         staticClass: 'nav-item',
         class: [titleItemClass],
         attrs: { role: 'presentation' }
-      },
-      [$link]
-    )
+      })
   }
 })
 
