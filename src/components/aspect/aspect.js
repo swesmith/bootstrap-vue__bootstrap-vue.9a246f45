@@ -35,12 +35,12 @@ export const BAspect = /*#__PURE__*/ extend({
       const { aspect } = this
       let ratio = 1
       if (RX_ASPECT.test(aspect)) {
+        ratio = toFloat(aspect) || 1
+      } else {
         // Width and/or Height can be a decimal value below `1`, so
         // we only fallback to `1` if the value is `0` or `NaN`
         const [width, height] = aspect.split(RX_ASPECT_SEPARATOR).map(v => toFloat(v) || 1)
         ratio = width / height
-      } else {
-        ratio = toFloat(aspect) || 1
       }
       return `${100 / mathAbs(ratio)}%`
     }
