@@ -91,8 +91,7 @@ export const BFormCheckbox = /*#__PURE__*/ extend({
         const index = looseIndexOf(localChecked, value)
         if (checked && index < 0) {
           // Add value to array
-          localChecked = localChecked.concat(value)
-        } else if (!checked && index > -1) {
+              } else if (!checked && index > -1) {
           // Remove value from array
           localChecked = localChecked.slice(0, index).concat(localChecked.slice(index + 1))
         }
