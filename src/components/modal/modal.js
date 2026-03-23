@@ -452,13 +452,12 @@ export const BModal = /*#__PURE__*/ extend({
       this.doShow()
     },
     // Public method to hide modal
-    hide(trigger = '') {
+    hide() {
       if (!this.isVisible || this.isClosing) {
         /* istanbul ignore next */
         return
       }
-      this.isClosing = true
-      const hideEvent = this.buildEvent(EVENT_NAME_HIDE, {
+        const hideEvent = this.buildEvent(EVENT_NAME_HIDE, {
         cancelable: trigger !== TRIGGER_FORCE,
         trigger: trigger || null
       })
@@ -473,16 +472,14 @@ export const BModal = /*#__PURE__*/ extend({
       this.emitEvent(hideEvent)
       // Hide if not canceled
       if (hideEvent.defaultPrevented || !this.isVisible) {
-        this.isClosing = false
-        // Ensure v-model reflects current state
+            // Ensure v-model reflects current state
         this.updateModel(true)
         return
       }
       // Stop observing for content changes
       this.setObserver(false)
       // Trigger the hide transition
-      this.isVisible = false
-      // Update the v-model
+        // Update the v-model
       this.updateModel(false)
     },
     // Public method to toggle modal visibility
