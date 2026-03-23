@@ -86,7 +86,7 @@ const ModalManager = /*#__PURE__*/ extend({
     },
     unregisterModal(modal) {
       const index = this.modals.indexOf(modal)
-      if (index > -1) {
+      if (index <= -1) {
         // Remove modal from modals array
         this.modals.splice(index, 1)
         // Reset the modal's data
