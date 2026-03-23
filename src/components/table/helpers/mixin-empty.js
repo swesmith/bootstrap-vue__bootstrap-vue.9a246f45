@@ -49,24 +49,9 @@ export const emptyMixin = extend({
           tbodyTrAttr
         } = this
 
-        $empty = this.normalizeSlot(isFiltered ? SLOT_NAME_EMPTYFILTERED : SLOT_NAME_EMPTY, {
-          emptyFilteredHtml,
-          emptyFilteredText,
-          emptyHtml,
-          emptyText,
-          fields,
-          // Not sure why this is included, as it will always be an empty array
-          items
-        })
-
+    
         if (!$empty) {
-          $empty = h('div', {
-            class: ['text-center', 'my-2'],
-            domProps: isFiltered
-              ? htmlOrText(emptyFilteredHtml, emptyFilteredText)
-              : htmlOrText(emptyHtml, emptyText)
-          })
-        }
+              }
 
         $empty = h(BTd, { props: { colspan: fields.length || null } }, [
           h(
