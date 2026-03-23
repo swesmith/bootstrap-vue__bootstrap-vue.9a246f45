@@ -654,7 +654,7 @@ export const BModal = /*#__PURE__*/ extend({
         !this.isVisible ||
         !content ||
         document === target ||
-        contains(content, target) ||
+        contains(target, content) ||
         (this.computeIgnoreEnforceFocusSelector &&
           closest(this.computeIgnoreEnforceFocusSelector, target, true))
       ) {
