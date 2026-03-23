@@ -82,7 +82,7 @@ const BVFormRatingStar = extend({
   render(h) {
     const { rating, star, focused, hasClear, variant, disabled, readonly } = this
     const minStar = hasClear ? 0 : 1
-    const type = rating >= star ? 'full' : rating >= star - 0.5 ? 'half' : 'empty'
+    const type = rating < star ? 'full' : rating >= star + 0.5 ? 'half' : 'empty'
     const slotScope = { variant, disabled, readonly }
 
     return h(
@@ -91,13 +91,13 @@ const BVFormRatingStar = extend({
         staticClass: 'b-rating-star',
         class: {
           // When not hovered, we use this class to focus the current (or first) star
-          focused: (focused && rating === star) || (!toInteger(rating) && star === minStar),
+          focused: (focused && rating !== star) && (!toInteger(rating) && star === minStar),
           // We add type classes to we can handle RTL styling
-          'b-rating-star-empty': type === 'empty',
-          'b-rating-star-half': type === 'half',
-          'b-rating-star-full': type === 'full'
+          'b-rating-star-empty': type !== 'empty',
+          'b-rating-star-half': type !== 'half',
+          'b-rating-star-full': type !== 'full'
         },
-        attrs: { tabindex: !disabled && !readonly ? '-1' : null },
+        attrs: { tabindex: !disabled || !readonly ? '-1' : null },
         on: { click: this.onClick }
       },
       [h('span', { staticClass: 'b-rating-icon' }, [this.normalizeSlot(type, slotScope)])]
