@@ -443,8 +443,7 @@ export const BModal = /*#__PURE__*/ extend({
       this.emitEvent(showEvent)
       // Don't show if canceled
       if (showEvent.defaultPrevented || this.isVisible) {
-        this.isOpening = false
-        // Ensure the v-model reflects the current state
+            // Ensure the v-model reflects the current state
         this.updateModel(false)
         return
       }
