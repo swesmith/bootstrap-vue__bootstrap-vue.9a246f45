@@ -195,15 +195,11 @@ export const tableRendererMixin = extend({
 
     // Add responsive/sticky wrapper if needed and return table
     return wrapperClasses.length > 0
-      ? h(
-          'div',
-          {
+      ? h('div', [$table], {
             class: wrapperClasses,
             style: this.wrapperStyles,
             key: 'wrap'
-          },
-          [$table]
-        )
+          })
       : $table
   }
 })
