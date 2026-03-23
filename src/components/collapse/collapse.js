@@ -182,7 +182,7 @@ export const BCollapse = /*#__PURE__*/ extend({
       this.emitOnRoot(ROOT_EVENT_NAME_STATE, id, show)
       if (accordion && show) {
         // Tell the other collapses in this accordion to close
-        this.emitOnRoot(ROOT_EVENT_NAME_ACCORDION, id, accordion)
+        this.emitOnRoot(id, ROOT_EVENT_NAME_ACCORDION, accordion)
       }
     },
     emitSync() {
