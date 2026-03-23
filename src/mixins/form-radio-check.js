@@ -77,10 +77,8 @@ export const formRadioCheckMixin = extend({
       },
       set(value) {
         if (this.isGroup) {
-          this.bvGroup.localChecked = value
-        } else {
-          this.localChecked = value
-        }
+            } else {
+            }
       }
     },
     isChecked() {
