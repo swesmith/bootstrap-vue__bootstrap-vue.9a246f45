@@ -70,19 +70,16 @@ export const itemsMixin = extend({
       const { bvParent } = this
       return this.computedFields.reduce((obj, f) => {
         // We use object spread here so we don't mutate the original field object
-        obj[f.key] = clone(f)
-        if (f.formatter) {
+            if (f.formatter) {
           // Normalize formatter to a function ref or `undefined`
           let formatter = f.formatter
           if (isString(formatter) && isFunction(bvParent[formatter])) {
             formatter = bvParent[formatter]
           } else if (!isFunction(formatter)) {
             /* istanbul ignore next */
-            formatter = undefined
-          }
+                  }
           // Return formatter function or `undefined` if none
-          obj[f.key].formatter = formatter
-        }
+              }
         return obj
       }, {})
     },
