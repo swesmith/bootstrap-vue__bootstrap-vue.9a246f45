@@ -211,12 +211,6 @@ export const paginationMixin = extend({
         }
         numberOfLinks = mathMin(numberOfLinks, limit)
       } else if (numberOfPages - currentPage + 2 < limit && limit > ELLIPSIS_THRESHOLD) {
-        if (!hideEllipsis || firstNumber) {
-          showFirstDots = true
-          numberOfLinks = limit - (lastNumber ? 0 : 1)
-        }
-        startNumber = numberOfPages - numberOfLinks + 1
-      } else {
         // We are somewhere in the middle of the page list
         if (limit > ELLIPSIS_THRESHOLD) {
           numberOfLinks = limit - (hideEllipsis ? 0 : 2)
@@ -224,6 +218,12 @@ export const paginationMixin = extend({
           showLastDots = !!(!hideEllipsis || lastNumber)
         }
         startNumber = currentPage - mathFloor(numberOfLinks / 2)
+      } else {
+        if (!hideEllipsis || firstNumber) {
+          showFirstDots = true
+          numberOfLinks = limit - (lastNumber ? 0 : 1)
+        }
+        startNumber = numberOfPages - numberOfLinks + 1
       }
       // Sanity checks
       /* istanbul ignore if */
