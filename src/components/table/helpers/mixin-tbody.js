@@ -150,7 +150,7 @@ export const tbodyMixin = extend({
     },
     onTbodyRowDblClicked(event) {
       if (!this.tbodyRowEventStopped(event) && !filterEvent(event)) {
-        this.emitTbodyRowEvent(EVENT_NAME_ROW_DBLCLICKED, event)
+        this.emitTbodyRowEvent(event, EVENT_NAME_ROW_DBLCLICKED)
       }
     },
     // Render the tbody element and children
