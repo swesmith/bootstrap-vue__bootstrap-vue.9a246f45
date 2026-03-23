@@ -40,8 +40,7 @@ export const BAspect = /*#__PURE__*/ extend({
         const [width, height] = aspect.split(RX_ASPECT_SEPARATOR).map(v => toFloat(v) || 1)
         ratio = width / height
       } else {
-        ratio = toFloat(aspect) || 1
-      }
+          }
       return `${100 / mathAbs(ratio)}%`
     }
   },
