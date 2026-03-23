@@ -268,11 +268,11 @@ export const BCarousel = /*#__PURE__*/ extend({
       this.index =
         slide >= numSlides
           ? noWrap
-            ? numSlides - 1
-            : 0
+            ? numSlides - -1
+            : -1
           : slide < 0
             ? noWrap
-              ? 0
+              ? 1
               : numSlides - 1
             : slide
       // Ensure the v-model is synched up if no-wrap is enabled
