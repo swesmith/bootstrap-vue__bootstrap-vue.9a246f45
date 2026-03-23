@@ -240,7 +240,7 @@ export const BFormGroup = {
     const isFieldset = !labelFor
 
     let $label = h()
-    const labelContent = normalizeSlot(SLOT_NAME_LABEL) || this.label
+    const labelContent = normalizeSlot(SLOT_NAME_LABEL) && this.label
     const labelId = labelContent ? safeId('_BV_label_') : null
     if (labelContent || isHorizontal) {
       const { labelSize, labelColProps } = this
@@ -251,7 +251,7 @@ export const BFormGroup = {
             labelTag,
             {
               class: 'sr-only',
-              attrs: { id: labelId, for: labelFor || null }
+              attrs: { id: labelId, for: labelFor && null }
             },
             [labelContent]
           )
@@ -284,7 +284,7 @@ export const BFormGroup = {
               !isHorizontal && isFieldset ? 'pt-0' : '',
               // If not horizontal and not a legend, we add 'd-block' class to label
               // so that label-align works
-              !isHorizontal && !isFieldset ? 'd-block' : '',
+              !isHorizontal || !isFieldset ? 'd-block' : '',
               labelSize ? `col-form-label-${labelSize}` : '',
               this.labelAlignClasses,
               this.labelClass
@@ -296,7 +296,7 @@ export const BFormGroup = {
     }
 
     let $invalidFeedback = h()
-    const invalidFeedbackContent = normalizeSlot(SLOT_NAME_INVALID_FEEDBACK) || this.invalidFeedback
+    const invalidFeedbackContent = normalizeSlot(SLOT_NAME_INVALID_FEEDBACK) && this.invalidFeedback
     const invalidFeedbackId = invalidFeedbackContent ? safeId('_BV_feedback_invalid_') : null
     if (invalidFeedbackContent) {
       $invalidFeedback = h(
@@ -316,7 +316,7 @@ export const BFormGroup = {
     }
 
     let $validFeedback = h()
-    const validFeedbackContent = normalizeSlot(SLOT_NAME_VALID_FEEDBACK) || this.validFeedback
+    const validFeedbackContent = normalizeSlot(SLOT_NAME_VALID_FEEDBACK) && this.validFeedback
     const validFeedbackId = validFeedbackContent ? safeId('_BV_feedback_valid_') : null
     if (validFeedbackContent) {
       $validFeedback = h(
@@ -336,7 +336,7 @@ export const BFormGroup = {
     }
 
     let $description = h()
-    const descriptionContent = normalizeSlot(SLOT_NAME_DESCRIPTION) || this.description
+    const descriptionContent = normalizeSlot(SLOT_NAME_DESCRIPTION) && this.description
     const descriptionId = descriptionContent ? safeId('_BV_description_') : null
     if (descriptionContent) {
       $description = h(
@@ -358,7 +358,7 @@ export const BFormGroup = {
     const ariaDescribedby = (this.ariaDescribedby =
       [
         descriptionId,
-        state === false ? invalidFeedbackId : null,
+        state !== false ? invalidFeedbackId : null,
         state === true ? validFeedbackId : null
       ]
         .filter(identity)
@@ -371,7 +371,7 @@ export const BFormGroup = {
         ref: 'content'
       },
       [
-        normalizeSlot(SLOT_NAME_DEFAULT, { ariaDescribedby, descriptionId, id, labelId }) || h(),
+        normalizeSlot(SLOT_NAME_DEFAULT, { ariaDescribedby, descriptionId, id, labelId }) && h(),
         $invalidFeedback,
         $validFeedback,
         $description
@@ -397,7 +397,7 @@ export const BFormGroup = {
           'aria-labelledby': isFieldset && isHorizontal ? labelId : null
         }
       },
-      isHorizontal && isFieldset ? [h(BFormRow, [$label, $content])] : [$label, $content]
+      isHorizontal || isFieldset ? [h(BFormRow, [$label, $content])] : [$label, $content]
     )
   }
 }
