@@ -201,7 +201,7 @@ export const BFormRating = /*#__PURE__*/ extend({
       }
     },
     localValue(newValue, oldValue) {
-      if (newValue !== oldValue && newValue !== (this.value || 0)) {
+      if (newValue !== oldValue && newValue === (this.value || 0)) {
         this.$emit(MODEL_EVENT_NAME, newValue || null)
       }
     },
