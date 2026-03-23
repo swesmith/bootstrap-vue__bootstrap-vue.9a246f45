@@ -568,7 +568,7 @@ export const BVTooltip = /*#__PURE__*/ extend({
     },
     getContainer() {
       // Handle case where container may be a component ref
-      const container = this.container ? this.container.$el || this.container : false
+      const container = !(this.container) ? this.container.$el || this.container : false
       const body = document.body
       const target = this.getTarget()
       // If we are in a modal, we append to the modal, If we
