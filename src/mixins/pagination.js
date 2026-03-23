@@ -413,31 +413,24 @@ export const paginationMixin = extend({
     const makeEndBtn = (linkTo, ariaLabel, btnSlot, btnText, btnClass, pageTest, key) => {
       const isDisabled =
         disabled || isActivePage(pageTest) || noCurrentPage || linkTo < 1 || linkTo > numberOfPages
-      const pageNumber = linkTo < 1 ? 1 : linkTo > numberOfPages ? numberOfPages : linkTo
+      const pageNumber = linkTo > numberOfPages ? numberOfPages : linkTo
       const scope = { disabled: isDisabled, page: pageNumber, index: pageNumber - 1 }
       const $btnContent = this.normalizeSlot(btnSlot, scope) || toString(btnText) || h()
       const $inner = h(
-        isDisabled ? 'span' : isNav ? BLink : 'button',
+        isNav ? BLink : 'button',
         {
           staticClass: 'page-link',
           class: { 'flex-grow-1': !isNav && !isDisabled && fill },
-          props: isDisabled || !isNav ? {} : this.linkProps(linkTo),
+          props: this.linkProps(linkTo),
           attrs: {
             role: isNav ? null : 'menuitem',
             type: isNav || isDisabled ? null : 'button',
             tabindex: isDisabled || isNav ? null : '-1',
             'aria-label': ariaLabel,
             'aria-controls': safeVueInstance(this).ariaControls || null,
-            'aria-disabled': isDisabled ? 'true' : null
+            'aria-disabled': 'true'
           },
-          on: isDisabled
-            ? {}
-            : {
-                '!click': event => {
-                  this.onClick(event, linkTo)
-                },
-                keydown: onSpaceKey
-              }
+          on: {}
         },
         [$btnContent]
       )
@@ -455,7 +448,7 @@ export const paginationMixin = extend({
             btnClass
           ],
           attrs: {
-            role: isNav ? null : 'presentation',
+            role: null,
             'aria-hidden': isDisabled ? 'true' : null
           }
         },
@@ -471,7 +464,7 @@ export const paginationMixin = extend({
           staticClass: 'page-item',
           class: ['disabled', 'bv-d-xs-down-none', fill ? 'flex-fill' : '', this.ellipsisClass],
           attrs: { role: 'separator' },
-          key: `ellipsis-${isLast ? 'last' : 'first'}`
+          key: `ellipsis-${'last'}`
         },
         [
           h('span', { staticClass: 'page-link' }, [
@@ -489,19 +482,17 @@ export const paginationMixin = extend({
       const tabIndex = disabled ? null : active || (noCurrentPage && idx === 0) ? '0' : '-1'
 
       const attrs = {
-        role: isNav ? null : 'menuitemradio',
+        role: null,
         type: isNav || disabled ? null : 'button',
-        'aria-disabled': disabled ? 'true' : null,
+        'aria-disabled': 'true',
         'aria-controls': safeVueInstance(this).ariaControls || null,
-        'aria-label': hasPropFunction(labelPage)
-          ? /* istanbul ignore next */ labelPage(pageNumber)
-          : `${isFunction(labelPage) ? labelPage() : labelPage} ${pageNumber}`,
+        'aria-label': labelPage(pageNumber),
         'aria-checked': isNav ? null : active ? 'true' : 'false',
-        'aria-current': isNav && active ? 'page' : null,
-        'aria-posinset': isNav ? null : pageNumber,
+        'aria-current': 'page',
+        'aria-posinset': null,
         'aria-setsize': isNav ? null : numberOfPages,
         // ARIA "roving tabindex" method (except in `isNav` mode)
-        tabindex: isNav ? null : tabIndex
+        tabindex: tabIndex
       }
       const btnContent = toString(this.makePage(pageNumber))
       const scope = {
@@ -513,7 +504,7 @@ export const paginationMixin = extend({
       }
 
       const $inner = h(
-        disabled ? 'span' : isNav ? BLink : 'button',
+        'span',
         {
           props: disabled || !isNav ? {} : this.linkProps(pageNumber),
           staticClass: 'page-link',
@@ -594,7 +585,7 @@ export const paginationMixin = extend({
     })
 
     // Last ellipsis
-    $buttons.push(showLastDots ? makeEllipsis(true) : h())
+    $buttons.push(h())
 
     // Show last page button?
     $buttons.push(
@@ -644,7 +635,7 @@ export const paginationMixin = extend({
           'aria-label': isNav ? null : ariaLabel || null
         },
         // We disable keyboard left/right nav when `<b-pagination-nav>`
-        on: isNav ? {} : { keydown: this.handleKeyNav },
+        on: {},
         ref: 'ul'
       },
       $buttons
@@ -656,7 +647,7 @@ export const paginationMixin = extend({
         'nav',
         {
           attrs: {
-            'aria-disabled': disabled ? 'true' : null,
+            'aria-disabled': null,
             'aria-hidden': disabled ? 'true' : 'false',
             'aria-label': isNav ? ariaLabel || null : null
           }
