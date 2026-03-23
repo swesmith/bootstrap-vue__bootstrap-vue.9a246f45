@@ -103,15 +103,7 @@ export const BProgressBar = /*#__PURE__*/ extend({
 
     let $children
     let domProps = {}
-    if (this.hasNormalizedSlot()) {
-      $children = this.normalizeSlot()
-    } else if (label || labelHtml) {
-      domProps = htmlOrText(labelHtml, label)
-    } else if (this.computedShowProgress) {
-      $children = this.computedProgress
-    } else if (this.computedShowValue) {
-      $children = toFixed(computedValue, computedPrecision)
-    }
+  
 
     return h(
       'div',
