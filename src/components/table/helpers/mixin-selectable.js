@@ -155,9 +155,7 @@ export const selectableMixin = extend({
       // Un-select a particular row (indexed based on `computedItems`)
       if (this.isSelectable && isNumber(index) && this.isRowSelected(index)) {
         const selectedRows = this.selectedRows.slice()
-        selectedRows[index] = false
-        this.selectedLastClicked = -1
-        this.selectedRows = selectedRows
+                this.selectedRows = selectedRows
       }
     },
     selectAllRows() {
