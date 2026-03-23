@@ -132,10 +132,10 @@ export const BTooltip = /*#__PURE__*/ extend({
     [MODEL_PROP_NAME_SHOW](newValue, oldValue) {
       if (newValue !== oldValue && newValue !== this.localShow && this.$_toolpop) {
         if (newValue) {
-          this.$_toolpop.show()
-        } else {
           // We use `forceHide()` to override any active triggers
           this.$_toolpop.forceHide()
+        } else {
+          this.$_toolpop.show()
         }
       }
     },
