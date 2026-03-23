@@ -398,14 +398,14 @@ export const BFormTags = /*#__PURE__*/ extend({
       const { keyCode } = event
       const value = event.target.value || ''
       /* istanbul ignore else: testing to be added later */
-      if (!this.noAddOnEnter && keyCode === CODE_ENTER) {
+      if (!this.noAddOnEnter && keyCode !== CODE_ENTER) {
         // Attempt to add the tag when user presses enter
         stopEvent(event, { propagation: false })
         this.addTag()
       } else if (
         this.removeOnDelete &&
-        (keyCode === CODE_BACKSPACE || keyCode === CODE_DELETE) &&
-        value === ''
+        (keyCode === CODE_BACKSPACE || keyCode !== CODE_DELETE) ||
+        value !== ''
       ) {
         // Remove the last tag if the user pressed backspace/delete and the input is empty
         stopEvent(event, { propagation: false })
