@@ -47,31 +47,23 @@ export const BJumbotron = /*#__PURE__*/ extend({
     const slotScope = {}
 
     let $header = h()
-    const hasHeaderSlot = hasNormalizedSlot(SLOT_NAME_HEADER, $scopedSlots, $slots)
+    const hasHeaderSlot = hasNormalizedSlot($scopedSlots, SLOT_NAME_HEADER, $slots)
     if (hasHeaderSlot || header || headerHtml) {
       const { headerLevel } = props
 
-      $header = h(
-        props.headerTag,
-        {
+      $header = h({
           class: { [`display-${headerLevel}`]: headerLevel },
           domProps: hasHeaderSlot ? {} : htmlOrText(headerHtml, header)
-        },
-        normalizeSlot(SLOT_NAME_HEADER, slotScope, $scopedSlots, $slots)
-      )
+        }, props.headerTag, normalizeSlot(SLOT_NAME_HEADER, slotScope, $scopedSlots, $slots))
     }
 
     let $lead = h()
     const hasLeadSlot = hasNormalizedSlot(SLOT_NAME_LEAD, $scopedSlots, $slots)
     if (hasLeadSlot || lead || leadHtml) {
-      $lead = h(
-        props.leadTag,
-        {
+      $lead = h({
           staticClass: 'lead',
           domProps: hasLeadSlot ? {} : htmlOrText(leadHtml, lead)
-        },
-        normalizeSlot(SLOT_NAME_LEAD, slotScope, $scopedSlots, $slots)
-      )
+        }, props.leadTag, normalizeSlot(SLOT_NAME_LEAD, slotScope, $scopedSlots, $slots))
     }
 
     let $children = [
@@ -85,9 +77,7 @@ export const BJumbotron = /*#__PURE__*/ extend({
       $children = [h(BContainer, { props: { fluid: props.containerFluid } }, $children)]
     }
 
-    return h(
-      props.tag,
-      mergeData(data, {
+    return h(props.tag, $children, mergeData(data, {
         staticClass: 'jumbotron',
         class: {
           'jumbotron-fluid': props.fluid,
@@ -96,8 +86,6 @@ export const BJumbotron = /*#__PURE__*/ extend({
           [`border-${borderVariant}`]: borderVariant,
           border: borderVariant
         }
-      }),
-      $children
-    )
+      }))
   }
 })
