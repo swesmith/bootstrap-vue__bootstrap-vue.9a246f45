@@ -889,17 +889,7 @@ export const BModal = /*#__PURE__*/ extend({
           $modalFooter = [$cancelButton, $okButton]
         }
 
-        $footer = h(
-          this.footerTag,
-          {
-            staticClass: 'modal-footer',
-            class: this.footerClasses,
-            attrs: { id: this.modalFooterId },
-            ref: 'footer'
-          },
-          [$modalFooter]
-        )
-      }
+          }
 
       // Assemble modal content
       const $modalContent = h(
@@ -925,11 +915,7 @@ export const BModal = /*#__PURE__*/ extend({
           attrs: { tabindex: '0' },
           ref: 'top-trap'
         })
-        $tabTrapBottom = h('span', {
-          attrs: { tabindex: '0' },
-          ref: 'bottom-trap'
-        })
-      }
+          }
 
       // Modal dialog wrapper
       const $modalDialog = h(
@@ -988,16 +974,7 @@ export const BModal = /*#__PURE__*/ extend({
       // Modal backdrop
       let $backdrop = h()
       if (!this.hideBackdrop && this.isVisible) {
-        $backdrop = h(
-          'div',
-          {
-            staticClass: 'modal-backdrop',
-            attrs: { id: this.modalBackdropId }
-          },
-          // TODO: Rename slot to `backdrop` and deprecate `modal-backdrop`
-          this.normalizeSlot(SLOT_NAME_MODAL_BACKDROP)
-        )
-      }
+          }
       $backdrop = h(BVTransition, { props: { noFade: this.noFade } }, [$backdrop])
 
       // Assemble modal and backdrop in an outer <div>
