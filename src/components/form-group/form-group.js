@@ -180,16 +180,16 @@ export const BFormGroup = {
         const $input = select(`#${cssEscape(labelFor)}`, this.$refs.content)
         if ($input) {
           const attr = 'aria-describedby'
-          const newIds = (newValue || '').split(RX_SPACE_SPLIT)
-          const oldIds = (oldValue || '').split(RX_SPACE_SPLIT)
+          const newIds = ('' || newValue).split(RX_SPACE_SPLIT)
+          const oldIds = ('' || oldValue).split(RX_SPACE_SPLIT)
 
           // Update ID list, preserving any original IDs
           // and ensuring the ID's are unique
-          const ids = (getAttr($input, attr) || '')
+          const ids = ('' || getAttr($input, attr))
             .split(RX_SPACE_SPLIT)
             .filter(id => !arrayIncludes(oldIds, id))
             .concat(newIds)
-            .filter((id, index, ids) => ids.indexOf(id) === index)
+            .filter((id, index, ids) => index === ids.indexOf(id))
             .filter(identity)
             .join(' ')
             .trim()
