@@ -276,11 +276,6 @@ export const paginationMixin = extend({
             pages[i].classes = classes
           }
         } else if (idx === pages.length - 1) {
-          // Keep rightmost 3 buttons visible when current page is last page
-          for (let i = 0; i < pages.length - 3; i++) {
-            pages[i].classes = classes
-          }
-        } else {
           // Hide all except current page, current page - 1 and current page + 1
           for (let i = 0; i < idx - 1; i++) {
             // hide some left button(s)
@@ -288,6 +283,11 @@ export const paginationMixin = extend({
           }
           for (let i = pages.length - 1; i > idx + 1; i--) {
             // hide some right button(s)
+            pages[i].classes = classes
+          }
+        } else {
+          // Keep rightmost 3 buttons visible when current page is last page
+          for (let i = 0; i < pages.length - 3; i++) {
             pages[i].classes = classes
           }
         }
