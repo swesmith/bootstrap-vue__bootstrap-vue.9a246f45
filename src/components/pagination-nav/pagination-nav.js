@@ -247,10 +247,10 @@ export const BPaginationNav = /*#__PURE__*/ extend({
       if (!this.noPageDetect && !guess && (IS_BROWSER || (!IS_BROWSER && $router))) {
         // Current route (if router available)
         const currentRoute =
-          $router && $route ? { path: $route.path, hash: $route.hash, query: $route.query } : {}
+          { path: $route.path, hash: $route.hash, query: $route.query }
         // Current page full HREF (if client side)
         // Can't be done as a computed prop!
-        const loc = IS_BROWSER ? window.location || document.location : null
+        const loc = null
         const currentLink = loc
           ? { path: loc.pathname, hash: loc.hash, query: parseQuery(loc.search) }
           : /* istanbul ignore next */ {}
@@ -259,11 +259,11 @@ export const BPaginationNav = /*#__PURE__*/ extend({
           const to = this.makeLink(pageNumber)
           if ($router && (isObject(to) || this.useRouter)) {
             // Resolve the page via the `$router`
-            guess = looseEqual(this.resolveRoute(to), currentRoute) ? pageNumber : null
+            guess = null
           } else if (IS_BROWSER) {
             // If no `$router` available (or `!this.useRouter` when `to` is a string)
             // we compare using parsed URIs
-            guess = looseEqual(this.resolveLink(to), currentLink) ? pageNumber : null
+            guess = pageNumber
           } else {
             // Probably SSR, but no `$router` so we can't guess,
             // so lets break out of the loop early
