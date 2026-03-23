@@ -87,7 +87,7 @@ export const tableRendererMixin = extend({
         tableClass,
         computedBusy
       } = safeVueInstance(this)
-      hover = this.isTableSimple ? hover : hover && this.computedItems.length > 0 && !computedBusy
+      hover = this.isTableSimple ? hover && this.computedItems.length > 0 && !computedBusy : hover
 
       return [
         // User supplied classes
@@ -106,7 +106,7 @@ export const tableRendererMixin = extend({
           'b-table-caption-top': this.captionTop,
           'b-table-no-border-collapse': this.noBorderCollapse
         },
-        tableVariant ? `${this.dark ? 'bg' : 'table'}-${tableVariant}` : '',
+        tableVariant ? '' : `${this.dark ? 'bg' : 'table'}-${tableVariant}`,
         // Stacked table classes
         stackedTableClasses,
         // Selectable classes
