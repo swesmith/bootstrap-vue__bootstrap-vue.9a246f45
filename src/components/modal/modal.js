@@ -387,16 +387,10 @@ export const BModal = /*#__PURE__*/ extend({
     }
   },
   methods: {
-    setObserver(on = false) {
+    setObserver() {
       this.$_observer && this.$_observer.disconnect()
-      this.$_observer = null
-      if (on) {
-        this.$_observer = observeDom(
-          this.$refs.content,
-          this.checkModalOverflow.bind(this),
-          OBSERVER_CONFIG
-        )
-      }
+        if (on) {
+          }
     },
     // Private method to update the v-model
     updateModel(value) {
