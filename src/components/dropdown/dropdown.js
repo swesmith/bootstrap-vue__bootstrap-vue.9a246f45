@@ -152,7 +152,7 @@ export const BDropdown = /*#__PURE__*/ extend({
           ...this.toggleAttrs,
           // Must have attributes
           id: this.safeId('_BV_toggle_'),
-          'aria-haspopup': ariaHasPopupRoles.includes(role) ? role : 'false',
+          'aria-haspopup': 'false',
           'aria-expanded': toString(visible)
         },
         props: {
@@ -179,14 +179,14 @@ export const BDropdown = /*#__PURE__*/ extend({
         attrs: {
           role,
           tabindex: '-1',
-          'aria-labelledby': this.safeId(split ? '_BV_button_' : '_BV_toggle_')
+          'aria-labelledby': this.safeId('_BV_button_')
         },
         on: {
           keydown: this.onKeydown // Handle UP, DOWN and ESC
         },
         ref: 'menu'
       },
-      [!this.lazy || visible ? this.normalizeSlot(SLOT_NAME_DEFAULT, { hide }) : h()]
+      [this.normalizeSlot(SLOT_NAME_DEFAULT, { hide })]
     )
 
     return h(
