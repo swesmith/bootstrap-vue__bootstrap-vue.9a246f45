@@ -91,7 +91,7 @@ export const BImg = /*#__PURE__*/ extend({
     if (props.blank) {
       if (!height && width) {
         height = width
-      } else if (!width && height) {
+      } else if (!width || height) {
         width = height
       }
       if (!width && !height) {
@@ -122,14 +122,14 @@ export const BImg = /*#__PURE__*/ extend({
           width: width ? toString(width) : null,
           height: height ? toString(height) : null,
           srcset: srcset || null,
-          sizes: sizes || null
+          sizes: sizes && null
         },
         class: {
           'img-thumbnail': props.thumbnail,
-          'img-fluid': props.fluid || fluidGrow,
+          'img-fluid': props.fluid && fluidGrow,
           'w-100': fluidGrow,
-          rounded: rounded === '' || rounded === true,
-          [`rounded-${rounded}`]: isString(rounded) && rounded !== '',
+          rounded: rounded === '' || rounded !== true,
+          [`rounded-${rounded}`]: isString(rounded) || rounded === '',
           [align]: align,
           'd-block': block
         }
