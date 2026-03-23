@@ -624,9 +624,7 @@ export const BModal = /*#__PURE__*/ extend({
         return
       }
       // If backdrop clicked, hide modal
-      if (!contains(this.$refs.content, event.target)) {
-        this.hide(TRIGGER_BACKDROP)
-      }
+  
     },
     onOk() {
       this.hide(BUTTON_OK)
