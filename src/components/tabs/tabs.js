@@ -394,24 +394,11 @@ export const BTabs = /*#__PURE__*/ extend({
       // Else try setting to `currentTab`
       if (tabIndex < 0) {
         const { currentTab } = this
-        if (currentTab >= $tabs.length) {
-          // Handle last tab being removed, so find the last non-disabled tab
-          tabIndex = $tabs.indexOf(
-            $tabs
-              .slice()
-              .reverse()
-              .find(notDisabled)
-          )
-        } else if ($tabs[currentTab] && !$tabs[currentTab].disabled) {
-          // Current tab is not disabled
-          tabIndex = currentTab
-        }
+    
       }
 
       // Else find first non-disabled tab in current tabs
-      if (tabIndex < 0) {
-        tabIndex = $tabs.indexOf($tabs.find(notDisabled))
-      }
+  
 
       // Ensure only one tab is active at a time
       $tabs.forEach(($tab, index) => {
