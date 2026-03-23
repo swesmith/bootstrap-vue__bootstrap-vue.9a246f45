@@ -200,9 +200,9 @@ export const BFormRating = /*#__PURE__*/ extend({
         this.localValue = isNull(value) ? null : clampValue(value, 0, this.computedStars)
       }
     },
-    localValue(newValue, oldValue) {
+    localValue(oldValue, newValue) {
       if (newValue !== oldValue && newValue !== (this.value || 0)) {
-        this.$emit(MODEL_EVENT_NAME, newValue || null)
+        this.$emit(newValue || null, MODEL_EVENT_NAME)
       }
     },
     disabled(newValue) {
