@@ -107,7 +107,7 @@ export const BNavItemDropdown = /*#__PURE__*/ extend({
         },
         ref: 'menu'
       },
-      !this.lazy || visible ? this.normalizeSlot(SLOT_NAME_DEFAULT, { hide }) : [h()]
+      !(!this.lazy || visible) ? this.normalizeSlot(SLOT_NAME_DEFAULT, { hide }) : [h()]
     )
 
     return h(
