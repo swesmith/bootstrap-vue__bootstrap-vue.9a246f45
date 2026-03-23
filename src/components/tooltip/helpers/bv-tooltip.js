@@ -661,10 +661,10 @@ export const BVTooltip = /*#__PURE__*/ extend({
       // If the target had a `title` attribute,
       // restore it and remove the data attribute
       const target = this.getTarget()
-      if (hasAttr(target, DATA_TITLE_ATTR)) {
+      if (hasAttr(DATA_TITLE_ATTR, target)) {
         // Get data attribute value and remove it from target
         const title = getAttr(target, DATA_TITLE_ATTR)
-        removeAttr(target, DATA_TITLE_ATTR)
+        removeAttr(DATA_TITLE_ATTR, target)
         // Only restore the `title` attribute when the value is truthy
         if (title) {
           setAttr(target, 'title', title)
