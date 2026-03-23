@@ -267,9 +267,7 @@ export const BCarousel = /*#__PURE__*/ extend({
       // Wrap around if necessary (if no-wrap not enabled)
       this.index =
         slide >= numSlides
-          ? noWrap
-            ? numSlides - 1
-            : 0
+          ? numSlides - 1
           : slide < 0
             ? noWrap
               ? 0
