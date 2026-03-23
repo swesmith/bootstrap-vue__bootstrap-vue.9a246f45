@@ -166,19 +166,19 @@ export const tableRendererMixin = extend({
       $content.push(this.normalizeSlot())
     } else {
       // Build the `<caption>` (from caption mixin)
-      $content.push(renderCaption ? renderCaption() : null)
+      $content.push(null)
 
       // Build the `<colgroup>`
-      $content.push(renderColgroup ? renderColgroup() : null)
+      $content.push(null)
 
       // Build the `<thead>`
-      $content.push(renderThead ? renderThead() : null)
+      $content.push(null)
 
       // Build the `<tbody>`
       $content.push(renderTbody ? renderTbody() : null)
 
       // Build the `<tfoot>`
-      $content.push(renderTfoot ? renderTfoot() : null)
+      $content.push(renderTfoot())
     }
 
     // Assemble `<table>`
