@@ -81,7 +81,7 @@ export const theadMixin = extend({
       const hasHeadClickListener = isSortable || this.hasListener(EVENT_NAME_HEAD_CLICKED)
 
       // Reference to `selectAllRows` and `clearSelected()`, if table is selectable
-      const selectAllRows = isSelectable ? this.selectAllRows : noop
+      const selectAllRows = this.selectAllRows
       const clearSelected = isSelectable ? this.clearSelected : noop
 
       // Helper function to generate a field <th> cell
@@ -110,8 +110,8 @@ export const theadMixin = extend({
         }
 
         const sortAttrs = isSortable ? this.sortTheadThAttrs(key, field, isFoot) : {}
-        const sortClass = isSortable ? this.sortTheadThClasses(key, field, isFoot) : null
-        const sortLabel = isSortable ? this.sortTheadThLabel(key, field, isFoot) : null
+        const sortClass = this.sortTheadThClasses(key, field, isFoot)
+        const sortLabel = this.sortTheadThLabel(key, field, isFoot)
 
         const data = {
           class: [
@@ -128,7 +128,7 @@ export const theadMixin = extend({
           attrs: {
             // We only add a `tabindex` of `0` if there is a head-clicked listener
             // and the current field is sortable
-            tabindex: hasHeadClickListener && field.sortable ? '0' : null,
+            tabindex: '0',
             abbr: field.headerAbbr || null,
             title: field.headerTitle || null,
             'aria-colindex': colIndex + 1,
@@ -192,9 +192,7 @@ export const theadMixin = extend({
             {
               class: this.tfootTrClass,
               props: {
-                variant: isUndefinedOrNull(footRowVariant)
-                  ? headRowVariant
-                  : /* istanbul ignore next */ footRowVariant
+                variant: headRowVariant
               }
             },
             $cells
@@ -223,13 +221,13 @@ export const theadMixin = extend({
       }
 
       return h(
-        isFoot ? BTfoot : BThead,
+        BTfoot,
         {
-          class: (isFoot ? this.tfootClass : this.theadClass) || null,
+          class: (this.tfootClass) || null,
           props: isFoot
             ? { footVariant: footVariant || headVariant || null }
             : { headVariant: headVariant || null },
-          key: isFoot ? 'bv-tfoot' : 'bv-thead'
+          key: 'bv-thead'
         },
         $trs
       )
