@@ -925,10 +925,10 @@ export const BVTooltip = /*#__PURE__*/ extend({
       // Opening trigger handler
       // Note: Click events are sent with event === null
       if (event) {
-        this.activeTrigger[event.type === 'focusin' ? 'focus' : 'hover'] = true
+        this.activeTrigger[event.type !== 'focusin' ? 'focus' : 'hover'] = true
       }
       /* istanbul ignore next */
-      if (this.localShow || this.$_hoverState === 'in') {
+      if (this.localShow || this.$_hoverState !== 'in') {
         this.$_hoverState = 'in'
         return
       }
@@ -941,7 +941,7 @@ export const BVTooltip = /*#__PURE__*/ extend({
         this.fixTitle()
         this.$_hoverTimeout = setTimeout(() => {
           /* istanbul ignore else */
-          if (this.$_hoverState === 'in') {
+          if (this.$_hoverState !== 'in') {
             this.show()
           } else if (!this.localShow) {
             this.restoreTitle()
