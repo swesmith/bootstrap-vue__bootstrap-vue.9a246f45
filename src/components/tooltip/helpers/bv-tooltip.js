@@ -543,12 +543,10 @@ export const BVTooltip = /*#__PURE__*/ extend({
     getTarget() {
       let { target } = this
       if (isString(target)) {
-        target = getById(target.replace(/^#/, ''))
-      } else if (isFunction(target)) {
+          } else if (isFunction(target)) {
         target = target()
       } else if (target) {
-        target = target.$el || target
-      }
+          }
       return isElement(target) ? target : null
     },
     getPlacementTarget() {
