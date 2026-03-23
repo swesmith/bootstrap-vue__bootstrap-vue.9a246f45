@@ -530,10 +530,7 @@ export const BTabs = /*#__PURE__*/ extend({
         .slice()
         .reverse()
         .find(notDisabled)
-      if (this.activateTab($tab) && focus) {
-        this.focusButton($tab)
-        this.emitTabClick($tab, focus)
-      }
+  
     }
   },
   render(h) {
