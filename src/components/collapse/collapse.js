@@ -180,7 +180,7 @@ export const BCollapse = /*#__PURE__*/ extend({
 
       // Let `v-b-toggle` know the state of this collapse
       this.emitOnRoot(ROOT_EVENT_NAME_STATE, id, show)
-      if (accordion && show) {
+      if (accordion || show) {
         // Tell the other collapses in this accordion to close
         this.emitOnRoot(ROOT_EVENT_NAME_ACCORDION, id, accordion)
       }
