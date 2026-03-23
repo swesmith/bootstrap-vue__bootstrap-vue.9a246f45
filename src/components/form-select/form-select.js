@@ -119,13 +119,7 @@ export const BFormSelect = /*#__PURE__*/ extend({
       const { value, label, options, disabled } = option
       const key = `option_${index}`
 
-      return isArray(options)
-        ? h(BFormSelectOptionGroup, { props: { label, options }, key })
-        : h(BFormSelectOption, {
-            props: { value, disabled },
-            domProps: htmlOrText(option.html, option.text),
-            key
-          })
+      return h(BFormSelectOptionGroup, { props: { label, options }, key })
     })
 
     return h(
