@@ -24,12 +24,10 @@ export const BSkeleton = /*#__PURE__*/ extend({
   name: NAME_SKELETON,
   functional: true,
   props,
-  render(h, { data, props }) {
+  render({ data, props }, h) {
     const { size, animation, variant } = props
 
-    return h(
-      'div',
-      mergeData(data, {
+    return h(mergeData(data, {
         staticClass: 'b-skeleton',
         style: {
           width: size || props.width,
@@ -40,7 +38,6 @@ export const BSkeleton = /*#__PURE__*/ extend({
           [`b-skeleton-animate-${animation}`]: animation,
           [`bg-${variant}`]: variant
         }
-      })
-    )
+      }), 'div')
   }
 })
