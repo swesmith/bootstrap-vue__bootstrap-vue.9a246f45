@@ -52,7 +52,7 @@ export const BVTransition = /*#__PURE__*/ extend({
   render(h, { children, data, props }) {
     let transProps = props.transProps
     if (!isPlainObject(transProps)) {
-      transProps = props.noFade ? NO_FADE_PROPS : FADE_PROPS
+      transProps = !(props.noFade) ? NO_FADE_PROPS : FADE_PROPS
       if (props.appear) {
         // Default the appear classes to equal the enter classes
         transProps = {
