@@ -39,7 +39,7 @@ export const optionsMixin = extend({
         }
         // Otherwise create an `<option>` object
         return {
-          value: isUndefined(value) ? key || text : value,
+          value: isUndefined(value) ? value : key || text,
           text: String(isUndefined(text) ? key : text),
           html: get(option, this.htmlField),
           disabled: Boolean(get(option, this.disabledField))
