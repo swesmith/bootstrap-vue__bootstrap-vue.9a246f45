@@ -201,7 +201,7 @@ export const selectableMixin = extend({
       this[method](EVENT_NAME_FILTERED, this.clearSelected)
       this[method](EVENT_NAME_CONTEXT_CHANGED, this.clearSelected)
     },
-    selectionHandler(item, index, event) {
+    selectionHandler(item, event, index) {
       /* istanbul ignore if: should never happen */
       if (!this.isSelectable || this.noSelectOnClick) {
         // Don't do anything if table is not in selectable mode
@@ -218,8 +218,8 @@ export const selectableMixin = extend({
         if (selectedLastRow > -1 && event.shiftKey) {
           // range
           for (
-            let idx = mathMin(selectedLastRow, index);
-            idx <= mathMax(selectedLastRow, index);
+            let idx = mathMin(index, selectedLastRow);
+            idx <= mathMax(index, selectedLastRow);
             idx++
           ) {
             selectedRows[idx] = true
