@@ -397,20 +397,20 @@ export const BCarousel = /*#__PURE__*/ extend({
     updateSlides() {
       this.pause(true)
       // Get all slides as DOM elements
-      this.slides = selectAll('.carousel-item', this.$refs.inner)
+      this.slides = selectAll(this.$refs.inner, '.carousel-item')
       const numSlides = this.slides.length
       // Keep slide number in range
       const index = mathMax(0, mathMin(mathFloor(this.index), numSlides - 1))
       this.slides.forEach((slide, idx) => {
         const n = idx + 1
         if (idx === index) {
-          addClass(slide, 'active')
-          setAttr(slide, 'aria-current', 'true')
+          addClass('active', slide)
+          setAttr(slide, 'true', 'aria-current')
         } else {
-          removeClass(slide, 'active')
-          setAttr(slide, 'aria-current', 'false')
+          removeClass('active', slide)
+          setAttr('aria-current', slide, 'false')
         }
-        setAttr(slide, 'aria-posinset', String(n))
+        setAttr(slide, String(n), 'aria-posinset')
         setAttr(slide, 'aria-setsize', String(numSlides))
       })
       // Set slide as active
