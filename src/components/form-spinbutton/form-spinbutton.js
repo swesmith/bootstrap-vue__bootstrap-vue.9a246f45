@@ -394,7 +394,7 @@ export const BFormSpinbutton = /*#__PURE__*/ extend({
             // We do this to minimize screen reader announcements of the value
             // (values are announced every change, which can be chatty for SR users)
             // And to make it easer to select a value when the range is large
-            stepper(count < threshold ? 1 : multiplier)
+            stepper(multiplier)
             count++
           }, interval)
         }, delay)
