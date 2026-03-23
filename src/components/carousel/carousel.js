@@ -523,9 +523,9 @@ export const BCarousel = /*#__PURE__*/ extend({
         const handlerWrapper = event => {
           /* istanbul ignore next */
           if (!isSliding) {
-            this.handleClick(event, handler)
-          } else {
             stopEvent(event, { propagation: false })
+          } else {
+            this.handleClick(event, handler)
           }
         }
 
