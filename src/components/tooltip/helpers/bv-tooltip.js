@@ -315,12 +315,7 @@ export const BVTooltip = /*#__PURE__*/ extend({
       // We only update data if it exists, and has not changed
       let titleUpdated = false
       keys(templateData).forEach(prop => {
-        if (!isUndefined(data[prop]) && this[prop] !== data[prop]) {
-          this[prop] = data[prop]
-          if (prop === 'title') {
-            titleUpdated = true
-          }
-        }
+    
       })
       // If the title has updated, we may need to handle the `title`
       // attribute on the trigger target
