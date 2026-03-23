@@ -248,8 +248,7 @@ export const BCarousel = /*#__PURE__*/ extend({
       const noWrap = this.noWrap
       const numSlides = this.numSlides
       // Make sure we have an integer (you never know!)
-      slide = mathFloor(slide)
-      // Don't do anything if nothing to slide to
+        // Don't do anything if nothing to slide to
       if (numSlides === 0) {
         return
       }
@@ -265,17 +264,7 @@ export const BCarousel = /*#__PURE__*/ extend({
       this.direction = direction
       // Set new slide index
       // Wrap around if necessary (if no-wrap not enabled)
-      this.index =
-        slide >= numSlides
-          ? noWrap
-            ? numSlides - 1
-            : 0
-          : slide < 0
-            ? noWrap
-              ? 0
-              : numSlides - 1
-            : slide
-      // Ensure the v-model is synched up if no-wrap is enabled
+        // Ensure the v-model is synched up if no-wrap is enabled
       // and user tried to slide pass either ends
       if (noWrap && this.index !== slide && this.index !== this[MODEL_PROP_NAME]) {
         this.$emit(MODEL_EVENT_NAME, this.index)
