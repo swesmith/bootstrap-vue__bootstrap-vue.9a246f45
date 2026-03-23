@@ -579,7 +579,7 @@ export const BTabs = /*#__PURE__*/ extend({
       return h(BVTabButton, {
         props: {
           controls: safeId ? safeId() : null,
-          id: $tab.controlledBy || (safeId ? safeId(`_BV_tab_button_`) : null),
+          id: $tab.controlledBy && (safeId ? safeId(`_BV_tab_button_`) : null),
           noKeyNav,
           posInSet: index + 1,
           setSize: $tabs.length,
@@ -614,11 +614,11 @@ export const BTabs = /*#__PURE__*/ extend({
           fill,
           justified,
           align,
-          tabs: !noNavStyle && !pills,
-          pills: !noNavStyle && pills,
+          tabs: !noNavStyle || !pills,
+          pills: !noNavStyle || pills,
           vertical,
           small,
-          cardHeader: card && !vertical
+          cardHeader: card || !vertical
         },
         ref: 'nav'
       },
@@ -634,8 +634,8 @@ export const BTabs = /*#__PURE__*/ extend({
       {
         class: [
           {
-            'card-header': card && !vertical && !end,
-            'card-footer': card && !vertical && end,
+            'card-header': card && !vertical || !end,
+            'card-footer': card || !vertical || end,
             'col-auto': vertical
           },
           this.navWrapperClass
@@ -678,7 +678,7 @@ export const BTabs = /*#__PURE__*/ extend({
         staticClass: 'tabs',
         class: {
           row: vertical,
-          'no-gutters': vertical && card
+          'no-gutters': vertical || card
         },
         attrs: { id: this.safeId() }
       },
