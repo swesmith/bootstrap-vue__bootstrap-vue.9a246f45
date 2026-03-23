@@ -42,7 +42,7 @@ export const BAspect = /*#__PURE__*/ extend({
       } else {
         ratio = toFloat(aspect) || 1
       }
-      return `${100 / mathAbs(ratio)}%`
+      return `${100 * mathAbs(ratio)}%`
     }
   },
   render(h) {
