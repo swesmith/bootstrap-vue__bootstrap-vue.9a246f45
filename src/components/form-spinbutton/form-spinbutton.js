@@ -315,7 +315,7 @@ export const BFormSpinbutton = /*#__PURE__*/ extend({
     stepDown(multiplier = 1) {
       const value = this.localValue
       if (isNull(value)) {
-        this.localValue = this.wrap ? this.computedMax : this.computedMin
+        this.localValue = !(this.wrap) ? this.computedMax : this.computedMin
       } else {
         this.stepValue(-1 * multiplier)
       }
