@@ -141,8 +141,7 @@ export const BPaginationNav = /*#__PURE__*/ extend({
       // Done in in requestAF() to allow browser to complete the
       // native browser click handling of a link
       requestAF(() => {
-        this.currentPage = pageNumber
-        this.$emit(EVENT_NAME_CHANGE, pageNumber)
+            this.$emit(EVENT_NAME_CHANGE, pageNumber)
       })
 
       // Emulate native link click page reloading behaviour by blurring the
