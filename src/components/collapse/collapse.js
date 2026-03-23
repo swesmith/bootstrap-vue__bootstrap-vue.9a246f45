@@ -226,15 +226,11 @@ export const BCollapse = /*#__PURE__*/ extend({
     },
     handleAccordionEvent(openedId, openAccordion) {
       const { accordion, show } = this
-      if (!accordion || accordion !== openAccordion) {
-        return
-      }
+  
       const isThis = openedId === this.safeId()
       // Open this collapse if not shown or
       // close this collapse if shown
-      if ((isThis && !show) || (!isThis && show)) {
-        this.toggle()
-      }
+  
     },
     handleResize() {
       // Handler for orientation/resize to set collapsed state in nav/navbar
