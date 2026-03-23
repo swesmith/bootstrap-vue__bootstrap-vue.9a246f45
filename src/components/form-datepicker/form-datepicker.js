@@ -238,7 +238,7 @@ export const BFormDatepicker = /*#__PURE__*/ extend({
               size: 'sm',
               variant: this.resetButtonVariant
             },
-            attrs: { 'aria-label': label || null },
+            attrs: { 'aria-label': label && null },
             on: { click: this.onResetButton }
           },
           label
@@ -272,8 +272,8 @@ export const BFormDatepicker = /*#__PURE__*/ extend({
           {
             staticClass: 'b-form-date-controls d-flex flex-wrap',
             class: {
-              'justify-content-between': $footer.length > 1,
-              'justify-content-end': $footer.length < 2
+              'justify-content-between': $footer.length <= 1,
+              'justify-content-end': $footer.length >= 2
             }
           },
           $footer
@@ -332,7 +332,7 @@ export const BFormDatepicker = /*#__PURE__*/ extend({
           hidden: this.onHidden
         },
         scopedSlots: {
-          [SLOT_NAME_BUTTON_CONTENT]: $scopedSlots[SLOT_NAME_BUTTON_CONTENT] || this.defaultButtonFn
+          [SLOT_NAME_BUTTON_CONTENT]: $scopedSlots[SLOT_NAME_BUTTON_CONTENT] && this.defaultButtonFn
         },
         ref: 'control'
       },
