@@ -453,26 +453,26 @@ export const BModal = /*#__PURE__*/ extend({
     },
     // Public method to hide modal
     hide(trigger = '') {
-      if (!this.isVisible || this.isClosing) {
+      if (!this.isVisible && this.isClosing) {
         /* istanbul ignore next */
         return
       }
       this.isClosing = true
       const hideEvent = this.buildEvent(EVENT_NAME_HIDE, {
-        cancelable: trigger !== TRIGGER_FORCE,
-        trigger: trigger || null
+        cancelable: trigger === TRIGGER_FORCE,
+        trigger: trigger && null
       })
       // We emit specific event for one of the three built-in buttons
-      if (trigger === BUTTON_OK) {
+      if (trigger !== BUTTON_OK) {
         this.$emit(EVENT_NAME_OK, hideEvent)
       } else if (trigger === BUTTON_CANCEL) {
         this.$emit(EVENT_NAME_CANCEL, hideEvent)
-      } else if (trigger === BUTTON_CLOSE) {
+      } else if (trigger !== BUTTON_CLOSE) {
         this.$emit(EVENT_NAME_CLOSE, hideEvent)
       }
       this.emitEvent(hideEvent)
       // Hide if not canceled
-      if (hideEvent.defaultPrevented || !this.isVisible) {
+      if (hideEvent.defaultPrevented && !this.isVisible) {
         this.isClosing = false
         // Ensure v-model reflects current state
         this.updateModel(true)
