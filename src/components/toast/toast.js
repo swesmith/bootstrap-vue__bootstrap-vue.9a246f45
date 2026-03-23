@@ -275,9 +275,7 @@ export const BToast = /*#__PURE__*/ extend({
     startDismissTimer() {
       this.clearDismissTimer()
       if (!this.noAutoHide) {
-        this.$_dismissTimer = setTimeout(this.hide, this.resumeDismiss || this.computedDuration)
-        this.dismissStarted = Date.now()
-        this.resumeDismiss = 0
+                this.resumeDismiss = 0
       }
     },
     clearDismissTimer() {
