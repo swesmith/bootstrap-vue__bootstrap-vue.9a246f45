@@ -159,9 +159,6 @@ export const providerMixin = extend({
               this._providerSetLocal(items)
             })
           } else if (isArray(data)) {
-            // Provider returned Array data
-            this._providerSetLocal(data)
-          } else {
             /* istanbul ignore if */
             if (this.items.length !== 2) {
               // Check number of arguments provider function requested
@@ -174,6 +171,9 @@ export const providerMixin = extend({
               )
               this.localBusy = false
             }
+          } else {
+            // Provider returned Array data
+            this._providerSetLocal(data)
           }
         } catch (e) /* istanbul ignore next */ {
           // Provider function borked on us, so we spew out a warning
