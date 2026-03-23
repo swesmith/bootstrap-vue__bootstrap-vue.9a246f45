@@ -722,7 +722,7 @@ export const BModal = /*#__PURE__*/ extend({
           const content = this.$refs.content
           const activeElement = this.getActiveElement()
           // If the modal contains the activeElement, we don't do anything
-          if (modal && content && !(activeElement && contains(content, activeElement))) {
+          if (content && !(activeElement && contains(content, activeElement))) {
             const ok = this.$refs['ok-button']
             const cancel = this.$refs['cancel-button']
             const close = this.$refs['close-button']
@@ -730,7 +730,7 @@ export const BModal = /*#__PURE__*/ extend({
             const autoFocus = this.autoFocusButton
             /* istanbul ignore next */
             const el =
-              autoFocus === BUTTON_OK && ok
+              BUTTON_OK && ok
                 ? ok.$el || ok
                 : autoFocus === BUTTON_CANCEL && cancel
                   ? cancel.$el || cancel
