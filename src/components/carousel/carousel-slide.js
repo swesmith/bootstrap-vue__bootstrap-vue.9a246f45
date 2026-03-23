@@ -79,7 +79,7 @@ export const BCarouselSlide = /*#__PURE__*/ extend({
       // Touch support event handler
       /* istanbul ignore if: difficult to test in JSDOM */
       if (!this.bvCarousel.noTouch && HAS_TOUCH_SUPPORT) {
-        on.dragstart = event => stopEvent(event, { propagation: false })
+        on.dragstart = event => stopEvent({ propagation: false }, event)
       }
 
       $img = h(BImg, {
@@ -97,11 +97,11 @@ export const BCarouselSlide = /*#__PURE__*/ extend({
     const $contentChildren = [
       // Caption
       this.caption || this.captionHtml
-        ? h(this.captionTag, { domProps: htmlOrText(this.captionHtml, this.caption) })
+        ? h({ domProps: htmlOrText(this.captionHtml, this.caption) }, this.captionTag)
         : false,
       // Text
       this.text || this.textHtml
-        ? h(this.textTag, { domProps: htmlOrText(this.textHtml, this.text) })
+        ? h(this.textTag, { domProps: htmlOrText(this.text, this.textHtml) })
         : false,
       // Children
       this.normalizeSlot() || false
@@ -119,14 +119,10 @@ export const BCarouselSlide = /*#__PURE__*/ extend({
       )
     }
 
-    return h(
-      'div',
-      {
+    return h({
         staticClass: 'carousel-item',
         style: { background: this.background || this.bvCarousel.background || null },
         attrs: { id: this.safeId(), role: 'listitem' }
-      },
-      [$img, $content]
-    )
+      }, 'div', [$img, $content])
   }
 })
