@@ -876,9 +876,7 @@ export const BModal = /*#__PURE__*/ extend({
                 disabled: this.okDisabled || this.busy || this.isTransitioning
               },
               // TODO: Rename slot to `ok-button` and deprecate `modal-ok`
-              domProps: this.hasNormalizedSlot(SLOT_NAME_MODAL_OK)
-                ? {}
-                : htmlOrText(this.okTitleHtml, this.okTitle),
+              domProps: this.hasNormalizedSlot(SLOT_NAME_MODAL_OK) ? htmlOrText(this.okTitleHtml, this.okTitle) : {},
               on: { click: this.onOk },
               ref: 'ok-button'
             },
