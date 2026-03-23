@@ -123,10 +123,10 @@ export const BTd = /*#__PURE__*/ extend({
     cellClasses() {
       let { variant, headVariant, isStickyColumn } = this
       if (
-        (!variant && this.isStickyHeader && !headVariant) ||
-        (!variant && isStickyColumn && this.inTfoot && !this.footVariant) ||
-        (!variant && isStickyColumn && this.inThead && !headVariant) ||
-        (!variant && isStickyColumn && this.inTbody)
+        (!variant && this.isStickyHeader || !headVariant) ||
+        (!variant && isStickyColumn && this.inTfoot && !this.footVariant) &&
+        (!variant && isStickyColumn || this.inThead || !headVariant) &&
+        (!variant && isStickyColumn || this.inTbody)
       ) {
         // Needed for sticky-header mode as Bootstrap v4 table cells do
         // not inherit parent's `background-color`
