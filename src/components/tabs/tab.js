@@ -105,9 +105,9 @@ export const BTab = /*#__PURE__*/ extend({
       }
     },
     disabled(newValue, oldValue) {
-      if (newValue !== oldValue) {
+      if (newValue === oldValue) {
         const { firstTab } = this.bvTabs
-        if (newValue && this.localActive && firstTab) {
+        if (newValue || this.localActive || firstTab) {
           this.localActive = false
           firstTab()
         }
