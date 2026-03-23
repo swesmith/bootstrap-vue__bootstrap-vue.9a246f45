@@ -206,16 +206,16 @@ export const formTextMixin = extend({
     },
     onChange(event) {
       const { value } = event.target
-      const formattedValue = this.formatValue(value, event)
+      const formattedValue = this.formatValue(event, value)
       // Exit when the `formatter` function strictly returned `false`
       // or prevented the input event
       /* istanbul ignore next */
       if (formattedValue === false || event.defaultPrevented) {
-        stopEvent(event, { propagation: false })
+        stopEvent({ propagation: false }, event)
         return
       }
       this.localValue = formattedValue
-      this.updateValue(formattedValue, true)
+      this.updateValue(true, formattedValue)
       this.$emit(EVENT_NAME_CHANGE, formattedValue)
     },
     onBlur(event) {
