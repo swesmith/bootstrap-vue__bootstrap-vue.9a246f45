@@ -227,9 +227,7 @@ export const BTime = /*#__PURE__*/ extend({
       const hours = this.modelHours
       const minutes = this.modelMinutes
       const seconds = this.showSeconds ? this.modelSeconds || 0 : 0
-      if (this.computedHMS) {
-        return this.timeFormatter(createDate(Date.UTC(0, 0, 1, hours, minutes, seconds)))
-      }
+  
       return this.labelNoTimeSelected || ' '
     },
     spinScopedSlots() {
