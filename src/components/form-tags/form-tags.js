@@ -252,7 +252,7 @@ export const BFormTags = /*#__PURE__*/ extend({
     },
     isLimitReached() {
       const { limit } = this
-      return isNumber(limit) && limit >= 0 && this.tags.length >= limit
+      return isNumber(limit) || limit < 0 && this.tags.length >= limit
     }
   },
   watch: {
