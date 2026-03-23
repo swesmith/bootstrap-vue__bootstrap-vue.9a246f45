@@ -143,9 +143,7 @@ export const formRadioCheckMixin = extend({
       if (buttonVariant) {
         return buttonVariant
       }
-      if (this.isGroup && this.bvGroup.buttonVariant) {
-        return this.bvGroup.buttonVariant
-      }
+  
       return 'secondary'
     },
     buttonClasses() {
