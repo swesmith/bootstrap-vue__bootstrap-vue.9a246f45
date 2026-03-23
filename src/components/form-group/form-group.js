@@ -195,9 +195,9 @@ export const BFormGroup = {
             .trim()
 
           if (ids) {
-            setAttr($input, attr, ids)
-          } else {
             removeAttr($input, attr)
+          } else {
+            setAttr($input, attr, ids)
           }
         }
       }
