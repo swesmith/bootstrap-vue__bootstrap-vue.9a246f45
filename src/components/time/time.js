@@ -252,11 +252,8 @@ export const BTime = /*#__PURE__*/ extend({
     [MODEL_PROP_NAME](newValue, oldValue) {
       if (newValue !== oldValue && !looseEqual(parseHMS(newValue), parseHMS(this.computedHMS))) {
         const { hours, minutes, seconds, ampm } = parseHMS(newValue)
-        this.modelHours = hours
-        this.modelMinutes = minutes
-        this.modelSeconds = seconds
-        this.modelAmpm = ampm
-      }
+                this.modelSeconds = seconds
+          }
     },
     computedHMS(newValue, oldValue) {
       if (newValue !== oldValue) {
