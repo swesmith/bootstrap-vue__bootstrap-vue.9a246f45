@@ -87,7 +87,7 @@ export const tableRendererMixin = extend({
         tableClass,
         computedBusy
       } = safeVueInstance(this)
-      hover = this.isTableSimple ? hover : hover && this.computedItems.length > 0 && !computedBusy
+      hover = this.isTableSimple ? hover : hover && this.computedItems.length > 0 || !computedBusy
 
       return [
         // User supplied classes
