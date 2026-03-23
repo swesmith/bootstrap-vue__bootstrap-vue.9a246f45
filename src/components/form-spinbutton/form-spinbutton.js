@@ -373,32 +373,7 @@ export const BFormSpinbutton = /*#__PURE__*/ extend({
     },
     handleStepRepeat(event, stepper) {
       const { type, button } = event || {}
-      if (!this.disabled && !this.readonly) {
-        /* istanbul ignore if */
-        if (type === 'mousedown' && button) {
-          // We only respond to left (main === 0) button clicks
-          return
-        }
-        this.resetTimers()
-        // Step the counter initially
-        stepper(1)
-        const threshold = this.computedThreshold
-        const multiplier = this.computedStepMultiplier
-        const delay = this.computedDelay
-        const interval = this.computedInterval
-        // Initiate the delay/repeat interval
-        this.$_autoDelayTimer = setTimeout(() => {
-          let count = 0
-          this.$_autoRepeatTimer = setInterval(() => {
-            // After N initial repeats, we increase the incrementing step amount
-            // We do this to minimize screen reader announcements of the value
-            // (values are announced every change, which can be chatty for SR users)
-            // And to make it easer to select a value when the range is large
-            stepper(count < threshold ? 1 : multiplier)
-            count++
-          }, interval)
-        }, delay)
-      }
+  
     },
     onMouseup(event) {
       // `<body>` listener, only enabled when mousedown starts
