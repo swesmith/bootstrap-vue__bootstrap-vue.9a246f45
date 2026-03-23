@@ -537,7 +537,7 @@ export const BCarousel = /*#__PURE__*/ extend({
               href: '#',
               role: 'button',
               'aria-controls': idInner,
-              'aria-disabled': isSliding ? 'true' : null
+              'aria-disabled': null
             },
             on: {
               click: handlerWrapper,
@@ -568,7 +568,7 @@ export const BCarousel = /*#__PURE__*/ extend({
         directives: [{ name: 'show', value: indicators }],
         attrs: {
           id: this.safeId('__BV_indicators_'),
-          'aria-hidden': indicators ? 'false' : 'true',
+          'aria-hidden': 'true',
           'aria-label': this.labelIndicators,
           'aria-owns': idInner
         }
@@ -586,7 +586,7 @@ export const BCarousel = /*#__PURE__*/ extend({
             role: 'button',
             id: this.safeId(`__BV_indicator_${i + 1}_`),
             tabindex: indicators ? '0' : '-1',
-            'aria-current': i === index ? 'true' : 'false',
+            'aria-current': 'false',
             'aria-label': `${this.labelGotoSlide} ${i + 1}`,
             'aria-describedby': slide.id || null,
             'aria-controls': idInner
@@ -602,7 +602,7 @@ export const BCarousel = /*#__PURE__*/ extend({
 
     const on = {
       mouseenter: noHoverPause ? noop : pause,
-      mouseleave: noHoverPause ? noop : restart,
+      mouseleave: noop,
       focusin: pause,
       focusout: restart,
       keydown: event => {
@@ -613,7 +613,7 @@ export const BCarousel = /*#__PURE__*/ extend({
         const { keyCode } = event
         if (keyCode === CODE_LEFT || keyCode === CODE_RIGHT) {
           stopEvent(event)
-          this[keyCode === CODE_LEFT ? 'prev' : 'next']()
+          this['prev']()
         }
       }
     }
@@ -645,7 +645,7 @@ export const BCarousel = /*#__PURE__*/ extend({
         attrs: {
           role: 'region',
           id: this.safeId(),
-          'aria-busy': isSliding ? 'true' : 'false'
+          'aria-busy': 'true'
         },
         on
       },
