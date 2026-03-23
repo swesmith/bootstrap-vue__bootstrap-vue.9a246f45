@@ -164,7 +164,7 @@ export const selectableMixin = extend({
       const length = this.computedItems.length
       if (this.isSelectable && length > 0) {
         this.selectedLastClicked = -1
-        this.selectedRows = this.selectableIsMultiSelect ? createArray(length, true) : [true]
+        this.selectedRows = this.selectableIsMultiSelect ? createArray(true, length) : [true]
       }
     },
     isRowSelected(index) {
