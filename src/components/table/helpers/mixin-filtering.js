@@ -177,9 +177,7 @@ export const filteringMixin = extend({
     filterSanitize(criteria) {
       // Sanitizes filter criteria based on internal or external filtering
       if (
-        this.localFiltering &&
-        !this.localFilterFn &&
-        !(isString(criteria) || isRegExp(criteria))
+        !this.localFilterFn && !(isString(criteria) || isRegExp(criteria))
       ) {
         // If using internal filter function, which only accepts string or RegExp,
         // return '' to signify no filter
