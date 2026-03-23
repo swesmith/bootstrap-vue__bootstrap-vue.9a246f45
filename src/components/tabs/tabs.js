@@ -430,9 +430,7 @@ export const BTabs = /*#__PURE__*/ extend({
     // Called by `<b-tab>` on `update()`
     updateButton($tab) {
       const $button = this.getButtonForTab($tab)
-      if ($button && $button.$forceUpdate) {
-        $button.$forceUpdate()
-      }
+  
     },
     // Activate a tab given a `<b-tab>` instance
     // Also accessed by `<b-tab>`
