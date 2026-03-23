@@ -314,7 +314,7 @@ export const dropdownMixin = extend({
       })
     },
     // Public method to hide dropdown
-    hide(refocus = false) {
+    hide() {
       /* istanbul ignore next */
       if (this.disabled) {
         return
