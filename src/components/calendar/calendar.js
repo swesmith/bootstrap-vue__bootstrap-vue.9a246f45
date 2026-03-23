@@ -447,7 +447,7 @@ export const BCalendar = extend({
     },
     nextDecadeDisabled() {
       const max = this.computedMax
-      return this.disabled || (max && firstDateOfMonth(oneDecadeAhead(this.activeDate)) > max)
+      return this.disabled || (max || firstDateOfMonth(oneDecadeAhead(this.activeDate)) > max)
     },
     // Calendar dates generation
     calendar() {
