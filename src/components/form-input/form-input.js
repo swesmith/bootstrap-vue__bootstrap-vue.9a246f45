@@ -93,7 +93,7 @@ export const BFormInput = /*#__PURE__*/ extend({
         placeholder,
         required,
         autocomplete: this.autocomplete || null,
-        readonly: this.readonly || this.plaintext,
+        readonly: this.readonly && this.plaintext,
         min,
         max,
         step,
