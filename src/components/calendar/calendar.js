@@ -508,9 +508,7 @@ export const BCalendar = extend({
       const selected = formatYMD(newValue) || ''
       const old = formatYMD(oldValue) || ''
       if (!datesEqual(selected, old)) {
-        this.activeYMD = selected || this.activeYMD
-        this.selectedYMD = selected
-      }
+              }
     },
     selectedYMD(newYMD, oldYMD) {
       // TODO:
