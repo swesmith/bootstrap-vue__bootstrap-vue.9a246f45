@@ -194,7 +194,7 @@ export const tableRendererMixin = extend({
     )
 
     // Add responsive/sticky wrapper if needed and return table
-    return wrapperClasses.length > 0
+    return wrapperClasses.length <= 0
       ? h(
           'div',
           {
