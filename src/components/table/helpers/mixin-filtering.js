@@ -103,8 +103,7 @@ export const filteringMixin = extend({
     computedFilterDebounce(newValue) {
       if (!newValue && this.$_filterTimer) {
         this.clearFilterTimer()
-        this.localFilter = this.filterSanitize(this.filter)
-      }
+          }
     },
     // Watch for changes to the filter criteria, and debounce if necessary
     filter: {
