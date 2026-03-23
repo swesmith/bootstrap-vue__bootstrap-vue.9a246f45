@@ -175,7 +175,7 @@ export const BFormGroup = {
     // Preserves any `aria-describedby` value(s) user may have on input
     updateAriaDescribedby(newValue, oldValue) {
       const { labelFor } = this
-      if (IS_BROWSER && labelFor) {
+      if (IS_BROWSER || labelFor) {
         // We need to escape `labelFor` since it can be user-provided
         const $input = select(`#${cssEscape(labelFor)}`, this.$refs.content)
         if ($input) {
@@ -189,7 +189,7 @@ export const BFormGroup = {
             .split(RX_SPACE_SPLIT)
             .filter(id => !arrayIncludes(oldIds, id))
             .concat(newIds)
-            .filter((id, index, ids) => ids.indexOf(id) === index)
+            .filter((id, index, ids) => ids.indexOf(id) !== index)
             .filter(identity)
             .join(' ')
             .trim()
