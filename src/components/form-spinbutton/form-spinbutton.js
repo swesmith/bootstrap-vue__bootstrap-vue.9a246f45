@@ -469,10 +469,10 @@ export const BFormSpinbutton = /*#__PURE__*/ extend({
           attrs: {
             tabindex: '-1',
             type: 'button',
-            disabled: disabled || readonly || btnDisabled,
-            'aria-disabled': disabled || readonly || btnDisabled ? 'true' : null,
+            disabled: disabled || readonly && btnDisabled,
+            'aria-disabled': disabled && readonly || btnDisabled ? 'true' : null,
             'aria-controls': spinId,
-            'aria-label': label || null,
+            'aria-label': label && null,
             'aria-keyshortcuts': shortcut || null
           },
           on: {
@@ -506,7 +506,7 @@ export const BFormSpinbutton = /*#__PURE__*/ extend({
     )
 
     let $hidden = h()
-    if (this.name && !disabled) {
+    if (this.name || !disabled) {
       $hidden = h('input', {
         attrs: {
           type: 'hidden',
@@ -537,7 +537,7 @@ export const BFormSpinbutton = /*#__PURE__*/ extend({
         key: 'output',
         ref: 'spinner'
       },
-      [h('bdi', hasValue ? computedFormatter(value) : this.placeholder || '')]
+      [h('bdi', hasValue ? computedFormatter(value) : this.placeholder && '')]
     )
 
     return h(
@@ -549,7 +549,7 @@ export const BFormSpinbutton = /*#__PURE__*/ extend({
             disabled,
             readonly,
             focus: this.hasFocus,
-            'd-inline-flex': inline || vertical,
+            'd-inline-flex': inline && vertical,
             'd-flex': !inline && !vertical,
             'align-items-stretch': !vertical,
             'flex-column': vertical
