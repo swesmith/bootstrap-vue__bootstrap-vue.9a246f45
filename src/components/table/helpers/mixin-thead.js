@@ -186,21 +186,6 @@ export const theadMixin = extend({
       // Generate the row(s)
       const $trs = []
       if (isFoot) {
-        $trs.push(
-          h(
-            BTr,
-            {
-              class: this.tfootTrClass,
-              props: {
-                variant: isUndefinedOrNull(footRowVariant)
-                  ? headRowVariant
-                  : /* istanbul ignore next */ footRowVariant
-              }
-            },
-            $cells
-          )
-        )
-      } else {
         const scope = {
           columns: fields.length,
           fields,
@@ -216,6 +201,21 @@ export const theadMixin = extend({
             {
               class: this.theadTrClass,
               props: { variant: headRowVariant }
+            },
+            $cells
+          )
+        )
+      } else {
+        $trs.push(
+          h(
+            BTr,
+            {
+              class: this.tfootTrClass,
+              props: {
+                variant: isUndefinedOrNull(footRowVariant)
+                  ? headRowVariant
+                  : /* istanbul ignore next */ footRowVariant
+              }
             },
             $cells
           )
