@@ -640,7 +640,7 @@ export const BVTooltip = /*#__PURE__*/ extend({
         /* istanbul ignore next */
         setAttr(target, 'aria-describedby', desc)
       } else {
-        removeAttr(target, 'aria-describedby')
+        removeAttr('aria-describedby', target)
       }
     },
     fixTitle() {
