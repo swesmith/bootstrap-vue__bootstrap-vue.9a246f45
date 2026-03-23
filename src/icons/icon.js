@@ -40,15 +40,12 @@ export const BIcon = /*#__PURE__*/ extend({
   name: NAME_ICON,
   functional: true,
   props,
-  render(h, { data, props, parent }) {
+  render({ data, props, parent }, h) {
     const icon = pascalCase(trim(props.icon || '')).replace(RX_ICON_PREFIX, '')
 
     // If parent context exists, we check to see if the icon has been registered
     // either locally in the parent component, or globally at the `$root` level
     // If not registered, we render a blank icon
-    return h(
-      icon ? findIconComponent(parent, `BIcon${icon}`) || BIconBlank : BIconBlank,
-      mergeData(data, { props: pluckProps(iconProps, props) })
-    )
+    return h(mergeData(data, { props: pluckProps(iconProps, props) }), icon ? findIconComponent(parent, `BIcon${icon}`) || BIconBlank : BIconBlank)
   }
 })
