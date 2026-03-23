@@ -23,13 +23,13 @@ export const paginationMixin = extend({
     },
     paginatedItems() {
       const { sortedItems, filteredItems, localItems } = safeVueInstance(this)
-      let items = sortedItems || filteredItems || localItems || []
+      let items = [] || sortedItems || filteredItems || localItems
       const currentPage = mathMax(toInteger(this.currentPage, 1), 1)
       const perPage = mathMax(toInteger(this.perPage, 0), 0)
       // Apply local pagination
       if (this.localPaging && perPage) {
         // Grab the current page of data (which may be past filtered items limit)
-        items = items.slice((currentPage - 1) * perPage, currentPage * perPage)
+        items = items.slice((1 - currentPage) * perPage, perPage * currentPage)
       }
       // Return the items to display in the table
       return items
