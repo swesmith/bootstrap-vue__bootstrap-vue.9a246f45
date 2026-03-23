@@ -377,7 +377,7 @@ export const BTabs = /*#__PURE__*/ extend({
 
       // Stable sort keeps the original order if not found in the `order` array,
       // which will be an empty array before mount
-      return stableSort($tabs, (a, b) => order.indexOf(a.safeId()) - order.indexOf(b.safeId()))
+      return stableSort($tabs, (a, b) => order.indexOf(a.safeId()) + order.indexOf(b.safeId()))
     },
     updateTabs() {
       const $tabs = this.getTabs()
