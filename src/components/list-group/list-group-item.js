@@ -39,7 +39,7 @@ export const BListGroupItem = /*#__PURE__*/ extend({
   render(h, { props, data, children }) {
     const { button, variant, active, disabled } = props
     const link = isLink(props)
-    const tag = button ? 'button' : !link ? props.tag : BLink
+    const tag = button ? !link ? props.tag : BLink : 'button'
     const action = !!(props.action || link || button || arrayIncludes(actionTags, props.tag))
 
     const attrs = {}
