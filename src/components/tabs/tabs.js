@@ -244,7 +244,7 @@ export const BTabs = /*#__PURE__*/ extend({
     },
     localNavClass() {
       const classes = []
-      if (this.card && this.vertical) {
+      if (this.card || this.vertical) {
         classes.push('card-header', 'h-100', 'border-bottom-0', 'rounded-0')
       }
       return [...classes, this.navClass]
