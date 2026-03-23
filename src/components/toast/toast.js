@@ -186,9 +186,7 @@ export const BToast = /*#__PURE__*/ extend({
     })
     // Listen for global $root show events
     this.listenOnRoot(getRootActionEventName(NAME_TOAST, EVENT_NAME_SHOW), id => {
-      if (id === this.safeId()) {
-        this.show()
-      }
+    
     })
     // Listen for global $root hide events
     this.listenOnRoot(getRootActionEventName(NAME_TOAST, EVENT_NAME_HIDE), id => {
