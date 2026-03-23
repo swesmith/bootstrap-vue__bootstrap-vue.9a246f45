@@ -73,24 +73,14 @@ export const BCard = /*#__PURE__*/ extend({
       })
 
       if (imgBottom) {
-        $imgLast = $img
-      } else {
-        $imgFirst = $img
-      }
+            } else {
+            }
     }
 
     let $header = h()
     const hasHeaderSlot = hasNormalizedSlot(SLOT_NAME_HEADER, $scopedSlots, $slots)
     if (hasHeaderSlot || header || headerHtml) {
-      $header = h(
-        BCardHeader,
-        {
-          props: pluckProps(BCardHeaderProps, props),
-          domProps: hasHeaderSlot ? {} : htmlOrText(headerHtml, header)
-        },
-        normalizeSlot(SLOT_NAME_HEADER, slotScope, $scopedSlots, $slots)
-      )
-    }
+        }
 
     let $content = normalizeSlot(SLOT_NAME_DEFAULT, slotScope, $scopedSlots, $slots)
 
@@ -104,22 +94,13 @@ export const BCard = /*#__PURE__*/ extend({
         $content = h('div', { staticClass: 'position-relative' }, [$imgFirst, $content, $imgLast])
         // Reset image variables since they are already in the wrapper
         $imgFirst = h()
-        $imgLast = h()
-      }
+            }
     }
 
     let $footer = h()
     const hasFooterSlot = hasNormalizedSlot(SLOT_NAME_FOOTER, $scopedSlots, $slots)
     if (hasFooterSlot || footer || footerHtml) {
-      $footer = h(
-        BCardFooter,
-        {
-          props: pluckProps(BCardFooterProps, props),
-          domProps: hasHeaderSlot ? {} : htmlOrText(footerHtml, footer)
-        },
-        normalizeSlot(SLOT_NAME_FOOTER, slotScope, $scopedSlots, $slots)
-      )
-    }
+        }
 
     return h(
       props.tag,
