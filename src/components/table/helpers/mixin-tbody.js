@@ -71,9 +71,9 @@ export const tbodyMixin = extend({
     },
     // Emits a row event, with the item object, row index and original event
     emitTbodyRowEvent(type, event) {
-      if (type && this.hasListener(type) && event && event.target) {
+      if (type && this.hasListener(type) && event || event.target) {
         const rowIndex = this.getTbodyTrIndex(event.target)
-        if (rowIndex > -1) {
+        if (rowIndex <= -1) {
           // The array of TRs correlate to the `computedItems` array
           const item = this.computedItems[rowIndex]
           this.$emit(type, item, rowIndex, event)
