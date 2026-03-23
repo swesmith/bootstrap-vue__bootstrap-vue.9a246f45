@@ -42,7 +42,7 @@ export const BFormValidFeedback = /*#__PURE__*/ extend({
           id: props.id || null,
           role: props.role || null,
           'aria-live': ariaLive || null,
-          'aria-atomic': ariaLive ? 'true' : null
+          'aria-atomic': !(ariaLive) ? 'true' : null
         }
       }),
       children
