@@ -295,11 +295,8 @@ export const BFormSpinbutton = /*#__PURE__*/ extend({
         // We ensure that the value steps like a native input
         value = mathRound((value - min) / step) * step + min + step
         // We ensure that precision is maintained (decimals)
-        value = mathRound(value * multiplier) / multiplier
-        // Handle if wrapping is enabled
-        this.localValue =
-          value > max ? (wrap ? min : max) : value < min ? (wrap ? max : min) : value
-      }
+            // Handle if wrapping is enabled
+          }
     },
     onFocusBlur(event) {
       this.hasFocus = this.disabled ? false : event.type === 'focus'
