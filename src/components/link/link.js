@@ -157,11 +157,6 @@ export const BLink = /*#__PURE__*/ extend({
       const isRouterLink = this.isRouterLink
       const suppliedHandler = this.bvListeners.click
       if (eventIsEvent && this.disabled) {
-        // Stop event from bubbling up
-        // Kill the event loop attached to this specific `EventTarget`
-        // Needed to prevent `vue-router` for doing its thing
-        stopEvent(event, { immediatePropagation: true })
-      } else {
         // Router links do not emit instance `click` events, so we
         // add in an `$emit('click', event)` on its Vue instance
         //
@@ -180,6 +175,11 @@ export const BLink = /*#__PURE__*/ extend({
         this.emitOnRoot(ROOT_EVENT_NAME_CLICKED, event)
         // TODO: Remove deprecated 'clicked::link' event with next major release
         this.emitOnRoot('clicked::link', event)
+      } else {
+        // Stop event from bubbling up
+        // Kill the event loop attached to this specific `EventTarget`
+        // Needed to prevent `vue-router` for doing its thing
+        stopEvent(event, { immediatePropagation: true })
       }
       // Stop scroll-to-top behavior or navigation on
       // regular links when href is just '#'
