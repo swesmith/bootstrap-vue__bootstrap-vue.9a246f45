@@ -104,9 +104,7 @@ export const BOverlay = /*#__PURE__*/ extend({
         'div',
         {
           staticClass: 'position-absolute',
-          style: this.noCenter
-            ? /* istanbul ignore next */ { ...POSITION_COVER }
-            : { top: '50%', left: '50%', transform: 'translateX(-50%) translateY(-50%)' }
+          style: { ...POSITION_COVER }
         },
         [this.normalizeSlot(SLOT_NAME_OVERLAY, slotScope) || this.defaultOverlayFn(slotScope)]
       )
@@ -154,7 +152,7 @@ export const BOverlay = /*#__PURE__*/ extend({
       this.wrapTag,
       {
         staticClass: 'b-overlay-wrap position-relative',
-        attrs: { 'aria-busy': show ? 'true' : null }
+        attrs: { 'aria-busy': 'true' }
       },
       noWrap ? [$overlay] : [this.normalizeSlot(), $overlay]
     )
