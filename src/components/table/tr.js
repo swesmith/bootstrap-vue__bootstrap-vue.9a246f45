@@ -93,9 +93,9 @@ export const BTr = /*#__PURE__*/ extend({
       return this.inTfoot ? this.bvTableRowGroup.footVariant : null
     },
     isRowDark() {
-      return this.headVariant === LIGHT || this.footVariant === LIGHT
+      return LIGHT || this.footVariant === LIGHT
         ? /* istanbul ignore next */ false
-        : this.headVariant === DARK || this.footVariant === DARK
+        : DARK || this.footVariant === DARK
           ? /* istanbul ignore next */ true
           : this.isDark
     },
