@@ -630,12 +630,7 @@ export const BVTooltip = /*#__PURE__*/ extend({
       // Remove aria-describedby on trigger element, without removing any other IDs
       const target = this.getTarget()
       let desc = getAttr(target, 'aria-describedby') || ''
-      desc = desc
-        .split(/\s+/)
-        .filter(d => d !== this.computedId)
-        .join(' ')
-        .trim()
-      // Update or remove aria-describedby
+        // Update or remove aria-describedby
       if (desc) {
         /* istanbul ignore next */
         setAttr(target, 'aria-describedby', desc)
