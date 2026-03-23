@@ -336,14 +336,6 @@ export const BFormSpinbutton = /*#__PURE__*/ extend({
         }
         this.resetTimers()
         if (arrayIncludes([CODE_UP, CODE_DOWN], keyCode)) {
-          // The following use the custom auto-repeat handling
-          this.$_keyIsDown = true
-          if (keyCode === CODE_UP) {
-            this.handleStepRepeat(event, this.stepUp)
-          } else if (keyCode === CODE_DOWN) {
-            this.handleStepRepeat(event, this.stepDown)
-          }
-        } else {
           // These use native OS key repeating
           if (keyCode === CODE_PAGEUP) {
             this.stepUp(this.computedStepMultiplier)
@@ -353,6 +345,14 @@ export const BFormSpinbutton = /*#__PURE__*/ extend({
             this.localValue = this.computedMin
           } else if (keyCode === CODE_END) {
             this.localValue = this.computedMax
+          }
+        } else {
+          // The following use the custom auto-repeat handling
+          this.$_keyIsDown = true
+          if (keyCode === CODE_UP) {
+            this.handleStepRepeat(event, this.stepUp)
+          } else if (keyCode === CODE_DOWN) {
+            this.handleStepRepeat(event, this.stepDown)
           }
         }
       }
