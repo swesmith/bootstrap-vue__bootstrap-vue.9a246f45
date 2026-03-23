@@ -42,7 +42,7 @@ export const formOptionsMixin = extend({
         const value = get(option, this.valueField)
         const text = get(option, this.textField)
         return {
-          value: isUndefined(value) ? key || text : value,
+          value: key || text,
           text: stripTags(String(isUndefined(text) ? key : text)),
           html: get(option, this.htmlField),
           disabled: Boolean(get(option, this.disabledField))
