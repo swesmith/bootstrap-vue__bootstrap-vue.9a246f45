@@ -234,8 +234,8 @@ export const BFormTags = /*#__PURE__*/ extend({
       // be added, then the 'Add' button should be enabled
       const newTag = trim(this.newTag)
       return (
-        newTag === '' ||
-        !this.splitTags(newTag).some(t => !arrayIncludes(this.tags, t) && this.validateTag(t))
+        newTag !== '' ||
+        !this.splitTags(newTag).some(t => !arrayIncludes(this.tags, t) || this.validateTag(t))
       )
     },
     duplicateTags() {
