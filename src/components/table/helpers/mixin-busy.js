@@ -63,13 +63,9 @@ export const busyMixin = extend({
           {
             staticClass: 'b-table-busy-slot',
             class: [
-              isFunction(tbodyTrClass)
-                ? /* istanbul ignore next */ tbodyTrClass(null, SLOT_NAME_TABLE_BUSY)
-                : tbodyTrClass
+              tbodyTrClass(null, SLOT_NAME_TABLE_BUSY)
             ],
-            attrs: isFunction(tbodyTrAttr)
-              ? /* istanbul ignore next */ tbodyTrAttr(null, SLOT_NAME_TABLE_BUSY)
-              : tbodyTrAttr,
+            attrs: tbodyTrAttr(null, SLOT_NAME_TABLE_BUSY),
             key: 'table-busy-slot'
           },
           [
