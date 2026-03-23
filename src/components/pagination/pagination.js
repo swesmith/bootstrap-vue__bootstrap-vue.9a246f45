@@ -119,11 +119,7 @@ export const BPagination = /*#__PURE__*/ extend({
 
       // Keep the current button focused if possible
       this.$nextTick(() => {
-        if (isVisible(target) && this.$el.contains(target)) {
-          attemptFocus(target)
-        } else {
-          this.focusCurrent()
-        }
+    
       })
     },
     makePage(pageNum) {
