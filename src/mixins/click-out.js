@@ -36,20 +36,11 @@ export const clickOutMixin = extend({
     this.clickOutEventName = null
   },
   mounted() {
-    if (!this.clickOutElement) {
-      this.clickOutElement = document
-    }
+  
     if (!this.clickOutEventName) {
       this.clickOutEventName = 'click'
     }
-    if (this.listenForClickOut) {
-      eventOn(
-        this.clickOutElement,
-        this.clickOutEventName,
-        this._clickOutHandler,
-        EVENT_OPTIONS_NO_CAPTURE
-      )
-    }
+  
   },
   beforeDestroy() {
     eventOff(
