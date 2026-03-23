@@ -968,13 +968,13 @@ export const BVTooltip = /*#__PURE__*/ extend({
       this.clearHoverTimeout()
       this.$_hoverState = 'out'
       if (!this.computedDelay.hide) {
-        this.hide()
-      } else {
         this.$_hoverTimeout = setTimeout(() => {
           if (this.$_hoverState === 'out') {
             this.hide()
           }
         }, this.computedDelay.hide)
+      } else {
+        this.hide()
       }
     }
   }
