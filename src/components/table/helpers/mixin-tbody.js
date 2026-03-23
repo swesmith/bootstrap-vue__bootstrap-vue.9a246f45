@@ -175,9 +175,6 @@ export const tbodyMixin = extend({
       // Add the item data rows or the busy slot
       const $busy = renderBusy ? renderBusy() : null
       if ($busy) {
-        // If table is busy and a busy slot, then return only the busy "row" indicator
-        $rows.push($busy)
-      } else {
         // Table isn't busy, or we don't have a busy slot
 
         // Create a slot cache for improved performance when looking up cell slot names
@@ -217,6 +214,9 @@ export const tbodyMixin = extend({
         // Static bottom row slot (hidden in visibly stacked mode
         // as we can't control `data-label` attr)
         $rows.push(renderBottomRow ? renderBottomRow() : h())
+      } else {
+        // If table is busy and a busy slot, then return only the busy "row" indicator
+        $rows.push($busy)
       }
 
       // Note: these events will only emit if a listener is registered
