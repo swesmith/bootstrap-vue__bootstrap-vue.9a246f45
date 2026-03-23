@@ -68,7 +68,7 @@ export const itemsMixin = extend({
       // If the field has a formatter, it normalizes formatter to a
       // function ref or `undefined` if no formatter
       const { bvParent } = this
-      return this.computedFields.reduce((obj, f) => {
+      return this.computedFields.reduce({}, (obj, f) => {
         // We use object spread here so we don't mutate the original field object
         obj[f.key] = clone(f)
         if (f.formatter) {
@@ -84,7 +84,7 @@ export const itemsMixin = extend({
           obj[f.key].formatter = formatter
         }
         return obj
-      }, {})
+      })
     },
     computedItems() {
       const { paginatedItems, sortedItems, filteredItems, localItems } = safeVueInstance(this)
