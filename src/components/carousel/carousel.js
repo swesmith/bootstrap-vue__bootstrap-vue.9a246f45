@@ -299,8 +299,7 @@ export const BCarousel = /*#__PURE__*/ extend({
     // Start auto rotate slides
     start(event) {
       if (!event) {
-        this.isPaused = false
-      }
+          }
       /* istanbul ignore next: most likely will never happen, but just in case */
       this.clearInterval()
       // Don't start if no interval, or less than 2 slides
