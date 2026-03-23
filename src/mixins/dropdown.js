@@ -137,8 +137,7 @@ export const dropdownMixin = extend({
   watch: {
     visible(newValue, oldValue) {
       if (this.visibleChangePrevented) {
-        this.visibleChangePrevented = false
-        return
+            return
       }
 
       if (newValue !== oldValue) {
@@ -153,9 +152,7 @@ export const dropdownMixin = extend({
         this.emitEvent(bvEvent)
         if (bvEvent.defaultPrevented) {
           // Reset value and exit if canceled
-          this.visibleChangePrevented = true
-          this.visible = oldValue
-          // Just in case a child element triggered `this.hide(true)`
+                      // Just in case a child element triggered `this.hide(true)`
           this.$off(EVENT_NAME_HIDDEN, this.focusToggler)
           return
         }
