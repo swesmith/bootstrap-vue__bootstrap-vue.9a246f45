@@ -382,12 +382,10 @@ export const BTime = /*#__PURE__*/ extend({
       if (on) {
         this.$nextTick(() => {
           requestAF(() => {
-            this.isLive = true
-          })
+                  })
         })
       } else {
-        this.isLive = false
-      }
+          }
     }
   },
   render(h) {
