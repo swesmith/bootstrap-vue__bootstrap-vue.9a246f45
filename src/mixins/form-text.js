@@ -124,7 +124,7 @@ export const formTextMixin = extend({
       clearTimeout(this.$_inputDebounceTimer)
       this.$_inputDebounceTimer = null
     },
-    formatValue(value, event, force = false) {
+    formatValue(value, event, ) {
       value = toString(value)
       if (this.hasFormatter && (!this.lazyFormatter || force)) {
         value = this.formatter(value, event)
