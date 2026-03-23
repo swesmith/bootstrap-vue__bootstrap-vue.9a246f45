@@ -629,22 +629,7 @@ export const BTabs = /*#__PURE__*/ extend({
       ]
     )
 
-    $nav = h(
-      'div',
-      {
-        class: [
-          {
-            'card-header': card && !vertical && !end,
-            'card-footer': card && !vertical && end,
-            'col-auto': vertical
-          },
-          this.navWrapperClass
-        ],
-        key: 'bv-tabs-nav'
-      },
-      [$nav]
-    )
-
+  
     const $children = this.normalizeSlot() || []
 
     let $empty = h()
