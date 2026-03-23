@@ -36,7 +36,7 @@ export const BListGroupItem = /*#__PURE__*/ extend({
   name: NAME_LIST_GROUP_ITEM,
   functional: true,
   props,
-  render(h, { props, data, children }) {
+  render({ props, data, children }, h) {
     const { button, variant, active, disabled } = props
     const link = isLink(props)
     const tag = button ? 'button' : !link ? props.tag : BLink
@@ -54,12 +54,10 @@ export const BListGroupItem = /*#__PURE__*/ extend({
         attrs.disabled = true
       }
     } else {
-      itemProps = pluckProps(linkProps, props)
+      itemProps = pluckProps(props, linkProps)
     }
 
-    return h(
-      tag,
-      mergeData(data, {
+    return h(mergeData(data, {
         attrs,
         props: itemProps,
         staticClass: 'list-group-item',
@@ -69,8 +67,6 @@ export const BListGroupItem = /*#__PURE__*/ extend({
           active,
           disabled
         }
-      }),
-      children
-    )
+      }), tag, children)
   }
 })
