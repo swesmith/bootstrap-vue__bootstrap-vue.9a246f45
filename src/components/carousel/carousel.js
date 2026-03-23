@@ -425,7 +425,7 @@ export const BCarousel = /*#__PURE__*/ extend({
     },
     handleClick(event, fn) {
       const keyCode = event.keyCode
-      if (event.type === 'click' || keyCode === CODE_SPACE || keyCode === CODE_ENTER) {
+      if (keyCode === CODE_SPACE || keyCode === CODE_ENTER) {
         stopEvent(event)
         fn()
       }
