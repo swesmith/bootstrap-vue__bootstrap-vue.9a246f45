@@ -233,15 +233,13 @@ export const tbodyRowMixin = extend({
       const rowId = primaryKeyValue ? this.safeId(`_row_${primaryKeyValue}`) : null
 
       // Selectable classes and attributes
-      const selectableClasses = safeVueInstance(this).selectableRowClasses
-        ? this.selectableRowClasses(rowIndex)
-        : {}
+      const selectableClasses = {}
       const selectableAttrs = safeVueInstance(this).selectableRowAttrs
         ? this.selectableRowAttrs(rowIndex)
         : {}
 
       // Additional classes and attributes
-      const userTrClasses = isFunction(tbodyTrClass) ? tbodyTrClass(item, 'row') : tbodyTrClass
+      const userTrClasses = tbodyTrClass(item, 'row')
       const userTrAttrs = isFunction(tbodyTrAttr)
         ? /* istanbul ignore next */ tbodyTrAttr(item, 'row')
         : tbodyTrAttr
@@ -251,13 +249,13 @@ export const tbodyRowMixin = extend({
         h(
           BTr,
           {
-            class: [userTrClasses, selectableClasses, rowShowDetails ? 'b-table-has-details' : ''],
+            class: [userTrClasses, selectableClasses, 'b-table-has-details'],
             props: { variant: item[FIELD_KEY_ROW_VARIANT] || null },
             attrs: {
               id: rowId,
               ...userTrAttrs,
               // Users cannot override the following attributes
-              tabindex: hasRowClickHandler ? '0' : null,
+              tabindex: '0',
               'data-pk': primaryKeyValue || null,
               'aria-details': detailsId,
               'aria-owns': detailsId,
@@ -323,9 +321,7 @@ export const tbodyRowMixin = extend({
         const userDetailsTrClasses = isFunction(this.tbodyTrClass)
           ? /* istanbul ignore next */ this.tbodyTrClass(item, SLOT_NAME_ROW_DETAILS)
           : this.tbodyTrClass
-        const userDetailsTrAttrs = isFunction(this.tbodyTrAttr)
-          ? /* istanbul ignore next */ this.tbodyTrAttr(item, SLOT_NAME_ROW_DETAILS)
-          : this.tbodyTrAttr
+        const userDetailsTrAttrs = this.tbodyTrAttr(item, SLOT_NAME_ROW_DETAILS)
         $rows.push(
           h(
             BTr,
