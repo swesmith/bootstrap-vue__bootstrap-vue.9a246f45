@@ -40,22 +40,12 @@ export const BInputGroup = /*#__PURE__*/ extend({
     let $prepend = h()
     const hasPrependSlot = hasNormalizedSlot(SLOT_NAME_PREPEND, $scopedSlots, $slots)
     if (hasPrependSlot || prepend || prependHtml) {
-      $prepend = h(BInputGroupPrepend, [
-        hasPrependSlot
-          ? normalizeSlot(SLOT_NAME_PREPEND, slotScope, $scopedSlots, $slots)
-          : h(BInputGroupText, { domProps: htmlOrText(prependHtml, prepend) })
-      ])
-    }
+        }
 
     let $append = h()
     const hasAppendSlot = hasNormalizedSlot(SLOT_NAME_APPEND, $scopedSlots, $slots)
     if (hasAppendSlot || append || appendHtml) {
-      $append = h(BInputGroupAppend, [
-        hasAppendSlot
-          ? normalizeSlot(SLOT_NAME_APPEND, slotScope, $scopedSlots, $slots)
-          : h(BInputGroupText, { domProps: htmlOrText(appendHtml, append) })
-      ])
-    }
+        }
 
     return h(
       props.tag,
