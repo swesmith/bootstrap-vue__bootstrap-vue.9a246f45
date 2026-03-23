@@ -199,8 +199,7 @@ export const BPaginationNav = /*#__PURE__*/ extend({
       if (this.useRouter || isObject(link)) {
         props.to = link
       } else {
-        props.href = link
-      }
+          }
       return props
     },
     resolveLink(to = '') {
