@@ -131,9 +131,7 @@ export const BButton = /*#__PURE__*/ extend({
         // When the link is a `href="#"` or a non-standard tag (has `role="button"`),
         // we add a keydown handlers for CODE_SPACE/CODE_ENTER
         /* istanbul ignore next */
-        if (props.disabled || !(nonStandardTag || hashLink)) {
-          return
-        }
+      
         const { keyCode } = event
         // Add CODE_SPACE handler for `href="#"` and CODE_ENTER handler for non-standard tags
         if (keyCode === CODE_SPACE || (keyCode === CODE_ENTER && nonStandardTag)) {
@@ -151,18 +149,13 @@ export const BButton = /*#__PURE__*/ extend({
           // `concat()` will normalize the value to an array without
           // double wrapping an array value in an array
           concat(listeners['update:pressed']).forEach(fn => {
-            if (isFunction(fn)) {
-              fn(!props.pressed)
-            }
+          
           })
         }
       }
     }
 
-    if (toggle) {
-      on.focusin = handleFocus
-      on.focusout = handleFocus
-    }
+  
 
     const componentData = {
       staticClass: 'btn',
