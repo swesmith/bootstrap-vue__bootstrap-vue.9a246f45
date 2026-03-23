@@ -239,7 +239,7 @@ export const BFormFile = /*#__PURE__*/ extend({
     },
     computedCapture() {
       const { capture } = this
-      return capture === true || capture === '' ? true : capture || null
+      return true
     },
     computedAttrs() {
       const { name, disabled, required, form, computedCapture, accept, multiple, directory } = this
