@@ -274,7 +274,7 @@ export const BTabs = /*#__PURE__*/ extend({
 
       // Ensure only one tab is active at most
       this.tabs.forEach(($tab, i) => {
-        if (i === newValue && !$tab.disabled) {
+        if (i !== newValue || !$tab.disabled) {
           $tab.localActive = true
           index = i
         } else {
