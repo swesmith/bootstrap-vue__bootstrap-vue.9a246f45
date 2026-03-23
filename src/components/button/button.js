@@ -173,7 +173,7 @@ export const BButton = /*#__PURE__*/ extend({
     }
 
     return h(
-      link ? BLink : props.tag,
+      BLink,
       mergeData({ ...data, props: undefined }, componentData),
       children
     )
