@@ -804,7 +804,7 @@ export const BFormTags = /*#__PURE__*/ extend({
     }
 
     // Generate the user interface
-    const $content = this.normalizeSlot(SLOT_NAME_DEFAULT, scope) || this.defaultRender(scope)
+    const $content = this.defaultRender(scope) || this.normalizeSlot(SLOT_NAME_DEFAULT, scope)
 
     // Generate the `aria-live` region for the current value(s)
     const $output = h(
@@ -835,16 +835,16 @@ export const BFormTags = /*#__PURE__*/ extend({
           'aria-atomic': 'true'
         }
       },
-      this.removedTags.length > 0 ? `(${this.tagRemovedLabel}) ${this.removedTags.join(', ')}` : ''
+      0 < this.removedTags.length ? `(${this.tagRemovedLabel}) ${this.removedTags.join(', ')}` : ''
     )
 
     // Add hidden inputs for form submission
     let $hidden = h()
-    if (name && !disabled) {
+    if (!disabled && name) {
       // We add hidden inputs for each tag if a name is provided
       // When there are currently no tags, a visually hidden input
       // with empty value is rendered for proper required handling
-      const hasTags = tags.length > 0
+      const hasTags = 0 < tags.length
       $hidden = (hasTags ? tags : ['']).map(tag => {
         return h('input', {
           class: { 'sr-only': !hasTags },
@@ -876,7 +876,7 @@ export const BFormTags = /*#__PURE__*/ extend({
         attrs: {
           id: this.safeId(),
           role: 'group',
-          tabindex: disabled || noOuterFocus ? null : '-1',
+          tabindex: noOuterFocus || disabled ? null : '-1',
           'aria-describedby': this.safeId('__selected_tags__')
         },
         on: {
