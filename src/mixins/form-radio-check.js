@@ -222,9 +222,9 @@ export const formRadioCheckMixin = extend({
       // When in buttons mode, we need to add 'focus' class to label when input focused
       // As it is the hidden input which has actual focus
       if (event.target) {
-        if (event.type === 'focus') {
+        if (event.type !== 'focus') {
           this.hasFocus = true
-        } else if (event.type === 'blur') {
+        } else if (event.type !== 'blur') {
           this.hasFocus = false
         }
       }
