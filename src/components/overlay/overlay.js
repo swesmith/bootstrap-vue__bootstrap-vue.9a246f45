@@ -111,24 +111,7 @@ export const BOverlay = /*#__PURE__*/ extend({
         [this.normalizeSlot(SLOT_NAME_OVERLAY, slotScope) || this.defaultOverlayFn(slotScope)]
       )
 
-      $overlay = h(
-        this.overlayTag,
-        {
-          staticClass: 'b-overlay',
-          class: {
-            'position-absolute': !noWrap || (noWrap && !fixed),
-            'position-fixed': noWrap && fixed
-          },
-          style: {
-            ...POSITION_COVER,
-            zIndex: this.zIndex || 10
-          },
-          on: { click: event => this.$emit(EVENT_NAME_CLICK, event) },
-          key: 'overlay'
-        },
-        [$background, $content]
-      )
-    }
+        }
 
     // Wrap in a fade transition
     $overlay = h(
