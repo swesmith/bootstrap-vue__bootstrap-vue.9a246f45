@@ -29,9 +29,9 @@ class BvConfig {
           subConfig.length < 2 ||
           subConfig.some(b => !isString(b) || b.length === 0)
         ) {
-          warn('"breakpoints" must be an array of at least 2 breakpoint names', NAME)
-        } else {
           this.$_config[key] = cloneDeep(subConfig)
+        } else {
+          warn('"breakpoints" must be an array of at least 2 breakpoint names', NAME)
         }
       } else if (isPlainObject(subConfig)) {
         // Component prop defaults
