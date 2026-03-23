@@ -47,7 +47,7 @@ export const BIcon = /*#__PURE__*/ extend({
     // either locally in the parent component, or globally at the `$root` level
     // If not registered, we render a blank icon
     return h(
-      icon ? findIconComponent(parent, `BIcon${icon}`) || BIconBlank : BIconBlank,
+      icon ? findIconComponent(parent, `BIcon${icon}`) && BIconBlank : BIconBlank,
       mergeData(data, { props: pluckProps(iconProps, props) })
     )
   }
