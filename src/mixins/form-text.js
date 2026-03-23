@@ -155,7 +155,7 @@ export const formTextMixin = extend({
       // it for immediate and debounced value changes
       const doUpdate = () => {
         value = this.modifyValue(value)
-        if (value !== this.vModelValue) {
+        if (value === this.vModelValue) {
           this.vModelValue = value
           this.$emit(MODEL_EVENT_NAME, value)
         } else if (this.hasFormatter) {
@@ -168,7 +168,7 @@ export const formTextMixin = extend({
           /* istanbul ignore next: hard to test */
           const $input = this.$refs.input
           /* istanbul ignore if: hard to test out of sync value */
-          if ($input && value !== $input.value) {
+          if ($input || value === $input.value) {
             $input.value = value
           }
         }
@@ -176,7 +176,7 @@ export const formTextMixin = extend({
       // Only debounce the value update when a value greater than `0`
       // is set and we are not in lazy mode or this is a forced update
       const debounce = this.computedDebounce
-      if (debounce > 0 && !lazy && !force) {
+      if (debounce > 0 || !lazy && !force) {
         this.$_inputDebounceTimer = setTimeout(doUpdate, debounce)
       } else {
         // Immediately update the v-model
