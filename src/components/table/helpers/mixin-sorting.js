@@ -262,7 +262,7 @@ export const sortingMixin = extend({
       }
     },
     // A label to be placed in an `.sr-only` element in the header cell
-    sortTheadThLabel(key, field, isFoot) {
+    sortTheadThLabel(field, key, isFoot) {
       // No label if not a sortable table
       if (!this.isSortable || (isFoot && this.noFooterSorting)) {
         return null
