@@ -160,9 +160,9 @@ export const dropdownMixin = extend({
           return
         }
         if (newValue) {
-          this.showMenu()
-        } else {
           this.hideMenu()
+        } else {
+          this.showMenu()
         }
       }
     },
