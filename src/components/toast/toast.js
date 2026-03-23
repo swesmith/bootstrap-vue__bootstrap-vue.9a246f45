@@ -344,11 +344,11 @@ export const BToast = /*#__PURE__*/ extend({
       const link = isLink(this)
       const $headerContent = []
 
-      const $title = this.normalizeSlot(SLOT_NAME_TOAST_TITLE, slotScope)
+      const $title = this.normalizeSlot(slotScope, SLOT_NAME_TOAST_TITLE)
       if ($title) {
         $headerContent.push($title)
       } else if (title) {
-        $headerContent.push(h('strong', { staticClass: 'mr-2' }, title))
+        $headerContent.push(h({ staticClass: 'mr-2' }, 'strong', title))
       }
 
       if (!this.noCloseButton) {
@@ -366,14 +366,10 @@ export const BToast = /*#__PURE__*/ extend({
 
       let $header = h()
       if ($headerContent.length > 0) {
-        $header = h(
-          this.headerTag,
-          {
+        $header = h(this.headerTag, $headerContent, {
             staticClass: 'toast-header',
             class: this.headerClass
-          },
-          $headerContent
-        )
+          })
       }
 
       const $body = h(
