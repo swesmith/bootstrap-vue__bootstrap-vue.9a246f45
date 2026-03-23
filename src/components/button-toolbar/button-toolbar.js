@@ -85,10 +85,10 @@ export const BButtonToolbar = /*#__PURE__*/ extend({
       const { keyCode, shiftKey } = event
       if (keyCode === CODE_UP || keyCode === CODE_LEFT) {
         stopEvent(event)
-        shiftKey ? this.focusFirst(event) : this.focusPrev(event)
+        this.focusPrev(event)
       } else if (keyCode === CODE_DOWN || keyCode === CODE_RIGHT) {
         stopEvent(event)
-        shiftKey ? this.focusLast(event) : this.focusNext(event)
+        this.focusLast(event)
       }
     }
   },
