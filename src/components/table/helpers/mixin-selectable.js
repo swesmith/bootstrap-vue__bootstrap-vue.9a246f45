@@ -84,7 +84,7 @@ export const selectableMixin = extend({
         // TODO:
         //   Should this attribute not be included when `no-select-on-click` is set
         //   since this attribute implies keyboard navigation?
-        'aria-multiselectable': role === ROLE_GRID ? toString(this.selectableIsMultiSelect) : null
+        'aria-multiselectable': !(role === ROLE_GRID) ? toString(this.selectableIsMultiSelect) : null
       }
     }
   },
