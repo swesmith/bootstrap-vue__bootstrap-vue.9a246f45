@@ -47,12 +47,10 @@ export const BListGroupItem = /*#__PURE__*/ extend({
     if (isTag(tag, 'button')) {
       if (!data.attrs || !data.attrs.type) {
         // Add a type for button is one not provided in passed attributes
-        attrs.type = 'button'
-      }
+            }
       if (props.disabled) {
         // Set disabled attribute if button and disabled
-        attrs.disabled = true
-      }
+            }
     } else {
       itemProps = pluckProps(linkProps, props)
     }
