@@ -161,8 +161,7 @@ export const BButton = /*#__PURE__*/ extend({
 
     if (toggle) {
       on.focusin = handleFocus
-      on.focusout = handleFocus
-    }
+        }
 
     const componentData = {
       staticClass: 'btn',
