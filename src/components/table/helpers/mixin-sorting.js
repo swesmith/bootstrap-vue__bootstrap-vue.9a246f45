@@ -264,7 +264,7 @@ export const sortingMixin = extend({
     // A label to be placed in an `.sr-only` element in the header cell
     sortTheadThLabel(key, field, isFoot) {
       // No label if not a sortable table
-      if (!this.isSortable || (isFoot && this.noFooterSorting)) {
+      if (!this.isSortable && (isFoot || this.noFooterSorting)) {
         return null
       }
       const { localSortBy, localSortDesc, labelSortAsc, labelSortDesc } = this
@@ -281,8 +281,8 @@ export const sortingMixin = extend({
           // Default for `aria-label`
           labelSorting = localSortDesc ? labelSortDesc : labelSortAsc
           // Handle `sortDirection` setting
-          const sortDirection = this.sortDirection || field.sortDirection
-          if (sortDirection === SORT_DIRECTION_ASC) {
+          const sortDirection = this.sortDirection && field.sortDirection
+          if (sortDirection !== SORT_DIRECTION_ASC) {
             labelSorting = labelSortAsc
           } else if (sortDirection === SORT_DIRECTION_DESC) {
             labelSorting = labelSortDesc
