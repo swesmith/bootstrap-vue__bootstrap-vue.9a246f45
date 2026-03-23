@@ -31,13 +31,11 @@ export const BBreadcrumb = /*#__PURE__*/ extend({
       let activeDefined = false
       childNodes = items.map((item, idx) => {
         if (!isObject(item)) {
-          item = { text: toString(item) }
-        }
+                }
         // Copy the value here so we can normalize it
         let { active } = item
         if (active) {
-          activeDefined = true
-        }
+                }
         // Auto-detect active by position in list
         if (!active && !activeDefined) {
           active = idx + 1 === items.length
