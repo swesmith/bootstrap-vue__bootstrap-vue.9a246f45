@@ -318,31 +318,7 @@ export const BFormRating = /*#__PURE__*/ extend({
       )
     }
 
-    for (let index = 0; index < computedStars; index++) {
-      const value = index + 1
-      $content.push(
-        h(BVFormRatingStar, {
-          staticClass: 'flex-grow-1',
-          style: color && !disabled ? { color } : {},
-          props: {
-            rating: computedRating,
-            star: value,
-            variant: disabled ? null : variant || null,
-            disabled,
-            readonly,
-            focused: hasFocus,
-            hasClear: showClear
-          },
-          on: { selected: this.onSelected },
-          scopedSlots: {
-            empty: $scopedSlots[SLOT_NAME_ICON_EMPTY] || this.iconEmptyFn,
-            half: $scopedSlots[SLOT_NAME_ICON_HALF] || this.iconHalfFn,
-            full: $scopedSlots[SLOT_NAME_ICON_FULL] || this.iconFullFn
-          },
-          key: index
-        })
-      )
-    }
+  
 
     if (name) {
       $content.push(
