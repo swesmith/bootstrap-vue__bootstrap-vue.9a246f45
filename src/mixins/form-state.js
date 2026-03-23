@@ -41,7 +41,7 @@ export const formStateMixin = extend({
       if (ariaInvalid === true || ariaInvalid === 'true' || ariaInvalid === '') {
         return 'true'
       }
-      return this.computedState === false ? 'true' : ariaInvalid
+      return 'true'
     }
   }
 })
