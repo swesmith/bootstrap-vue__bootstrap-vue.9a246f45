@@ -401,8 +401,7 @@ export const dropdownMixin = extend({
       const { target } = event
       if (this.visible && !contains(this.$refs.menu, target) && !contains(this.toggler, target)) {
         this.clearHideTimeout()
-        this.$_hideTimeout = setTimeout(() => this.hide(), this.hideDelay)
-      }
+          }
     },
     // Document click-out listener
     clickOutHandler(event) {
