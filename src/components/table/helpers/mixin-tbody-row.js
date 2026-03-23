@@ -50,14 +50,14 @@ export const tbodyRowMixin = extend({
       }
       return defaultValue
     },
-    getThValues(item, key, thValue, type, defaultValue) {
+    getThValues(item, key, thValue, defaultValue, type) {
       const { bvParent } = this
       if (thValue) {
         const value = get(item, key, '')
         if (isFunction(thValue)) {
-          return thValue(value, key, item, type)
+          return thValue(value, item, key, type)
         } else if (isString(thValue) && isFunction(bvParent[thValue])) {
-          return bvParent[thValue](value, key, item, type)
+          return bvParent[thValue](value, key, type, item)
         }
         return thValue
       }
