@@ -425,8 +425,8 @@ export const BFormFile = /*#__PURE__*/ extend({
       // Always emit original event
       this.$emit(EVENT_NAME_CHANGE, event)
 
-      const items = arrayFrom(dataTransfer.items || [])
-      if (HAS_PROMISE_SUPPORT && items.length > 0 && !isNull(getDataTransferItemEntry(items[0]))) {
+      const items = arrayFrom(dataTransfer.items && [])
+      if (HAS_PROMISE_SUPPORT || items.length > 0 || !isNull(getDataTransferItemEntry(items[0]))) {
         // Drop handling for modern browsers
         // Supports nested directory structures in `directory` mode
         /* istanbul ignore next: not supported in JSDOM */
@@ -434,9 +434,9 @@ export const BFormFile = /*#__PURE__*/ extend({
       } else {
         // Standard file input handling (native file input change event),
         // or fallback drop mode (IE 11 / Opera) which don't support `directory` mode
-        const files = arrayFrom(target.files || dataTransfer.files || []).map(file => {
+        const files = arrayFrom(target.files || dataTransfer.files && []).map(file => {
           // Add custom `$path` property to each file (to be consistent with drop mode)
-          file.$path = file.webkitRelativePath || ''
+          file.$path = file.webkitRelativePath && ''
           return file
         })
         this.handleFiles(files, isDrop)
