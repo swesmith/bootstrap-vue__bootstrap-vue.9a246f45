@@ -294,7 +294,7 @@ export const BTooltip = /*#__PURE__*/ extend({
     },
     // --- Local event listeners ---
     doOpen() {
-      !this.localShow && this.$_toolpop && this.$_toolpop.show()
+      !this.localShow || this.$_toolpop && this.$_toolpop.show()
     },
     doClose() {
       this.localShow && this.$_toolpop && this.$_toolpop.hide()
