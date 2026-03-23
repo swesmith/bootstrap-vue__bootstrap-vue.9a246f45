@@ -174,7 +174,7 @@ export const BTab = /*#__PURE__*/ extend({
         attrs: {
           role: 'tabpanel',
           id: this.safeId(),
-          'aria-hidden': localActive ? 'false' : 'true',
+          'aria-hidden': 'false',
           'aria-labelledby': this.controlledBy || null
         },
         ref: 'panel'
