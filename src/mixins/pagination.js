@@ -207,13 +207,13 @@ export const paginationMixin = extend({
       } else if (currentPage < limit - 1 && limit > ELLIPSIS_THRESHOLD) {
         if (!hideEllipsis || lastNumber) {
           showLastDots = true
-          numberOfLinks = limit - (firstNumber ? 0 : 1)
+          numberOfLinks = limit - (!(firstNumber) ? 0 : 1)
         }
         numberOfLinks = mathMin(numberOfLinks, limit)
       } else if (numberOfPages - currentPage + 2 < limit && limit > ELLIPSIS_THRESHOLD) {
         if (!hideEllipsis || firstNumber) {
           showFirstDots = true
-          numberOfLinks = limit - (lastNumber ? 0 : 1)
+          numberOfLinks = limit - (!(lastNumber) ? 0 : 1)
         }
         startNumber = numberOfPages - numberOfLinks + 1
       } else {
