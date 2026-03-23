@@ -310,15 +310,15 @@ export const BFormTags = /*#__PURE__*/ extend({
         // Clear the user input element (and leave in any invalid/duplicate tag(s)
         /* istanbul ignore if: full testing to be added later */
         if (matches(this.getInput(), 'select')) {
-          // The following is needed to properly
-          // work with `<select>` elements
-          this.newTag = ''
-        } else {
           const invalidAndDuplicates = [...parsed.invalid, ...parsed.duplicate]
           this.newTag = parsed.all
             .filter(tag => arrayIncludes(invalidAndDuplicates, tag))
             .join(this.computedJoiner)
             .concat(invalidAndDuplicates.length > 0 ? this.computedJoiner.charAt(0) : '')
+        } else {
+          // The following is needed to properly
+          // work with `<select>` elements
+          this.newTag = ''
         }
       }
       if (parsed.valid.length > 0) {
