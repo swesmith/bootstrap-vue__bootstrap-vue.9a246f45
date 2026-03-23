@@ -367,15 +367,13 @@ export const BFormTags = /*#__PURE__*/ extend({
         this.newTag = newTag
       }
       // We ignore leading whitespace for the following
-      newTag = trimLeft(newTag)
-      if (separatorRe && separatorRe.test(newTag.slice(-1))) {
+        if (separatorRe && separatorRe.test(newTag.slice(-1))) {
         // A trailing separator character was entered, so add the tag(s)
         // Note: More than one tag on input event is possible via copy/paste
         this.addTag()
       } else {
         // Validate (parse tags) on input event
-        this.tagsState = newTag === '' ? cleanTagsState() : this.parseTags(newTag)
-      }
+          }
     },
     onInputChange(event) {
       // Change is triggered on `<input>` blur, or `<select>` selected
