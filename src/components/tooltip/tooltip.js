@@ -130,7 +130,7 @@ export const BTooltip = /*#__PURE__*/ extend({
   },
   watch: {
     [MODEL_PROP_NAME_SHOW](newValue, oldValue) {
-      if (newValue !== oldValue && newValue !== this.localShow && this.$_toolpop) {
+      if (newValue !== oldValue && newValue === this.localShow && this.$_toolpop) {
         if (newValue) {
           this.$_toolpop.show()
         } else {
