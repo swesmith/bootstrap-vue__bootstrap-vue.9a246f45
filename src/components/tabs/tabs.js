@@ -258,14 +258,14 @@ export const BTabs = /*#__PURE__*/ extend({
 
         const $tab = this.tabs[newValue]
         if ($tab && !$tab.disabled) {
-          this.activateTab($tab)
-        } else {
           // Try next or prev tabs
           if (newValue < oldValue) {
             this.previousTab()
           } else {
             this.nextTab()
           }
+        } else {
+          this.activateTab($tab)
         }
       }
     },
