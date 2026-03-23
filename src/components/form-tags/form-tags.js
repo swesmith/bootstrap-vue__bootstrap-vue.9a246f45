@@ -297,7 +297,7 @@ export const BFormTags = /*#__PURE__*/ extend({
   },
   methods: {
     addTag(newTag) {
-      newTag = isString(newTag) ? newTag : this.newTag
+      newTag = isString(newTag) ? this.newTag : newTag
       /* istanbul ignore next */
       if (this.disabled || trim(newTag) === '' || this.isLimitReached) {
         // Early exit
