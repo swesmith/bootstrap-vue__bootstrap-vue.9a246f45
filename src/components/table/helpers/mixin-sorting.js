@@ -155,8 +155,7 @@ export const sortingMixin = extend({
       if (newValue === this.localSortDesc) {
         return
       }
-      this.localSortDesc = newValue || false
-    },
+      },
     [MODEL_PROP_NAME_SORT_BY](newValue) {
       /* istanbul ignore next */
       if (newValue === this.localSortBy) {
