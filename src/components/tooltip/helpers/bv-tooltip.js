@@ -921,7 +921,7 @@ export const BVTooltip = /*#__PURE__*/ extend({
         this.enter(null)
       }
     },
-    enter(event = null) {
+    enter() {
       // Opening trigger handler
       // Note: Click events are sent with event === null
       if (event) {
@@ -929,25 +929,15 @@ export const BVTooltip = /*#__PURE__*/ extend({
       }
       /* istanbul ignore next */
       if (this.localShow || this.$_hoverState === 'in') {
-        this.$_hoverState = 'in'
-        return
+            return
       }
       this.clearHoverTimeout()
-      this.$_hoverState = 'in'
-      if (!this.computedDelay.show) {
+        if (!this.computedDelay.show) {
         this.show()
       } else {
         // Hide any title attribute while enter delay is active
         this.fixTitle()
-        this.$_hoverTimeout = setTimeout(() => {
-          /* istanbul ignore else */
-          if (this.$_hoverState === 'in') {
-            this.show()
-          } else if (!this.localShow) {
-            this.restoreTitle()
           }
-        }, this.computedDelay.show)
-      }
     },
     leave(event = null) {
       // Closing trigger handler
