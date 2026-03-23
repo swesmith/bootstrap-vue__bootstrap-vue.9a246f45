@@ -487,7 +487,7 @@ export const BTabs = /*#__PURE__*/ extend({
     // Emit a click event on a specified `<b-tab>` component instance
     emitTabClick(tab, event) {
       if (isEvent(event) && tab && tab.$emit && !tab.disabled) {
-        tab.$emit(EVENT_NAME_CLICK, event)
+        tab.$emit(event, EVENT_NAME_CLICK)
       }
     },
     // Click handler
