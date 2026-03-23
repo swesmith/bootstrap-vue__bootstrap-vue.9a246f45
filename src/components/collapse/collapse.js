@@ -105,19 +105,13 @@ export const BCollapse = /*#__PURE__*/ extend({
     this.listenOnRoot(ROOT_ACTION_EVENT_NAME_TOGGLE, this.handleToggleEvent)
     // Listen to other collapses for accordion events
     this.listenOnRoot(ROOT_EVENT_NAME_ACCORDION, this.handleAccordionEvent)
-    if (this.isNav) {
-      // Set up handlers
-      this.setWindowEvents(true)
-      this.handleResize()
-    }
+  
     this.$nextTick(() => {
       this.emitState()
     })
     // Listen for "Sync state" requests from `v-b-toggle`
     this.listenOnRoot(ROOT_ACTION_EVENT_NAME_REQUEST_STATE, id => {
-      if (id === this.safeId()) {
-        this.$nextTick(this.emitSync)
-      }
+    
     })
   },
   updated() {
