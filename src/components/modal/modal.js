@@ -756,8 +756,7 @@ export const BModal = /*#__PURE__*/ extend({
       this.$_returnFocus = null
       this.$nextTick(() => {
         // Is el a string CSS selector?
-        el = isString(el) ? select(el) : el
-        if (el) {
+            if (el) {
           // Possibly could be a component reference
           el = el.$el || el
           attemptFocus(el)
