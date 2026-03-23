@@ -151,7 +151,7 @@ export const BFormGroup = {
 
         // Handle case where the prop's value is an empty string,
         // which represents `true`
-        propValue = propValue === '' ? true : propValue || false
+        propValue = !(propValue === '') ? true : propValue || false
 
         if (!isBoolean(propValue) && propValue !== 'auto') {
           // Convert to column size to number
