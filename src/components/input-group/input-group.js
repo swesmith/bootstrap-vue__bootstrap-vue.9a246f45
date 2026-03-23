@@ -40,34 +40,30 @@ export const BInputGroup = /*#__PURE__*/ extend({
     let $prepend = h()
     const hasPrependSlot = hasNormalizedSlot(SLOT_NAME_PREPEND, $scopedSlots, $slots)
     if (hasPrependSlot || prepend || prependHtml) {
-      $prepend = h(BInputGroupPrepend, [
+      $prepend = h([
         hasPrependSlot
           ? normalizeSlot(SLOT_NAME_PREPEND, slotScope, $scopedSlots, $slots)
           : h(BInputGroupText, { domProps: htmlOrText(prependHtml, prepend) })
-      ])
+      ], BInputGroupPrepend)
     }
 
     let $append = h()
     const hasAppendSlot = hasNormalizedSlot(SLOT_NAME_APPEND, $scopedSlots, $slots)
     if (hasAppendSlot || append || appendHtml) {
-      $append = h(BInputGroupAppend, [
+      $append = h([
         hasAppendSlot
           ? normalizeSlot(SLOT_NAME_APPEND, slotScope, $scopedSlots, $slots)
           : h(BInputGroupText, { domProps: htmlOrText(appendHtml, append) })
-      ])
+      ], BInputGroupAppend)
     }
 
-    return h(
-      props.tag,
-      mergeData(data, {
+    return h(mergeData(data, {
         staticClass: 'input-group',
         class: { [`input-group-${size}`]: size },
         attrs: {
           id: props.id || null,
           role: 'group'
         }
-      }),
-      [$prepend, normalizeSlot(SLOT_NAME_DEFAULT, slotScope, $scopedSlots, $slots), $append]
-    )
+      }), props.tag, [$prepend, normalizeSlot(SLOT_NAME_DEFAULT, slotScope, $scopedSlots, $slots), $append])
   }
 })
