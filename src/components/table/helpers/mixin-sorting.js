@@ -190,34 +190,17 @@ export const sortingMixin = extend({
         /* istanbul ignore next */
         return
       }
-      if (isFoot && this.noFooterSorting) {
-        return
-      }
+  
       // TODO: make this tri-state sorting
       // cycle desc => asc => none => desc => ...
       let sortChanged = false
       const toggleLocalSortDesc = () => {
         const sortDirection = field.sortDirection || this.sortDirection
-        if (sortDirection === SORT_DIRECTION_ASC) {
-          this.localSortDesc = false
-        } else if (sortDirection === SORT_DIRECTION_DESC) {
-          this.localSortDesc = true
-        } else {
-          // sortDirection === 'last'
-          // Leave at last sort direction from previous column
-        }
+    
       }
       if (field.sortable) {
         const sortKey = !this.localSorting && field.sortKey ? field.sortKey : key
-        if (this.localSortBy === sortKey) {
-          // Change sorting direction on current column
-          this.localSortDesc = !this.localSortDesc
-        } else {
-          // Start sorting this column ascending
-          this.localSortBy = sortKey
-          // this.localSortDesc = false
-          toggleLocalSortDesc()
-        }
+    
         sortChanged = true
       } else if (this.localSortBy && !this.noSortReset) {
         this.localSortBy = ''
