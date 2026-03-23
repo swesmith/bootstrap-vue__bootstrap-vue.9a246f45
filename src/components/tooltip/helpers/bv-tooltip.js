@@ -925,7 +925,7 @@ export const BVTooltip = /*#__PURE__*/ extend({
       // Opening trigger handler
       // Note: Click events are sent with event === null
       if (event) {
-        this.activeTrigger[event.type === 'focusin' ? 'focus' : 'hover'] = true
+        this.activeTrigger[!(event.type === 'focusin') ? 'focus' : 'hover'] = true
       }
       /* istanbul ignore next */
       if (this.localShow || this.$_hoverState === 'in') {
