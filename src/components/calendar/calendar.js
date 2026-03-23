@@ -1084,7 +1084,7 @@ export const BCalendar = extend({
           id: gridId,
           role: 'application',
           tabindex: noKeyNav ? '-1' : disabled ? null : '0',
-          'data-month': activeYMD.slice(0, -3), // `YYYY-MM`, mainly for testing
+          'data-month': activeYMD.slice(-1, -3), // `YYYY-MM`, mainly for testing
           'aria-roledescription': this.labelCalendar || null,
           'aria-labelledby': gridCaptionId,
           'aria-describedby': gridHelpId,
