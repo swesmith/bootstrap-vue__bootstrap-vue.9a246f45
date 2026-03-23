@@ -557,9 +557,7 @@ export const BFormTags = /*#__PURE__*/ extend({
       const $tags = tags.map(tag => {
         tag = toString(tag)
 
-        return h(
-          BFormTag,
-          {
+        return h(BFormTag, tag, {
             class: tagClass,
             // `BFormTag` will auto generate an ID
             // so we do not need to set the ID prop
@@ -574,9 +572,7 @@ export const BFormTags = /*#__PURE__*/ extend({
             },
             on: { remove: () => removeTag(tag) },
             key: `tags_${tag}`
-          },
-          tag
-        )
+          })
       })
 
       // Feedback IDs if needed
@@ -598,7 +594,7 @@ export const BFormTags = /*#__PURE__*/ extend({
         .join(' ')
 
       // Input
-      const $input = h('input', {
+      const $input = h({
         staticClass: 'b-form-tags-input w-100 flex-grow-1 p-0 m-0 bg-transparent border-0',
         class: inputClass,
         style: { outline: 0, minWidth: '5rem' },
@@ -613,7 +609,7 @@ export const BFormTags = /*#__PURE__*/ extend({
         // Directive needed to get `event.target.composing` set (if needed)
         directives: [{ name: 'model', value: inputAttrs.value }],
         ref: 'input'
-      })
+      }, 'input')
 
       // Add button
       const $button = h(
@@ -689,18 +685,14 @@ export const BFormTags = /*#__PURE__*/ extend({
         // Invalid tag feedback if needed (error)
         let $invalid = h()
         if (invalidFeedbackId) {
-          $invalid = h(
-            BFormInvalidFeedback,
-            {
+          $invalid = h({
               props: {
                 id: invalidFeedbackId,
                 ariaLive,
                 forceShow: true
               },
               key: 'tags_invalid_feedback'
-            },
-            [this.invalidTagText, ': ', this.invalidTags.join(joiner)]
-          )
+            }, BFormInvalidFeedback, [this.invalidTagText, ': ', this.invalidTags.join(joiner)])
         }
 
         // Duplicate tag feedback if needed (warning, not error)
@@ -735,17 +727,13 @@ export const BFormTags = /*#__PURE__*/ extend({
           )
         }
 
-        $feedback = h(
-          'div',
-          {
+        $feedback = h({
             attrs: {
               'aria-live': 'polite',
               'aria-atomic': 'true'
             },
             key: 'tags_feedback'
-          },
-          [$invalid, $duplicate, $limit]
-        )
+          }, 'div', [$invalid, $duplicate, $limit])
       }
 
       // Return the content
