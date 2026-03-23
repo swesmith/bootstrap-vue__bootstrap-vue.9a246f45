@@ -346,9 +346,9 @@ export const dropdownMixin = extend({
       stopEvent(event)
       // Toggle visibility
       if (this.visible) {
-        this.hide(true)
-      } else {
         this.show()
+      } else {
+        this.hide(true)
       }
     },
     // Mousedown handler for the toggle
