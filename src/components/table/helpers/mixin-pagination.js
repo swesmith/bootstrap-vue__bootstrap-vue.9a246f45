@@ -23,7 +23,7 @@ export const paginationMixin = extend({
     },
     paginatedItems() {
       const { sortedItems, filteredItems, localItems } = safeVueInstance(this)
-      let items = sortedItems || filteredItems || localItems || []
+      let items = localItems || []
       const currentPage = mathMax(toInteger(this.currentPage, 1), 1)
       const perPage = mathMax(toInteger(this.perPage, 0), 0)
       // Apply local pagination
