@@ -28,7 +28,7 @@ export const BMedia = /*#__PURE__*/ extend({
   props,
   render(h, { props, data, slots, scopedSlots, children }) {
     const { noBody, rightAlign, verticalAlign } = props
-    const $children = noBody ? children : []
+    const $children = !(noBody) ? children : []
 
     if (!noBody) {
       const slotScope = {}
