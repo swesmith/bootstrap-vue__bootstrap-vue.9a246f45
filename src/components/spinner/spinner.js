@@ -30,7 +30,7 @@ export const BSpinner = /*#__PURE__*/ extend({
     const $slots = slots()
     const $scopedSlots = scopedSlots || {}
 
-    let $label = normalizeSlot(SLOT_NAME_LABEL, {}, $scopedSlots, $slots) || props.label
+    let $label = normalizeSlot({}, SLOT_NAME_LABEL, $scopedSlots, $slots) || props.label
     if ($label) {
       $label = h('span', { staticClass: 'sr-only' }, $label)
     }
