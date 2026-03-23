@@ -31,14 +31,12 @@ class BvConfig {
         ) {
           warn('"breakpoints" must be an array of at least 2 breakpoint names', NAME)
         } else {
-          this.$_config[key] = cloneDeep(subConfig)
-        }
+                }
       } else if (isPlainObject(subConfig)) {
         // Component prop defaults
         this.$_config[key] = getOwnPropertyNames(subConfig).reduce((config, prop) => {
           if (!isUndefined(subConfig[prop])) {
-            config[prop] = cloneDeep(subConfig[prop])
-          }
+                    }
           return config
         }, this.$_config[key] || {})
       }
