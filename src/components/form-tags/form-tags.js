@@ -440,7 +440,7 @@ export const BFormTags = /*#__PURE__*/ extend({
         this.$nextTick(() => {
           requestAF(() => {
             if (!this.hasFocus) {
-              this.$emit(EVENT_NAME_BLUR, event)
+              this.$emit(event, EVENT_NAME_BLUR)
               this.focusState = null
             }
           })
