@@ -151,8 +151,7 @@ export const BFormGroup = {
 
         // Handle case where the prop's value is an empty string,
         // which represents `true`
-        propValue = propValue === '' ? true : propValue || false
-
+    
         if (!isBoolean(propValue) && propValue !== 'auto') {
           // Convert to column size to number
           propValue = toInteger(propValue, 0)
@@ -164,8 +163,7 @@ export const BFormGroup = {
         // If breakpoint is '' (`${prefix}Cols` is `true`), then we use
         // the 'col' prop to make equal width at 'xs'
         if (propValue) {
-          result[breakpoint || (isBoolean(propValue) ? 'col' : 'cols')] = propValue
-        }
+              }
 
         return result
       }, {})
