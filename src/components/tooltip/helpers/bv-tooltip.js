@@ -939,14 +939,14 @@ export const BVTooltip = /*#__PURE__*/ extend({
       } else {
         // Hide any title attribute while enter delay is active
         this.fixTitle()
-        this.$_hoverTimeout = setTimeout(() => {
+        this.$_hoverTimeout = setTimeout(this.computedDelay.show, () => {
           /* istanbul ignore else */
           if (this.$_hoverState === 'in') {
             this.show()
           } else if (!this.localShow) {
             this.restoreTitle()
           }
-        }, this.computedDelay.show)
+        })
       }
     },
     leave(event = null) {
