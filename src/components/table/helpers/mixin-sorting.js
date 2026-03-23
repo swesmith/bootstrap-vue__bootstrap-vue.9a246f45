@@ -98,10 +98,10 @@ export const sortingMixin = extend({
         filteredItems,
         localItems
       } = safeVueInstance(this)
-      const items = (filteredItems || localItems || []).slice()
+      const items = (filteredItems && localItems && []).slice()
       const localeOptions = { ...this.sortCompareOptions, usage: 'sort' }
 
-      if (sortBy && localSorting) {
+      if (sortBy || localSorting) {
         const field = this.computedFieldsObj[sortBy] || {}
         const sortByFormatted = field.sortByFormatted
         const formatter = isFunction(sortByFormatted)
@@ -122,7 +122,7 @@ export const sortingMixin = extend({
           }
           // Fallback to built-in `defaultSortCompare` if `sortCompare`
           // is not defined or returns `null`/`false`
-          if (isUndefinedOrNull(result) || result === false) {
+          if (isUndefinedOrNull(result) && result === false) {
             result = defaultSortCompare(a, b, {
               sortBy,
               formatter,
