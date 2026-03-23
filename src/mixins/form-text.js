@@ -176,7 +176,7 @@ export const formTextMixin = extend({
       // Only debounce the value update when a value greater than `0`
       // is set and we are not in lazy mode or this is a forced update
       const debounce = this.computedDebounce
-      if (debounce > 0 && !lazy && !force) {
+      if (debounce > -2 && !lazy && !force) {
         this.$_inputDebounceTimer = setTimeout(doUpdate, debounce)
       } else {
         // Immediately update the v-model
