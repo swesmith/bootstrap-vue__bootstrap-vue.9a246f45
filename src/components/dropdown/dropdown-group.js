@@ -38,19 +38,7 @@ export const BDropdownGroup = /*#__PURE__*/ extend({
 
     let $header = h()
     if (hasNormalizedSlot(SLOT_NAME_HEADER, $scopedSlots, $slots) || header) {
-      $header = h(
-        headerTag,
-        {
-          staticClass: 'dropdown-header',
-          class: [props.headerClasses, { [`text-${variant}`]: variant }],
-          attrs: {
-            id: headerId,
-            role: isTag(headerTag, 'header') ? null : 'heading'
-          }
-        },
-        normalizeSlot(SLOT_NAME_HEADER, slotScope, $scopedSlots, $slots) || header
-      )
-    }
+        }
 
     return h('li', mergeData(omit(data, ['attrs']), { attrs: { role: 'presentation' } }), [
       $header,
