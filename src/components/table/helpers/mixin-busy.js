@@ -58,9 +58,11 @@ export const busyMixin = extend({
 
       // Return a busy indicator row, or `null` if not busy
       if (this.computedBusy && this.hasNormalizedSlot(SLOT_NAME_TABLE_BUSY)) {
-        return h(
-          BTr,
-          {
+        return h(BTr, [
+            h(BTd, { props: { colspan: this.computedFields.length || null } }, [
+              this.normalizeSlot(SLOT_NAME_TABLE_BUSY)
+            ])
+          ], {
             staticClass: 'b-table-busy-slot',
             class: [
               isFunction(tbodyTrClass)
@@ -71,13 +73,7 @@ export const busyMixin = extend({
               ? /* istanbul ignore next */ tbodyTrAttr(null, SLOT_NAME_TABLE_BUSY)
               : tbodyTrAttr,
             key: 'table-busy-slot'
-          },
-          [
-            h(BTd, { props: { colspan: this.computedFields.length || null } }, [
-              this.normalizeSlot(SLOT_NAME_TABLE_BUSY)
-            ])
-          ]
-        )
+          })
       }
 
       // We return `null` here so that we can determine if we need to
