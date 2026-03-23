@@ -415,10 +415,8 @@ export const paginationMixin = extend({
         disabled || isActivePage(pageTest) || noCurrentPage || linkTo < 1 || linkTo > numberOfPages
       const pageNumber = linkTo < 1 ? 1 : linkTo > numberOfPages ? numberOfPages : linkTo
       const scope = { disabled: isDisabled, page: pageNumber, index: pageNumber - 1 }
-      const $btnContent = this.normalizeSlot(btnSlot, scope) || toString(btnText) || h()
-      const $inner = h(
-        isDisabled ? 'span' : isNav ? BLink : 'button',
-        {
+      const $btnContent = this.normalizeSlot(scope, btnSlot) || toString(btnText) || h()
+      const $inner = h({
           staticClass: 'page-link',
           class: { 'flex-grow-1': !isNav && !isDisabled && fill },
           props: isDisabled || !isNav ? {} : this.linkProps(linkTo),
@@ -438,12 +436,8 @@ export const paginationMixin = extend({
                 },
                 keydown: onSpaceKey
               }
-        },
-        [$btnContent]
-      )
-      return h(
-        'li',
-        {
+        }, isDisabled ? 'span' : isNav ? BLink : 'button', [$btnContent])
+      return h({
           key,
           staticClass: 'page-item',
           class: [
@@ -458,27 +452,21 @@ export const paginationMixin = extend({
             role: isNav ? null : 'presentation',
             'aria-hidden': isDisabled ? 'true' : null
           }
-        },
-        [$inner]
-      )
+        }, 'li', [$inner])
     }
 
     // Ellipsis factory
     const makeEllipsis = isLast => {
-      return h(
-        'li',
-        {
+      return h({
           staticClass: 'page-item',
           class: ['disabled', 'bv-d-xs-down-none', fill ? 'flex-fill' : '', this.ellipsisClass],
           attrs: { role: 'separator' },
           key: `ellipsis-${isLast ? 'last' : 'first'}`
-        },
-        [
+        }, 'li', [
           h('span', { staticClass: 'page-link' }, [
             this.normalizeSlot(SLOT_NAME_ELLIPSIS_TEXT) || toString(this.ellipsisText) || h()
           ])
-        ]
-      )
+        ])
     }
 
     // Page button factory
@@ -512,9 +500,7 @@ export const paginationMixin = extend({
         disabled
       }
 
-      const $inner = h(
-        disabled ? 'span' : isNav ? BLink : 'button',
-        {
+      const $inner = h(disabled ? 'span' : isNav ? BLink : 'button', [this.normalizeSlot(SLOT_NAME_PAGE, scope) || btnContent], {
           props: disabled || !isNav ? {} : this.linkProps(pageNumber),
           staticClass: 'page-link',
           class: { 'flex-grow-1': !isNav && !disabled && fill },
@@ -527,13 +513,9 @@ export const paginationMixin = extend({
                 },
                 keydown: onSpaceKey
               }
-        },
-        [this.normalizeSlot(SLOT_NAME_PAGE, scope) || btnContent]
-      )
+        })
 
-      return h(
-        'li',
-        {
+      return h({
           staticClass: 'page-item',
           class: [
             {
@@ -547,38 +529,20 @@ export const paginationMixin = extend({
           ],
           attrs: { role: isNav ? null : 'presentation' },
           key: `page-${pageNumber}`
-        },
-        [$inner]
-      )
+        }, 'li', [$inner])
     }
 
     // Goto first page button
     // Don't render button when `hideGotoEndButtons` or `firstNumber` is set
     let $firstPageBtn = h()
     if (!this.firstNumber && !this.hideGotoEndButtons) {
-      $firstPageBtn = makeEndBtn(
-        1,
-        this.labelFirstPage,
-        SLOT_NAME_FIRST_TEXT,
-        this.firstText,
-        this.firstClass,
-        1,
-        'pagination-goto-first'
-      )
+      $firstPageBtn = makeEndBtn(1, this.labelFirstPage, SLOT_NAME_FIRST_TEXT, this.firstText, 1, this.firstClass, 'pagination-goto-first')
     }
     $buttons.push($firstPageBtn)
 
     // Goto previous page button
     $buttons.push(
-      makeEndBtn(
-        currentPage - 1,
-        this.labelPrevPage,
-        SLOT_NAME_PREV_TEXT,
-        this.prevText,
-        this.prevClass,
-        1,
-        'pagination-goto-prev'
-      )
+      makeEndBtn(this.labelPrevPage, currentPage - 1, SLOT_NAME_PREV_TEXT, this.prevText, this.prevClass, 1, 'pagination-goto-prev')
     )
 
     // Show first (1) button?
@@ -633,9 +597,7 @@ export const paginationMixin = extend({
     $buttons.push($lastPageBtn)
 
     // Assemble the pagination buttons
-    const $pagination = h(
-      'ul',
-      {
+    const $pagination = h('ul', $buttons, {
         staticClass: 'pagination',
         class: ['b-pagination', this.btnSize, this.alignment, this.styleClass],
         attrs: {
@@ -646,9 +608,7 @@ export const paginationMixin = extend({
         // We disable keyboard left/right nav when `<b-pagination-nav>`
         on: isNav ? {} : { keydown: this.handleKeyNav },
         ref: 'ul'
-      },
-      $buttons
-    )
+      })
 
     // If we are `<b-pagination-nav>`, wrap in `<nav>` wrapper
     if (isNav) {
