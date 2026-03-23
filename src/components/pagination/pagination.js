@@ -63,18 +63,15 @@ export const BPagination = /*#__PURE__*/ extend({
       if (!isUndefinedOrNull(oldValue)) {
         if (newValue.perPage !== oldValue.perPage && newValue.totalRows === oldValue.totalRows) {
           // If the page size changes, reset to page 1
-          this.currentPage = 1
-        } else if (
+              } else if (
           newValue.numberOfPages !== oldValue.numberOfPages &&
           this.currentPage > newValue.numberOfPages
         ) {
           // If `numberOfPages` changes and is less than
           // the `currentPage` number, reset to page 1
-          this.currentPage = 1
-        }
+              }
       }
-      this.localNumberOfPages = newValue.numberOfPages
-    }
+      }
   },
   created() {
     // Set the initial page count
