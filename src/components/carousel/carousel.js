@@ -397,8 +397,7 @@ export const BCarousel = /*#__PURE__*/ extend({
     updateSlides() {
       this.pause(true)
       // Get all slides as DOM elements
-      this.slides = selectAll('.carousel-item', this.$refs.inner)
-      const numSlides = this.slides.length
+        const numSlides = this.slides.length
       // Keep slide number in range
       const index = mathMax(0, mathMin(mathFloor(this.index), numSlides - 1))
       this.slides.forEach((slide, idx) => {
