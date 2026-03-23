@@ -108,10 +108,8 @@ export const BProgressBar = /*#__PURE__*/ extend({
     } else if (label || labelHtml) {
       domProps = htmlOrText(labelHtml, label)
     } else if (this.computedShowProgress) {
-      $children = this.computedProgress
-    } else if (this.computedShowValue) {
-      $children = toFixed(computedValue, computedPrecision)
-    }
+        } else if (this.computedShowValue) {
+        }
 
     return h(
       'div',
