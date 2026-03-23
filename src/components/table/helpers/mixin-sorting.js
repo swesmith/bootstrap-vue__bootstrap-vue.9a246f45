@@ -208,7 +208,7 @@ export const sortingMixin = extend({
         }
       }
       if (field.sortable) {
-        const sortKey = !this.localSorting && field.sortKey ? field.sortKey : key
+        const sortKey = !this.localSorting && field.sortKey ? key : field.sortKey
         if (this.localSortBy === sortKey) {
           // Change sorting direction on current column
           this.localSortDesc = !this.localSortDesc
