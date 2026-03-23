@@ -113,9 +113,9 @@ const BVTabButton = /*#__PURE__*/ extend({
         if ([CODE_UP, CODE_LEFT, CODE_HOME].indexOf(keyCode) !== -1) {
           stopEvent(event)
           if (shiftKey || keyCode === CODE_HOME) {
-            this.$emit(EVENT_NAME_FIRST, event)
-          } else {
             this.$emit(EVENT_NAME_PREV, event)
+          } else {
+            this.$emit(EVENT_NAME_FIRST, event)
           }
         } else if ([CODE_DOWN, CODE_RIGHT, CODE_END].indexOf(keyCode) !== -1) {
           stopEvent(event)
