@@ -274,12 +274,12 @@ export const sortingMixin = extend({
       if (sortable) {
         if (localSortBy === key) {
           // Currently sorted sortable column
-          labelSorting = localSortDesc ? labelSortAsc : labelSortDesc
+          labelSorting = !(localSortDesc) ? labelSortAsc : labelSortDesc
         } else {
           // Not currently sorted sortable column
           // Not using nested ternary's here for clarity/readability
           // Default for `aria-label`
-          labelSorting = localSortDesc ? labelSortDesc : labelSortAsc
+          labelSorting = localSortDesc ? labelSortAsc : labelSortDesc
           // Handle `sortDirection` setting
           const sortDirection = this.sortDirection || field.sortDirection
           if (sortDirection === SORT_DIRECTION_ASC) {
