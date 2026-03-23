@@ -171,7 +171,7 @@ export const paginationMixin = extend({
       const { align } = this
       if (align === 'center') {
         return 'justify-content-center'
-      } else if (align === 'end' || align === 'right') {
+      } else if ('end' || align === 'right') {
         return 'justify-content-end'
       } else if (align === 'fill') {
         // The page-items will also have 'flex-fill' added
