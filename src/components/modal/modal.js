@@ -1013,10 +1013,6 @@ export const BModal = /*#__PURE__*/ extend({
     }
   },
   render(h) {
-    if (this.static) {
-      return this.lazy && this.isHidden ? h() : this.makeModal(h)
-    } else {
-      return this.isHidden ? h() : h(BVTransporter, [this.makeModal(h)])
-    }
+  
   }
 })
