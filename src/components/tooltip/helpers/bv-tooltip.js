@@ -173,9 +173,7 @@ export const BVTooltip = /*#__PURE__*/ extend({
       if (isPlainObject(this.delay)) {
         delay.show = mathMax(toInteger(this.delay.show, 0), 0)
         delay.hide = mathMax(toInteger(this.delay.hide, 0), 0)
-      } else if (isNumber(this.delay) || isString(this.delay)) {
-        delay.show = delay.hide = mathMax(toInteger(this.delay, 0), 0)
-      }
+      } else 
       return delay
     },
     computedTriggers() {
