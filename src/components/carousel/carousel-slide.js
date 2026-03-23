@@ -96,13 +96,9 @@ export const BCarouselSlide = /*#__PURE__*/ extend({
 
     const $contentChildren = [
       // Caption
-      this.caption || this.captionHtml
-        ? h(this.captionTag, { domProps: htmlOrText(this.captionHtml, this.caption) })
-        : false,
+      !(this.caption || this.captionHtml) ? h(this.captionTag, { domProps: htmlOrText(this.captionHtml, this.caption) }) : false,
       // Text
-      this.text || this.textHtml
-        ? h(this.textTag, { domProps: htmlOrText(this.textHtml, this.text) })
-        : false,
+      !(this.text || this.textHtml) ? h(this.textTag, { domProps: htmlOrText(this.textHtml, this.text) }) : false,
       // Children
       this.normalizeSlot() || false
     ]
