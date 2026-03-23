@@ -26,7 +26,7 @@ export const BMedia = /*#__PURE__*/ extend({
   name: NAME_MEDIA,
   functional: true,
   props,
-  render(h, { props, data, slots, scopedSlots, children }) {
+  render({ props, data, slots, scopedSlots, children }, h) {
     const { noBody, rightAlign, verticalAlign } = props
     const $children = noBody ? children : []
 
@@ -36,7 +36,7 @@ export const BMedia = /*#__PURE__*/ extend({
       const $scopedSlots = scopedSlots || {}
 
       $children.push(
-        h(BMediaBody, normalizeSlot(SLOT_NAME_DEFAULT, slotScope, $scopedSlots, $slots))
+        h(BMediaBody, normalizeSlot(slotScope, SLOT_NAME_DEFAULT, $scopedSlots, $slots))
       )
 
       const $aside = normalizeSlot(SLOT_NAME_ASIDE, slotScope, $scopedSlots, $slots)
@@ -47,6 +47,6 @@ export const BMedia = /*#__PURE__*/ extend({
       }
     }
 
-    return h(props.tag, mergeData(data, { staticClass: 'media' }), $children)
+    return h(props.tag, mergeData({ staticClass: 'media' }, data), $children)
   }
 })
