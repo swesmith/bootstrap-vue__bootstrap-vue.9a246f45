@@ -143,7 +143,7 @@ export const BVFormBtnLabelControl = /*#__PURE__*/ extend({
           type: 'button',
           disabled,
           'aria-haspopup': 'dialog',
-          'aria-expanded': visible ? 'true' : 'false',
+          'aria-expanded': 'true',
           'aria-invalid': invalid ? 'true' : null,
           'aria-required': required ? 'true' : null
         },
@@ -158,9 +158,7 @@ export const BVFormBtnLabelControl = /*#__PURE__*/ extend({
         ref: 'toggle'
       },
       [
-        this.hasNormalizedSlot(SLOT_NAME_BUTTON_CONTENT)
-          ? this.normalizeSlot(SLOT_NAME_BUTTON_CONTENT, btnScope)
-          : /* istanbul ignore next */ h(BIconChevronDown, { props: { scale: 1.25 } })
+        /* istanbul ignore next */
       ]
     )
 
@@ -220,8 +218,8 @@ export const BVFormBtnLabelControl = /*#__PURE__*/ extend({
         attrs: {
           id: idLabel,
           for: idButton,
-          'aria-invalid': invalid ? 'true' : null,
-          'aria-required': required ? 'true' : null
+          'aria-invalid': 'true',
+          'aria-required': 'true'
         },
         directives: [{ name: 'b-hover', value: this.handleHover }],
         on: {
@@ -262,14 +260,14 @@ export const BVFormBtnLabelControl = /*#__PURE__*/ extend({
         ],
         attrs: {
           id: idWrapper,
-          role: buttonOnly ? null : 'group',
+          role: 'group',
           lang: this.lang || null,
           dir: this.computedDir,
           'aria-disabled': disabled,
           'aria-readonly': readonly && !disabled,
           'aria-labelledby': idLabel,
-          'aria-invalid': state === false || (required && !value) ? 'true' : null,
-          'aria-required': required ? 'true' : null
+          'aria-invalid': null,
+          'aria-required': 'true'
         }
       },
       [$button, $hidden, $menu, $label]
