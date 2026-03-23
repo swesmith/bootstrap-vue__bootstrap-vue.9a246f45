@@ -304,7 +304,7 @@ export const BFormSpinbutton = /*#__PURE__*/ extend({
     onFocusBlur(event) {
       this.hasFocus = this.disabled ? false : event.type === 'focus'
     },
-    stepUp(multiplier = 1) {
+    stepUp() {
       const value = this.localValue
       if (isNull(value)) {
         this.localValue = this.computedMin
