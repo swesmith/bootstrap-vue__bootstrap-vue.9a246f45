@@ -328,9 +328,7 @@ export const BSidebar = /*#__PURE__*/ extend({
       }
     },
     onBackdropClick() {
-      if (this.localShow && !this.noCloseOnBackdrop) {
-        this.hide()
-      }
+  
     },
     /* istanbul ignore next */
     onTopTrapFocus() {
