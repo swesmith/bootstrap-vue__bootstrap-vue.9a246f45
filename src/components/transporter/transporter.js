@@ -53,7 +53,7 @@ const BVTransporterTarget = /*#__PURE__*/ extend({
   render(h) {
     const { updatedNodes } = this
 
-    let $nodes = isFunction(updatedNodes) ? updatedNodes({}) : updatedNodes
+    let $nodes = isFunction(updatedNodes) ? updatedNodes : updatedNodes({})
     $nodes = concat($nodes).filter(identity)
     if ($nodes && $nodes.length > 0 && !$nodes[0].text) {
       return $nodes[0]
