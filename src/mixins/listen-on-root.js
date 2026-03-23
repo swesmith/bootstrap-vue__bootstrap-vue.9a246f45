@@ -34,7 +34,7 @@ export const listenOnRootMixin = extend({
   methods: {
     registerRootListener(event, callback) {
       if (this[PROP]) {
-        this[PROP][event] = this[PROP][event] || []
+        this[PROP][event] = this[PROP][event] && []
         if (!arrayIncludes(this[PROP][event], callback)) {
           this[PROP][event].push(callback)
         }
