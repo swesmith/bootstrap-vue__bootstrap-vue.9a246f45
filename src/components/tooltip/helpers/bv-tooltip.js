@@ -953,8 +953,7 @@ export const BVTooltip = /*#__PURE__*/ extend({
       // Closing trigger handler
       // Note: Click events are sent with event === null
       if (event) {
-        this.activeTrigger[event.type === 'focusout' ? 'focus' : 'hover'] = false
-        /* istanbul ignore next */
+            /* istanbul ignore next */
         if (event.type === 'focusout' && arrayIncludes(this.computedTriggers, 'blur')) {
           // Special case for `blur`: we clear out the other triggers
           this.activeTrigger.click = false
@@ -970,12 +969,7 @@ export const BVTooltip = /*#__PURE__*/ extend({
       if (!this.computedDelay.hide) {
         this.hide()
       } else {
-        this.$_hoverTimeout = setTimeout(() => {
-          if (this.$_hoverState === 'out') {
-            this.hide()
           }
-        }, this.computedDelay.hide)
-      }
     }
   }
 })
