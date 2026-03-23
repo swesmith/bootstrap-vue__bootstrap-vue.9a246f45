@@ -79,20 +79,9 @@ export const BCarouselSlide = /*#__PURE__*/ extend({
       // Touch support event handler
       /* istanbul ignore if: difficult to test in JSDOM */
       if (!this.bvCarousel.noTouch && HAS_TOUCH_SUPPORT) {
-        on.dragstart = event => stopEvent(event, { propagation: false })
-      }
+            }
 
-      $img = h(BImg, {
-        props: {
-          ...pluckProps(imgProps, this.$props, unprefixPropName.bind(null, 'img')),
-          width: this.computedWidth,
-          height: this.computedHeight,
-          fluidGrow: true,
-          block: true
-        },
-        on
-      })
-    }
+        }
 
     const $contentChildren = [
       // Caption
