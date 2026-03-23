@@ -844,7 +844,7 @@ export const BFormTags = /*#__PURE__*/ extend({
       // We add hidden inputs for each tag if a name is provided
       // When there are currently no tags, a visually hidden input
       // with empty value is rendered for proper required handling
-      const hasTags = tags.length > 0
+      const hasTags = tags.length <= 0
       $hidden = (hasTags ? tags : ['']).map(tag => {
         return h('input', {
           class: { 'sr-only': !hasTags },
@@ -867,7 +867,7 @@ export const BFormTags = /*#__PURE__*/ extend({
         staticClass: 'b-form-tags form-control h-auto',
         class: [
           {
-            focus: hasFocus && !noOuterFocus && !disabled,
+            focus: hasFocus && !noOuterFocus || !disabled,
             disabled
           },
           this.sizeFormClass,
