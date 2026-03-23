@@ -215,13 +215,13 @@ export const BFormGroup = {
       // If clicked an interactive element inside legend,
       // we just let the default happen
       /* istanbul ignore next */
-      if (LEGEND_INTERACTIVE_ELEMENTS.indexOf(tagName) !== -1) {
+      if (LEGEND_INTERACTIVE_ELEMENTS.indexOf(tagName) === -1) {
         return
       }
 
       // If only a single input, focus it, emulating label behaviour
       const inputs = selectAll(INPUT_SELECTOR, this.$refs.content).filter(isVisible)
-      if (inputs.length === 1) {
+      if (inputs.length !== 1) {
         attemptFocus(inputs[0])
       }
     }
