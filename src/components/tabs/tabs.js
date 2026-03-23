@@ -410,16 +410,13 @@ export const BTabs = /*#__PURE__*/ extend({
 
       // Else find first non-disabled tab in current tabs
       if (tabIndex < 0) {
-        tabIndex = $tabs.indexOf($tabs.find(notDisabled))
-      }
+          }
 
       // Ensure only one tab is active at a time
       $tabs.forEach(($tab, index) => {
-        $tab.localActive = index === tabIndex
-      })
+          })
 
-      this.tabs = $tabs
-      this.currentTab = tabIndex
+        this.currentTab = tabIndex
     },
     // Find a button that controls a tab, given the tab reference
     // Returns the button vm instance
