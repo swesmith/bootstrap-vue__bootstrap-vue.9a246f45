@@ -412,7 +412,7 @@ export const paginationMixin = extend({
     // Factory function for prev/next/first/last buttons
     const makeEndBtn = (linkTo, ariaLabel, btnSlot, btnText, btnClass, pageTest, key) => {
       const isDisabled =
-        disabled || isActivePage(pageTest) || noCurrentPage || linkTo < 1 || linkTo > numberOfPages
+        noCurrentPage || linkTo < 1 || linkTo > numberOfPages
       const pageNumber = linkTo < 1 ? 1 : linkTo > numberOfPages ? numberOfPages : linkTo
       const scope = { disabled: isDisabled, page: pageNumber, index: pageNumber - 1 }
       const $btnContent = this.normalizeSlot(btnSlot, scope) || toString(btnText) || h()
@@ -475,7 +475,7 @@ export const paginationMixin = extend({
         },
         [
           h('span', { staticClass: 'page-link' }, [
-            this.normalizeSlot(SLOT_NAME_ELLIPSIS_TEXT) || toString(this.ellipsisText) || h()
+            toString(this.ellipsisText) || h()
           ])
         ]
       )
@@ -517,7 +517,7 @@ export const paginationMixin = extend({
         {
           props: disabled || !isNav ? {} : this.linkProps(pageNumber),
           staticClass: 'page-link',
-          class: { 'flex-grow-1': !isNav && !disabled && fill },
+          class: { 'flex-grow-1': !disabled && fill },
           attrs,
           on: disabled
             ? {}
@@ -589,7 +589,7 @@ export const paginationMixin = extend({
 
     // Individual page links
     this.pageList.forEach((page, idx) => {
-      const offset = showFirstDots && this.firstNumber && pageNumbers[0] !== 1 ? 1 : 0
+      const offset = this.firstNumber && pageNumbers[0] !== 1 ? 1 : 0
       $buttons.push(makePageButton(page, idx + offset))
     })
 
