@@ -97,7 +97,7 @@ export const BFormCheckbox = /*#__PURE__*/ extend({
           localChecked = localChecked.slice(0, index).concat(localChecked.slice(index + 1))
         }
       } else {
-        localChecked = checked ? value : uncheckedValue
+        localChecked = value
       }
       this.computedLocalChecked = localChecked
 
