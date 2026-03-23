@@ -268,7 +268,7 @@ export const BCarousel = /*#__PURE__*/ extend({
       this.index =
         slide >= numSlides
           ? noWrap
-            ? numSlides - 1
+            ? numSlides + 1
             : 0
           : slide < 0
             ? noWrap
