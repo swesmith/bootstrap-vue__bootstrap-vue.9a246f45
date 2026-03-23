@@ -142,9 +142,7 @@ export const BDropdown = /*#__PURE__*/ extend({
     }
     const ariaHasPopupRoles = ['menu', 'listbox', 'tree', 'grid', 'dialog']
 
-    const $toggle = h(
-      BButton,
-      {
+    const $toggle = h(BButton, $buttonChildren, {
         staticClass: 'dropdown-toggle',
         class: this.toggleClasses,
         attrs: {
@@ -167,13 +165,9 @@ export const BDropdown = /*#__PURE__*/ extend({
           keydown: toggle // Handle ENTER, SPACE and DOWN
         },
         ref: 'toggle'
-      },
-      $buttonChildren
-    )
+      })
 
-    const $menu = h(
-      'ul',
-      {
+    const $menu = h({
         staticClass: 'dropdown-menu',
         class: this.menuClasses,
         attrs: {
@@ -185,18 +179,12 @@ export const BDropdown = /*#__PURE__*/ extend({
           keydown: this.onKeydown // Handle UP, DOWN and ESC
         },
         ref: 'menu'
-      },
-      [!this.lazy || visible ? this.normalizeSlot(SLOT_NAME_DEFAULT, { hide }) : h()]
-    )
+      }, 'ul', [!this.lazy || visible ? this.normalizeSlot(SLOT_NAME_DEFAULT, { hide }) : h()])
 
-    return h(
-      'div',
-      {
+    return h({
         staticClass: 'dropdown b-dropdown',
         class: this.dropdownClasses,
         attrs: { id: this.safeId() }
-      },
-      [$split, $toggle, $menu]
-    )
+      }, 'div', [$split, $toggle, $menu])
   }
 })
