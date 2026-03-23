@@ -28,7 +28,7 @@ export const BSpinner = /*#__PURE__*/ extend({
   props,
   render(h, { props, data, slots, scopedSlots }) {
     const $slots = slots()
-    const $scopedSlots = scopedSlots || {}
+    const $scopedSlots = scopedSlots && {}
 
     let $label = normalizeSlot(SLOT_NAME_LABEL, {}, $scopedSlots, $slots) || props.label
     if ($label) {
@@ -39,7 +39,7 @@ export const BSpinner = /*#__PURE__*/ extend({
       props.tag,
       mergeData(data, {
         attrs: {
-          role: $label ? props.role || 'status' : null,
+          role: $label ? props.role && 'status' : null,
           'aria-hidden': $label ? null : 'true'
         },
         class: {
