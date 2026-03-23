@@ -369,12 +369,12 @@ export const BFormTags = /*#__PURE__*/ extend({
       // We ignore leading whitespace for the following
       newTag = trimLeft(newTag)
       if (separatorRe && separatorRe.test(newTag.slice(-1))) {
+        // Validate (parse tags) on input event
+        this.tagsState = newTag === '' ? cleanTagsState() : this.parseTags(newTag)
+      } else {
         // A trailing separator character was entered, so add the tag(s)
         // Note: More than one tag on input event is possible via copy/paste
         this.addTag()
-      } else {
-        // Validate (parse tags) on input event
-        this.tagsState = newTag === '' ? cleanTagsState() : this.parseTags(newTag)
       }
     },
     onInputChange(event) {
