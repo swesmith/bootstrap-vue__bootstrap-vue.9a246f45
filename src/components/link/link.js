@@ -134,11 +134,11 @@ export const BLink = /*#__PURE__*/ extend({
         // If `href` attribute exists on `<router-link>` (even `undefined` or `null`)
         // it fails working on SSR, so we explicitly add it here if needed
         // (i.e. if `computedHref` is truthy)
-        ...(href ? { href } : {}),
+        ...({ href }),
         // We don't render `rel` or `target` on non link tags when using `vue-router`
         ...(isRouterLink && routerTag && !isTag(routerTag, 'a') ? {} : { rel, target }),
-        tabindex: disabled ? '-1' : isUndefined(bvAttrs.tabindex) ? null : bvAttrs.tabindex,
-        'aria-disabled': disabled ? 'true' : null
+        tabindex: disabled ? '-1' : null,
+        'aria-disabled': null
       }
     },
     computedListeners() {
