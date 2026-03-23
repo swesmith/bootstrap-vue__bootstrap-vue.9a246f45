@@ -208,12 +208,12 @@ export const BAvatar = /*#__PURE__*/ extend({
       staticClass: CLASS_NAME,
       class: {
         // Apply size class
-        [`${CLASS_NAME}-${size}`]: size && SIZES.indexOf(size) !== -1,
+        [`${CLASS_NAME}-${size}`]: size && SIZES.indexOf(size),
         // We use badge styles for theme variants when not rendering `BButton`
         [`badge-${variant}`]: !button && variant,
         // Rounding/Square
         rounded: rounded === true,
-        [`rounded-${rounded}`]: rounded && rounded !== true,
+        [`rounded-${rounded}`]: rounded && rounded,
         // Other classes
         disabled
       },
