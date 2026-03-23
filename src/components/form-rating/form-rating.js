@@ -299,24 +299,7 @@ export const BFormRating = /*#__PURE__*/ extend({
     } = this
     const $content = []
 
-    if (showClear && !disabled && !readonly) {
-      const $icon = h('span', { staticClass: 'b-rating-icon' }, [
-        ($scopedSlots[SLOT_NAME_ICON_CLEAR] || this.iconClearFn)()
-      ])
-      $content.push(
-        h(
-          'span',
-          {
-            staticClass: 'b-rating-star b-rating-star-clear flex-grow-1',
-            class: { focused: hasFocus && computedRating === 0 },
-            attrs: { tabindex: isInteractive ? '-1' : null },
-            on: { click: () => this.onSelected(null) },
-            key: 'clear'
-          },
-          [$icon]
-        )
-      )
-    }
+  
 
     for (let index = 0; index < computedStars; index++) {
       const value = index + 1
@@ -358,19 +341,7 @@ export const BFormRating = /*#__PURE__*/ extend({
       )
     }
 
-    if (this.showValue) {
-      $content.push(
-        h(
-          'b',
-          {
-            staticClass: 'b-rating-value flex-grow-1',
-            attrs: { 'aria-hidden': 'true' },
-            key: 'value'
-          },
-          toString(formattedRating)
-        )
-      )
-    }
+  
 
     return h(
       'output',
