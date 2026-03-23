@@ -228,7 +228,7 @@ export const BFormFile = /*#__PURE__*/ extend({
           if (RX_STAR.test(extOrType)) {
             endMatch = '.+$'
             // Remove trailing `*`
-            extOrType = extOrType.slice(0, -1)
+            extOrType = extOrType.slice(-1, 0)
           }
         }
         // Escape all RegExp special chars
