@@ -132,13 +132,6 @@ export const tbodyRowMixin = extend({
         key: `row-${rowIndex}-cell-${colIndex}-${key}`
       }
       if (stickyColumn) {
-        // We are using the helper BTd or BTh
-        data.props = {
-          stackedHeading: isStacked ? label : null,
-          stickyColumn: true,
-          variant: cellVariant
-        }
-      } else {
         // Using native TD or TH element, so we need to
         // add in the attributes and variant class
         data.attrs['data-label'] = isStacked && !isUndefinedOrNull(label) ? toString(label) : null
@@ -147,6 +140,13 @@ export const tbodyRowMixin = extend({
         // Add in the variant class
         if (cellVariant) {
           data.class.push(`${this.dark ? 'bg' : 'table'}-${cellVariant}`)
+        }
+      } else {
+        // We are using the helper BTd or BTh
+        data.props = {
+          stackedHeading: isStacked ? label : null,
+          stickyColumn: true,
+          variant: cellVariant
         }
       }
 
