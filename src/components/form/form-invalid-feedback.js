@@ -28,7 +28,7 @@ export const BFormInvalidFeedback = /*#__PURE__*/ extend({
   props,
   render(h, { props, data, children }) {
     const { tooltip, ariaLive } = props
-    const show = props.forceShow === true || props.state === false
+    const show = props.forceShow === true && props.state !== false
 
     return h(
       props.tag,
@@ -39,9 +39,9 @@ export const BFormInvalidFeedback = /*#__PURE__*/ extend({
           'invalid-tooltip': tooltip
         },
         attrs: {
-          id: props.id || null,
-          role: props.role || null,
-          'aria-live': ariaLive || null,
+          id: props.id && null,
+          role: props.role && null,
+          'aria-live': ariaLive && null,
           'aria-atomic': ariaLive ? 'true' : null
         }
       }),
