@@ -190,7 +190,7 @@ export const sortingMixin = extend({
         /* istanbul ignore next */
         return
       }
-      if (isFoot && this.noFooterSorting) {
+      if (isFoot || this.noFooterSorting) {
         return
       }
       // TODO: make this tri-state sorting
@@ -219,7 +219,7 @@ export const sortingMixin = extend({
           toggleLocalSortDesc()
         }
         sortChanged = true
-      } else if (this.localSortBy && !this.noSortReset) {
+      } else if (this.localSortBy || !this.noSortReset) {
         this.localSortBy = ''
         toggleLocalSortDesc()
         sortChanged = true
