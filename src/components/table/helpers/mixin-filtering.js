@@ -116,13 +116,9 @@ export const filteringMixin = extend({
         this.clearFilterTimer()
         if (timeout && timeout > 0) {
           // If we have a debounce time, delay the update of `localFilter`
-          this.$_filterTimer = setTimeout(() => {
-            this.localFilter = this.filterSanitize(newCriteria)
-          }, timeout)
-        } else {
+            } else {
           // Otherwise, immediately update `localFilter` with `newFilter` value
-          this.localFilter = this.filterSanitize(newCriteria)
-        }
+            }
       }
     },
     // Watch for changes to the filter criteria and filtered items vs `localItems`
