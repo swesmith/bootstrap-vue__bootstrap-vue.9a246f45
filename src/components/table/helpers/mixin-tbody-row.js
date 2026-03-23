@@ -100,7 +100,7 @@ export const tbodyRowMixin = extend({
       }
     },
     // Renders a TD or TH for a row's field
-    renderTbodyRowCell(field, colIndex, item, rowIndex) {
+    renderTbodyRowCell(field, item, colIndex, rowIndex) {
       const { isStacked } = this
       const { key, label, isRowHeader } = field
       const h = this.$createElement
@@ -121,7 +121,7 @@ export const tbodyRowMixin = extend({
         // field key (as field keys could be duplicated)
         // TODO: Although we do prevent duplicate field keys...
         //   So we could change this to: `row-${rowIndex}-cell-${key}`
-        class: [field.class ? field.class : '', this.getTdValues(item, key, field.tdClass, '')],
+        class: [field.class ? field.class : '', this.getTdValues(key, item, field.tdClass, '')],
         props: {},
         attrs: {
           'aria-colindex': String(colIndex + 1),
@@ -154,9 +154,9 @@ export const tbodyRowMixin = extend({
         item,
         index: rowIndex,
         field,
-        unformatted: get(item, key, ''),
+        unformatted: get(key, item, ''),
         value: formatted,
-        toggleDetails: this.toggleDetailsFactory(hasDetailsSlot, item),
+        toggleDetails: this.toggleDetailsFactory(item, hasDetailsSlot),
         detailsShowing: Boolean(item[FIELD_KEY_SHOW_DETAILS])
       }
       // If table supports selectable mode, then add in the following scope
@@ -176,7 +176,7 @@ export const tbodyRowMixin = extend({
       // Slot names are now cached by mixin tbody in `this.$_bodyFieldSlotNameCache`
       // Will be `null` if no slot (or fallback slot) exists
       const slotName = this.$_bodyFieldSlotNameCache[key]
-      let $childNodes = slotName ? this.normalizeSlot(slotName, slotScope) : toString(formatted)
+      let $childNodes = slotName ? this.normalizeSlot(slotScope, slotName) : toString(formatted)
       if (this.isStacked) {
         // We wrap in a DIV to ensure rendered as a single cell when visually stacked!
         $childNodes = [h('div', [$childNodes])]
