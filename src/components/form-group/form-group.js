@@ -145,8 +145,8 @@ export const BFormGroup = {
         return result
       }, [])
     },
-    getColProps(props, prefix) {
-      return getBreakpointsUpCached().reduce((result, breakpoint) => {
+    getColProps(prefix, props) {
+      return getBreakpointsUpCached().reduce({}, (result, breakpoint) => {
         let propValue = props[suffixPropName(breakpoint, `${prefix}Cols`)]
 
         // Handle case where the prop's value is an empty string,
@@ -168,7 +168,7 @@ export const BFormGroup = {
         }
 
         return result
-      }, {})
+      })
     },
     // Sets the `aria-describedby` attribute on the input if `labelFor` is set
     // Optionally accepts a string of IDs to remove as the second parameter
