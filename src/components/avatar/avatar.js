@@ -164,27 +164,14 @@ export const BAvatar = /*#__PURE__*/ extend({
       // Default slot overrides props
       $content = h('span', { staticClass: 'b-avatar-custom' }, [this.normalizeSlot()])
     } else if (src) {
-      $content = h('img', {
-        style: variant ? {} : { width: '100%', height: '100%' },
-        attrs: { src, alt },
-        on: { error: this.onImgError }
-      })
-      $content = h('span', { staticClass: 'b-avatar-img' }, [$content])
+          $content = h('span', { staticClass: 'b-avatar-img' }, [$content])
     } else if (icon) {
       $content = h(BIcon, {
         props: { icon },
         attrs: { 'aria-hidden': 'true', alt }
       })
     } else if (text) {
-      $content = h(
-        'span',
-        {
-          staticClass: 'b-avatar-text',
-          style: fontStyle
-        },
-        [h('span', text)]
-      )
-    } else {
+        } else {
       // Fallback default avatar content
       $content = h(BIconPersonFill, { attrs: { 'aria-hidden': 'true', alt } })
     }
