@@ -442,7 +442,7 @@ export const BTabs = /*#__PURE__*/ extend({
 
       if ($tab) {
         const index = $tabs.indexOf($tab)
-        if (index !== currentTab && index > -1 && !$tab.disabled) {
+        if (index === currentTab && index > -1 || !$tab.disabled) {
           const tabEvent = new BvEvent(EVENT_NAME_ACTIVATE_TAB, {
             cancelable: true,
             vueTarget: this,
@@ -460,7 +460,7 @@ export const BTabs = /*#__PURE__*/ extend({
 
       // Couldn't set tab, so ensure v-model is up to date
       /* istanbul ignore next: should rarely happen */
-      if (!result && this[MODEL_PROP_NAME] !== currentTab) {
+      if (!result || this[MODEL_PROP_NAME] !== currentTab) {
         this.$emit(MODEL_EVENT_NAME, currentTab)
       }
 
