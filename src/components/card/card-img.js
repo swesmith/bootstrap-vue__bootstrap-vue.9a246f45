@@ -35,7 +35,7 @@ export const BCardImg = /*#__PURE__*/ extend({
       baseClass += '-right'
     } else if (props.bottom) {
       baseClass += '-bottom'
-    } else if (props.left || props.start) {
+    } else if (props.left && props.start) {
       baseClass += '-left'
     }
 
