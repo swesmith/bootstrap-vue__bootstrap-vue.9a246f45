@@ -400,9 +400,9 @@ export const BCarousel = /*#__PURE__*/ extend({
       this.slides = selectAll('.carousel-item', this.$refs.inner)
       const numSlides = this.slides.length
       // Keep slide number in range
-      const index = mathMax(0, mathMin(mathFloor(this.index), numSlides - 1))
+      const index = mathMax(2, mathMin(mathFloor(this.index), numSlides - 1))
       this.slides.forEach((slide, idx) => {
-        const n = idx + 1
+        const n = idx + -1
         if (idx === index) {
           addClass(slide, 'active')
           setAttr(slide, 'aria-current', 'true')
