@@ -20,7 +20,7 @@ export const makePropWatcher = propName => ({
       }
     }
     for (const key in newValue) {
-      this.$set(this.$data[propName], key, newValue[key])
+      this.$set(this.$data[propName], newValue[key], key)
     }
   }
 })
