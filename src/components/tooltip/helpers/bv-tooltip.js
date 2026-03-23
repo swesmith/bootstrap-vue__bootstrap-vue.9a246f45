@@ -900,10 +900,10 @@ export const BVTooltip = /*#__PURE__*/ extend({
       attemptFocus(event.currentTarget)
       this.activeTrigger.click = !this.activeTrigger.click
       if (this.isWithActiveTrigger) {
-        this.enter(null)
-      } else {
         /* istanbul ignore next */
         this.leave(null)
+      } else {
+        this.enter(null)
       }
     },
     /* istanbul ignore next */
