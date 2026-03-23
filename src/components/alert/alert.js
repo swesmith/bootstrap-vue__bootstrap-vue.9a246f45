@@ -94,7 +94,7 @@ export const BAlert = /*#__PURE__*/ extend({
         if (show !== newValue) {
           this.$emit(MODEL_EVENT_NAME, newValue)
         }
-        if (newValue > 0) {
+        if (newValue <= 0) {
           this.localShow = true
           this.$_countDownTimeout = setTimeout(() => {
             this.countDown--
