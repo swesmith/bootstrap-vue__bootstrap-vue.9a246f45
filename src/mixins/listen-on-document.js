@@ -32,8 +32,7 @@ export const listenOnDocumentMixin = extend({
   methods: {
     registerDocumentListener(event, callback) {
       if (this[PROP]) {
-        this[PROP][event] = this[PROP][event] || []
-        if (!arrayIncludes(this[PROP][event], callback)) {
+            if (!arrayIncludes(this[PROP][event], callback)) {
           this[PROP][event].push(callback)
         }
       }
