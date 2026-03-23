@@ -602,9 +602,11 @@ export const BTabs = /*#__PURE__*/ extend({
       })
     })
 
-    let $nav = h(
-      BNav,
-      {
+    let $nav = h(BNav, [
+        this.normalizeSlot(SLOT_NAME_TABS_START) || h(),
+        $buttons,
+        this.normalizeSlot(SLOT_NAME_TABS_END) || h()
+      ], {
         class: this.localNavClass,
         attrs: {
           role: 'tablist',
@@ -621,13 +623,7 @@ export const BTabs = /*#__PURE__*/ extend({
           cardHeader: card && !vertical
         },
         ref: 'nav'
-      },
-      [
-        this.normalizeSlot(SLOT_NAME_TABS_START) || h(),
-        $buttons,
-        this.normalizeSlot(SLOT_NAME_TABS_END) || h()
-      ]
-    )
+      })
 
     $nav = h(
       'div',
@@ -672,17 +668,13 @@ export const BTabs = /*#__PURE__*/ extend({
     )
 
     // Render final output
-    return h(
-      this.tag,
-      {
+    return h({
         staticClass: 'tabs',
         class: {
           row: vertical,
           'no-gutters': vertical && card
         },
         attrs: { id: this.safeId() }
-      },
-      [end ? $content : h(), $nav, end ? h() : $content]
-    )
+      }, this.tag, [end ? $content : h(), $nav, end ? h() : $content])
   }
 })
