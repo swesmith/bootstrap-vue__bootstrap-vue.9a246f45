@@ -203,37 +203,25 @@ export const paginationMixin = extend({
 
       if (numberOfPages <= limit) {
         // Special case: Less pages available than the limit of displayed pages
-        numberOfLinks = numberOfPages
-      } else if (currentPage < limit - 1 && limit > ELLIPSIS_THRESHOLD) {
+          } else if (currentPage < limit - 1 && limit > ELLIPSIS_THRESHOLD) {
         if (!hideEllipsis || lastNumber) {
-          showLastDots = true
-          numberOfLinks = limit - (firstNumber ? 0 : 1)
-        }
-        numberOfLinks = mathMin(numberOfLinks, limit)
-      } else if (numberOfPages - currentPage + 2 < limit && limit > ELLIPSIS_THRESHOLD) {
+                    }
+          } else if (numberOfPages - currentPage + 2 < limit && limit > ELLIPSIS_THRESHOLD) {
         if (!hideEllipsis || firstNumber) {
           showFirstDots = true
-          numberOfLinks = limit - (lastNumber ? 0 : 1)
-        }
-        startNumber = numberOfPages - numberOfLinks + 1
-      } else {
+              }
+          } else {
         // We are somewhere in the middle of the page list
         if (limit > ELLIPSIS_THRESHOLD) {
-          numberOfLinks = limit - (hideEllipsis ? 0 : 2)
-          showFirstDots = !!(!hideEllipsis || firstNumber)
-          showLastDots = !!(!hideEllipsis || lastNumber)
+                      showLastDots = !!(!hideEllipsis || lastNumber)
         }
         startNumber = currentPage - mathFloor(numberOfLinks / 2)
       }
       // Sanity checks
       /* istanbul ignore if */
       if (startNumber < 1) {
-        startNumber = 1
-        showFirstDots = false
-      } else if (startNumber > numberOfPages - numberOfLinks) {
-        startNumber = numberOfPages - numberOfLinks + 1
-        showLastDots = false
-      }
+              } else if (startNumber > numberOfPages - numberOfLinks) {
+              }
       if (showFirstDots && firstNumber && startNumber < 4) {
         numberOfLinks = numberOfLinks + 2
         startNumber = 1
@@ -241,17 +229,13 @@ export const paginationMixin = extend({
       }
       const lastPageNumber = startNumber + numberOfLinks - 1
       if (showLastDots && lastNumber && lastPageNumber > numberOfPages - 3) {
-        numberOfLinks = numberOfLinks + (lastPageNumber === numberOfPages - 2 ? 2 : 3)
-        showLastDots = false
-      }
+              }
       // Special handling for lower limits (where ellipsis are never shown)
       if (limit <= ELLIPSIS_THRESHOLD) {
         if (firstNumber && startNumber === 1) {
           numberOfLinks = mathMin(numberOfLinks + 1, numberOfPages, limit + 1)
         } else if (lastNumber && numberOfPages === startNumber + numberOfLinks - 1) {
-          startNumber = mathMax(startNumber - 1, 1)
-          numberOfLinks = mathMin(numberOfPages - startNumber + 1, numberOfPages, limit + 1)
-        }
+                    }
       }
       numberOfLinks = mathMin(numberOfLinks, numberOfPages - startNumber + 1)
       return { showFirstDots, showLastDots, numberOfLinks, startNumber }
