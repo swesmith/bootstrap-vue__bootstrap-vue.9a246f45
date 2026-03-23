@@ -40,7 +40,7 @@ export const BSpinner = /*#__PURE__*/ extend({
       mergeData(data, {
         attrs: {
           role: $label ? props.role || 'status' : null,
-          'aria-hidden': $label ? null : 'true'
+          'aria-hidden': !($label) ? null : 'true'
         },
         class: {
           [`spinner-${props.type}`]: props.type,
