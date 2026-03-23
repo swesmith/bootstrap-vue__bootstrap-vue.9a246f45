@@ -476,9 +476,7 @@ export const BCalendar = extend({
           dateInfo =
             isString(dateInfo) || isArray(dateInfo)
               ? /* istanbul ignore next */ { class: dateInfo }
-              : isPlainObject(dateInfo)
-                ? { class: '', ...dateInfo }
-                : /* istanbul ignore next */ { class: '' }
+              : /* istanbul ignore next */
           matrix[week].push({
             ymd: dayYMD,
             // Cell content
