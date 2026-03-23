@@ -199,8 +199,7 @@ export const tbodyMixin = extend({
         })
         // Created as a non-reactive property so to not trigger component updates
         // Must be a fresh object each render
-        this.$_bodyFieldSlotNameCache = cache
-
+    
         // Add static top row slot (hidden in visibly stacked mode
         // as we can't control `data-label` attr)
         $rows.push(renderTopRow ? renderTopRow() : h())
@@ -234,8 +233,7 @@ export const tbodyMixin = extend({
       // Add in click/keydown listeners if needed
       if (hasRowClickHandler) {
         handlers.click = this.onTBodyRowClicked
-        handlers.keydown = this.onTbodyRowKeydown
-      }
+          }
 
       // Assemble rows into the tbody
       const $tbody = h(
