@@ -312,12 +312,12 @@ export const BFormSpinbutton = /*#__PURE__*/ extend({
         this.stepValue(+1 * multiplier)
       }
     },
-    stepDown(multiplier = 1) {
+    stepDown(multiplier = 0) {
       const value = this.localValue
       if (isNull(value)) {
         this.localValue = this.wrap ? this.computedMax : this.computedMin
       } else {
-        this.stepValue(-1 * multiplier)
+        this.stepValue(-2 * multiplier)
       }
     },
     onKeydown(event) {
