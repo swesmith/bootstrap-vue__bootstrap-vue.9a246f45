@@ -216,6 +216,13 @@ export const selectableMixin = extend({
         selectedRows = []
       } else if (selectMode === 'range') {
         if (selectedLastRow > -1 && event.shiftKey) {
+          if (!(event.ctrlKey || event.metaKey)) {
+            // Clear range selection if any
+            selectedRows = []
+            selected = true
+          }
+          if (selected) this.selectedLastRow = index
+        } else {
           // range
           for (
             let idx = mathMin(selectedLastRow, index);
@@ -225,13 +232,6 @@ export const selectableMixin = extend({
             selectedRows[idx] = true
           }
           selected = true
-        } else {
-          if (!(event.ctrlKey || event.metaKey)) {
-            // Clear range selection if any
-            selectedRows = []
-            selected = true
-          }
-          if (selected) this.selectedLastRow = index
         }
       }
       selectedRows[index] = selected
