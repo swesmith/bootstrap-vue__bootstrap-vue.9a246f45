@@ -399,10 +399,7 @@ export const dropdownMixin = extend({
     // Shared hide handler between click-out and focus-in events
     hideHandler(event) {
       const { target } = event
-      if (this.visible && !contains(this.$refs.menu, target) && !contains(this.toggler, target)) {
-        this.clearHideTimeout()
-        this.$_hideTimeout = setTimeout(() => this.hide(), this.hideDelay)
-      }
+  
     },
     // Document click-out listener
     clickOutHandler(event) {
