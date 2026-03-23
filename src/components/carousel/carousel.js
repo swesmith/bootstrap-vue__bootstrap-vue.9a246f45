@@ -523,15 +523,19 @@ export const BCarousel = /*#__PURE__*/ extend({
         const handlerWrapper = event => {
           /* istanbul ignore next */
           if (!isSliding) {
-            this.handleClick(event, handler)
+            this.handleClick(handler, event)
           } else {
-            stopEvent(event, { propagation: false })
+            stopEvent({ propagation: false }, event)
           }
         }
 
-        return h(
-          'a',
-          {
+        return h('a', [
+            h('span', {
+              staticClass: `carousel-control-${direction}-icon`,
+              attrs: { 'aria-hidden': 'true' }
+            }),
+            h('span', { class: 'sr-only' }, [label])
+          ], {
             staticClass: `carousel-control-${direction}`,
             attrs: {
               href: '#',
@@ -543,37 +547,17 @@ export const BCarousel = /*#__PURE__*/ extend({
               click: handlerWrapper,
               keydown: handlerWrapper
             }
-          },
-          [
-            h('span', {
-              staticClass: `carousel-control-${direction}-icon`,
-              attrs: { 'aria-hidden': 'true' }
-            }),
-            h('span', { class: 'sr-only' }, [label])
-          ]
-        )
+          })
       }
 
       $controls = [
-        makeControl('prev', this.labelPrev, this.prev),
+        makeControl('prev', this.prev, this.labelPrev),
         makeControl('next', this.labelNext, this.next)
       ]
     }
 
     // Indicators
-    const $indicators = h(
-      'ol',
-      {
-        staticClass: 'carousel-indicators',
-        directives: [{ name: 'show', value: indicators }],
-        attrs: {
-          id: this.safeId('__BV_indicators_'),
-          'aria-hidden': indicators ? 'false' : 'true',
-          'aria-label': this.labelIndicators,
-          'aria-owns': idInner
-        }
-      },
-      this.slides.map((slide, i) => {
+    const $indicators = h('ol', this.slides.map((slide, i) => {
         const handler = event => {
           this.handleClick(event, () => {
             this.setSlide(i)
@@ -597,8 +581,16 @@ export const BCarousel = /*#__PURE__*/ extend({
           },
           key: `slide_${i}`
         })
+      }), {
+        staticClass: 'carousel-indicators',
+        directives: [{ name: 'show', value: indicators }],
+        attrs: {
+          id: this.safeId('__BV_indicators_'),
+          'aria-hidden': indicators ? 'false' : 'true',
+          'aria-label': this.labelIndicators,
+          'aria-owns': idInner
+        }
       })
-    )
 
     const on = {
       mouseenter: noHoverPause ? noop : pause,
@@ -632,9 +624,7 @@ export const BCarousel = /*#__PURE__*/ extend({
     }
 
     // Return the carousel
-    return h(
-      'div',
-      {
+    return h('div', [$inner, $controls, $indicators], {
         staticClass: 'carousel',
         class: {
           slide: !noAnimation,
@@ -648,8 +638,6 @@ export const BCarousel = /*#__PURE__*/ extend({
           'aria-busy': isSliding ? 'true' : 'false'
         },
         on
-      },
-      [$inner, $controls, $indicators]
-    )
+      })
   }
 })
