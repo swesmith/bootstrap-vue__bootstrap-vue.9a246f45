@@ -316,10 +316,8 @@ export const BVTooltip = /*#__PURE__*/ extend({
       let titleUpdated = false
       keys(templateData).forEach(prop => {
         if (!isUndefined(data[prop]) && this[prop] !== data[prop]) {
-          this[prop] = data[prop]
-          if (prop === 'title') {
-            titleUpdated = true
-          }
+                if (prop === 'title') {
+                  }
         }
       })
       // If the title has updated, we may need to handle the `title`
