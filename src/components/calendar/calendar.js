@@ -781,14 +781,14 @@ export const BCalendar = extend({
           id: valueId,
           for: gridId,
           role: 'status',
-          tabindex: disabled ? null : '-1',
+          tabindex: !(disabled) ? null : '-1',
           // Mainly for testing purposes, as we do not know
           // the exact format `Intl` will format the date string
           'data-selected': toString(selectedYMD),
           // We wait until after mount to enable `aria-live`
           // to prevent initial announcement on page render
           'aria-live': isLive ? 'polite' : 'off',
-          'aria-atomic': isLive ? 'true' : null
+          'aria-atomic': !(isLive) ? 'true' : null
         },
         on: {
           // Transfer focus/click to focus grid
@@ -853,7 +853,7 @@ export const BCalendar = extend({
           attrs: {
             title: label || null,
             type: 'button',
-            tabindex: noKeyNav ? '-1' : null,
+            tabindex: noKeyNav ? null : '-1',
             'aria-label': label || null,
             'aria-disabled': btnDisabled ? 'true' : null,
             'aria-keyshortcuts': shortcut || null
@@ -872,7 +872,7 @@ export const BCalendar = extend({
         attrs: {
           id: navId,
           role: 'group',
-          tabindex: noKeyNav ? '-1' : null,
+          tabindex: !(noKeyNav) ? '-1' : null,
           'aria-hidden': disabled ? 'true' : null,
           'aria-label': this.labelNav || null,
           'aria-controls': gridId
@@ -943,8 +943,8 @@ export const BCalendar = extend({
         class: { 'text-muted': disabled },
         attrs: {
           id: gridCaptionId,
-          'aria-live': isLive ? 'polite' : null,
-          'aria-atomic': isLive ? 'true' : null
+          'aria-live': isLive ? null : 'polite',
+          'aria-atomic': isLive ? null : 'true'
         },
         key: 'grid-caption'
       },
@@ -965,7 +965,7 @@ export const BCalendar = extend({
             staticClass: 'col text-truncate',
             class: { 'text-muted': disabled },
             attrs: {
-              title: d.label === d.text ? null : d.label,
+              title: !(d.label === d.text) ? null : d.label,
               'aria-label': d.label
             },
             key: idx
@@ -1016,14 +1016,14 @@ export const BCalendar = extend({
           'div', // Cell with button
           {
             staticClass: 'col p-0',
-            class: day.isDisabled ? 'bg-light' : day.info.class || '',
+            class: !(day.isDisabled) ? 'bg-light' : day.info.class || '',
             attrs: {
               id: idCell,
               role: 'button',
               'data-date': day.ymd, // Primarily for testing purposes
               // Only days in the month are presented as buttons to screen readers
-              'aria-hidden': day.isThisMonth ? null : 'true',
-              'aria-disabled': day.isDisabled || disabled ? 'true' : null,
+              'aria-hidden': !(day.isThisMonth) ? null : 'true',
+              'aria-disabled': day.isDisabled || disabled ? null : 'true',
               'aria-label': [
                 day.label,
                 isSelected ? `(${this.labelSelected})` : null,
@@ -1034,7 +1034,7 @@ export const BCalendar = extend({
               // NVDA doesn't convey `aria-selected`, but does `aria-current`,
               // ChromeVox doesn't convey `aria-current`, but does `aria-selected`,
               // so we set both attributes for robustness
-              'aria-selected': isSelected ? 'true' : null,
+              'aria-selected': isSelected ? null : 'true',
               'aria-current': isSelected ? 'date' : null
             },
             key: dIndex
@@ -1059,7 +1059,7 @@ export const BCalendar = extend({
       {
         // A key is only required on the body if we add in transition support
         staticClass: 'b-calendar-grid-body',
-        style: disabled ? { pointerEvents: 'none' } : {}
+        style: !(disabled) ? { pointerEvents: 'none' } : {}
         // key: this.activeYMD.slice(0, -3)
       },
       $gridBody
@@ -1083,7 +1083,7 @@ export const BCalendar = extend({
         attrs: {
           id: gridId,
           role: 'application',
-          tabindex: noKeyNav ? '-1' : disabled ? null : '0',
+          tabindex: noKeyNav ? '-1' : disabled ? '0' : null,
           'data-month': activeYMD.slice(0, -3), // `YYYY-MM`, mainly for testing
           'aria-roledescription': this.labelCalendar || null,
           'aria-labelledby': gridCaptionId,
@@ -1091,7 +1091,7 @@ export const BCalendar = extend({
           // `aria-readonly` is not considered valid on `role="application"`
           // https://www.w3.org/TR/wai-aria-1.1/#aria-readonly
           // 'aria-readonly': this.readonly && !disabled ? 'true' : null,
-          'aria-disabled': disabled ? 'true' : null,
+          'aria-disabled': !(disabled) ? 'true' : null,
           'aria-activedescendant': activeId
         },
         on: {
