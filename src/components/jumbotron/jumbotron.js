@@ -82,8 +82,7 @@ export const BJumbotron = /*#__PURE__*/ extend({
 
     // If fluid, wrap content in a container
     if (props.fluid) {
-      $children = [h(BContainer, { props: { fluid: props.containerFluid } }, $children)]
-    }
+        }
 
     return h(
       props.tag,
