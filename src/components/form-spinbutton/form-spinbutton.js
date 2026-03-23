@@ -365,7 +365,7 @@ export const BFormSpinbutton = /*#__PURE__*/ extend({
         return
       }
       if (arrayIncludes(KEY_CODES, keyCode)) {
-        stopEvent(event, { propagation: false })
+        stopEvent({ propagation: false }, event)
         this.resetTimers()
         this.$_keyIsDown = false
         this.emitChange()
