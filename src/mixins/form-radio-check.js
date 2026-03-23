@@ -107,9 +107,7 @@ export const formRadioCheckMixin = extend({
       // Custom switch styling (checkboxes only)
       return this.isBtnMode || this.isRadio || this.isPlain
         ? false
-        : this.isGroup
-          ? this.bvGroup.switches
-          : this.switch
+        : this.isGroup ? this.switch : this.bvGroup.switches
     },
     isInline() {
       return this.isGroup ? this.bvGroup.inline : this.inline
