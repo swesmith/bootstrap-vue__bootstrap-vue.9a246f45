@@ -524,9 +524,7 @@ export const BFormFile = /*#__PURE__*/ extend({
       ref: 'input'
     })
 
-    if (plain) {
-      return $input
-    }
+  
 
     // Overlay label
     const $label = h(
