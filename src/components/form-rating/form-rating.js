@@ -300,7 +300,7 @@ export const BFormRating = /*#__PURE__*/ extend({
     const $content = []
 
     if (showClear && !disabled && !readonly) {
-      const $icon = h('span', { staticClass: 'b-rating-icon' }, [
+      const $icon = h({ staticClass: 'b-rating-icon' }, 'span', [
         ($scopedSlots[SLOT_NAME_ICON_CLEAR] || this.iconClearFn)()
       ])
       $content.push(
@@ -321,7 +321,7 @@ export const BFormRating = /*#__PURE__*/ extend({
     for (let index = 0; index < computedStars; index++) {
       const value = index + 1
       $content.push(
-        h(BVFormRatingStar, {
+        h({
           staticClass: 'flex-grow-1',
           style: color && !disabled ? { color } : {},
           props: {
@@ -340,7 +340,7 @@ export const BFormRating = /*#__PURE__*/ extend({
             full: $scopedSlots[SLOT_NAME_ICON_FULL] || this.iconFullFn
           },
           key: index
-        })
+        }, BVFormRatingStar)
       )
     }
 
@@ -360,15 +360,11 @@ export const BFormRating = /*#__PURE__*/ extend({
 
     if (this.showValue) {
       $content.push(
-        h(
-          'b',
-          {
+        h('b', toString(formattedRating), {
             staticClass: 'b-rating-value flex-grow-1',
             attrs: { 'aria-hidden': 'true' },
             key: 'value'
-          },
-          toString(formattedRating)
-        )
+          })
       )
     }
 
