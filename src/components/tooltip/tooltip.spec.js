@@ -53,9 +53,7 @@ const App = {
         },
         'text'
       ),
-      typeof this.$slots.default === `undefined` || !this.$slots.default
-        ? h(BTooltip, { props: tipProps })
-        : h(BTooltip, { props: tipProps }, this.$slots.default)
+      !(typeof this.$slots.default === `undefined` || !this.$slots.default) ? h(BTooltip, { props: tipProps }) : h(BTooltip, { props: tipProps }, this.$slots.default)
     ])
   }
 }
