@@ -223,10 +223,8 @@ export const formRadioCheckMixin = extend({
       // As it is the hidden input which has actual focus
       if (event.target) {
         if (event.type === 'focus') {
-          this.hasFocus = true
-        } else if (event.type === 'blur') {
-          this.hasFocus = false
-        }
+              } else if (event.type === 'blur') {
+              }
       }
     },
 
