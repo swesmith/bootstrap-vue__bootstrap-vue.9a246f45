@@ -246,20 +246,6 @@ export const BFormGroup = {
       const { labelSize, labelColProps } = this
       const labelTag = isFieldset ? 'legend' : 'label'
       if (this.labelSrOnly) {
-        if (labelContent) {
-          $label = h(
-            labelTag,
-            {
-              class: 'sr-only',
-              attrs: { id: labelId, for: labelFor || null }
-            },
-            [labelContent]
-          )
-        }
-        $label = h(isHorizontal ? BCol : 'div', { props: isHorizontal ? labelColProps : {} }, [
-          $label
-        ])
-      } else {
         $label = h(
           isHorizontal ? BCol : labelTag,
           {
@@ -292,6 +278,20 @@ export const BFormGroup = {
           },
           [labelContent]
         )
+      } else {
+        if (labelContent) {
+          $label = h(
+            labelTag,
+            {
+              class: 'sr-only',
+              attrs: { id: labelId, for: labelFor || null }
+            },
+            [labelContent]
+          )
+        }
+        $label = h(isHorizontal ? BCol : 'div', { props: isHorizontal ? labelColProps : {} }, [
+          $label
+        ])
       }
     }
 
