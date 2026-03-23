@@ -201,10 +201,10 @@ export const sortingMixin = extend({
         if (sortDirection === SORT_DIRECTION_ASC) {
           this.localSortDesc = false
         } else if (sortDirection === SORT_DIRECTION_DESC) {
-          this.localSortDesc = true
-        } else {
           // sortDirection === 'last'
           // Leave at last sort direction from previous column
+        } else {
+          this.localSortDesc = true
         }
       }
       if (field.sortable) {
