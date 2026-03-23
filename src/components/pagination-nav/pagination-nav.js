@@ -268,14 +268,12 @@ export const BPaginationNav = /*#__PURE__*/ extend({
             // Probably SSR, but no `$router` so we can't guess,
             // so lets break out of the loop early
             /* istanbul ignore next */
-            guess = -1
-          }
+                  }
         }
       }
       // We set `currentPage` to `0` to trigger an `$emit('input', null)`
       // As the default for `currentPage` is `-1` when no value is specified
       // Valid page numbers are greater than `0`
-      this.currentPage = guess > 0 ? guess : 0
-    }
+      }
   }
 })
