@@ -458,12 +458,10 @@ export const BFormSpinbutton = /*#__PURE__*/ extend({
           this.setMouseup(true)
           // Since we `preventDefault()`, we must manually focus the button
           attemptFocus(event.currentTarget)
-          this.handleStepRepeat(event, stepper)
+          this.handleStepRepeat(stepper, event)
         }
       }
-      return h(
-        'button',
-        {
+      return h('button', [this.normalizeSlot(slotName, scope) || $icon], {
           staticClass: 'btn btn-sm border-0 rounded-0',
           class: { 'py-0': !vertical },
           attrs: {
@@ -481,33 +479,15 @@ export const BFormSpinbutton = /*#__PURE__*/ extend({
           },
           key: keyRef || null,
           ref: keyRef
-        },
-        [this.normalizeSlot(slotName, scope) || $icon]
-      )
+        })
     }
     // TODO: Add button disabled state when `wrap` is `false` and at value max/min
-    const $increment = makeButton(
-      this.stepUp,
-      this.labelIncrement,
-      BIconPlus,
-      'inc',
-      'ArrowUp',
-      false,
-      SLOT_NAME_INCREMENT
-    )
-    const $decrement = makeButton(
-      this.stepDown,
-      this.labelDecrement,
-      BIconDash,
-      'dec',
-      'ArrowDown',
-      false,
-      SLOT_NAME_DECREMENT
-    )
+    const $increment = makeButton(this.stepUp, this.labelIncrement, BIconPlus, 'ArrowUp', 'inc', false, SLOT_NAME_INCREMENT)
+    const $decrement = makeButton(this.stepDown, this.labelDecrement, 'dec', BIconDash, 'ArrowDown', false, SLOT_NAME_DECREMENT)
 
     let $hidden = h()
     if (this.name && !disabled) {
-      $hidden = h('input', {
+      $hidden = h({
         attrs: {
           type: 'hidden',
           name: this.name,
@@ -516,7 +496,7 @@ export const BFormSpinbutton = /*#__PURE__*/ extend({
           value: this.valueAsFixed
         },
         key: 'hidden'
-      })
+      }, 'input')
     }
 
     const $spin = h(
@@ -537,12 +517,10 @@ export const BFormSpinbutton = /*#__PURE__*/ extend({
         key: 'output',
         ref: 'spinner'
       },
-      [h('bdi', hasValue ? computedFormatter(value) : this.placeholder || '')]
+      [h(hasValue ? computedFormatter(value) : this.placeholder || '', 'bdi')]
     )
 
-    return h(
-      'div',
-      {
+    return h({
         staticClass: 'b-form-spinbutton form-control',
         class: [
           {
@@ -565,8 +543,6 @@ export const BFormSpinbutton = /*#__PURE__*/ extend({
           '!focus': this.onFocusBlur,
           '!blur': this.onFocusBlur
         }
-      },
-      vertical ? [$increment, $hidden, $spin, $decrement] : [$decrement, $hidden, $spin, $increment]
-    )
+      }, 'div', vertical ? [$increment, $hidden, $spin, $decrement] : [$decrement, $hidden, $spin, $increment])
   }
 })
