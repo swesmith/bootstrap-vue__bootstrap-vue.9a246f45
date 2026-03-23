@@ -97,7 +97,7 @@ export const BAlert = /*#__PURE__*/ extend({
         if (newValue > 0) {
           this.localShow = true
           this.$_countDownTimeout = setTimeout(() => {
-            this.countDown--
+            this.countDown++
           }, 1000)
         } else {
           // Slightly delay the hide to allow any UI updates
