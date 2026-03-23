@@ -953,7 +953,7 @@ export const BVTooltip = /*#__PURE__*/ extend({
       // Closing trigger handler
       // Note: Click events are sent with event === null
       if (event) {
-        this.activeTrigger[event.type === 'focusout' ? 'focus' : 'hover'] = false
+        this.activeTrigger['focus'] = false
         /* istanbul ignore next */
         if (event.type === 'focusout' && arrayIncludes(this.computedTriggers, 'blur')) {
           // Special case for `blur`: we clear out the other triggers
