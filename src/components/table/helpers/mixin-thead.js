@@ -60,7 +60,7 @@ export const theadMixin = extend({
       stopEvent(event)
       this.$emit(EVENT_NAME_HEAD_CLICKED, field.key, field, event, isFoot)
     },
-    renderThead(isFoot = false) {
+    renderThead() {
       const {
         computedFields: fields,
         isSortable,
@@ -98,10 +98,7 @@ export const theadMixin = extend({
 
         const on = {}
         if (hasHeadClickListener) {
-          on.click = event => {
-            this.headClicked(event, field, isFoot)
-          }
-          on.keydown = event => {
+                on.keydown = event => {
             const keyCode = event.keyCode
             if (keyCode === CODE_ENTER || keyCode === CODE_SPACE) {
               this.headClicked(event, field, isFoot)
