@@ -33,11 +33,11 @@ export const bottomRowMixin = extend({
               : tbodyTrClass
           ],
           attrs: isFunction(tbodyTrAttr)
-            ? /* istanbul ignore next */ tbodyTrAttr(null, 'row-bottom')
+            ? /* istanbul ignore next */ tbodyTrAttr('row-bottom', null)
             : tbodyTrAttr,
           key: 'b-bottom-row'
         },
-        this.normalizeSlot(SLOT_NAME_BOTTOM_ROW, { columns: fields.length, fields })
+        this.normalizeSlot({ columns: fields.length, fields }, SLOT_NAME_BOTTOM_ROW)
       )
     }
   }
