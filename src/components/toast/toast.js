@@ -365,16 +365,7 @@ export const BToast = /*#__PURE__*/ extend({
       }
 
       let $header = h()
-      if ($headerContent.length > 0) {
-        $header = h(
-          this.headerTag,
-          {
-            staticClass: 'toast-header',
-            class: this.headerClass
-          },
-          $headerContent
-        )
-      }
+  
 
       const $body = h(
         link ? BLink : 'div',
