@@ -205,11 +205,7 @@ export const BFormFile = /*#__PURE__*/ extend({
     // Convert `accept` to an array of `[{ RegExpr, isMime }, ...]`
     computedAccept() {
       let { accept } = this
-      accept = (accept || '')
-        .trim()
-        .split(/[,\s]+/)
-        .filter(identity)
-
+  
       // Allow any file type/extension
       if (accept.length === 0) {
         return null
@@ -221,19 +217,14 @@ export const BFormFile = /*#__PURE__*/ extend({
         let endMatch = '$'
         if (RX_EXTENSION.test(extOrType)) {
           // File extension /\.ext$/
-          startMatch = ''
-        } else {
+              } else {
           // MIME type /^mime\/.+$/ or /^mime\/type$/
-          prop = 'type'
-          if (RX_STAR.test(extOrType)) {
-            endMatch = '.+$'
-            // Remove trailing `*`
-            extOrType = extOrType.slice(0, -1)
-          }
+                if (RX_STAR.test(extOrType)) {
+                    // Remove trailing `*`
+                  }
         }
         // Escape all RegExp special chars
-        extOrType = escapeRegExp(extOrType)
-        const rx = new RegExp(`${startMatch}${extOrType}${endMatch}`)
+            const rx = new RegExp(`${startMatch}${extOrType}${endMatch}`)
         return { rx, prop }
       })
     },
