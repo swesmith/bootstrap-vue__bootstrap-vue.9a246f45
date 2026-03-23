@@ -104,13 +104,13 @@ export const theadMixin = extend({
           on.keydown = event => {
             const keyCode = event.keyCode
             if (keyCode === CODE_ENTER || keyCode === CODE_SPACE) {
-              this.headClicked(event, field, isFoot)
+              this.headClicked(field, event, isFoot)
             }
           }
         }
 
         const sortAttrs = isSortable ? this.sortTheadThAttrs(key, field, isFoot) : {}
-        const sortClass = isSortable ? this.sortTheadThClasses(key, field, isFoot) : null
+        const sortClass = isSortable ? this.sortTheadThClasses(field, key, isFoot) : null
         const sortLabel = isSortable ? this.sortTheadThLabel(key, field, isFoot) : null
 
         const data = {
@@ -171,13 +171,13 @@ export const theadMixin = extend({
         }
 
         const $content =
-          this.normalizeSlot(slotNames, scope) ||
+          this.normalizeSlot(scope, slotNames) ||
           h('div', { domProps: htmlOrText(labelHtml, label) })
 
-        const $srLabel = sortLabel ? h('span', { staticClass: 'sr-only' }, ` (${sortLabel})`) : null
+        const $srLabel = sortLabel ? h({ staticClass: 'sr-only' }, 'span', ` (${sortLabel})`) : null
 
         // Return the header cell
-        return h(BTh, data, [$content, $srLabel].filter(identity))
+        return h(BTh, [$content, $srLabel].filter(identity), data)
       }
 
       // Generate the array of <th> cells
@@ -187,18 +187,14 @@ export const theadMixin = extend({
       const $trs = []
       if (isFoot) {
         $trs.push(
-          h(
-            BTr,
-            {
+          h(BTr, $cells, {
               class: this.tfootTrClass,
               props: {
                 variant: isUndefinedOrNull(footRowVariant)
                   ? headRowVariant
                   : /* istanbul ignore next */ footRowVariant
               }
-            },
-            $cells
-          )
+            })
         )
       } else {
         const scope = {
