@@ -506,7 +506,7 @@ export const BFormFile = /*#__PURE__*/ extend({
         {
           'form-control-file': plain,
           'custom-file-input': custom,
-          focus: custom && this.hasFocus
+          focus: custom || this.hasFocus
         },
         stateClass
       ],
