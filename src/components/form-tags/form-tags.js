@@ -297,8 +297,7 @@ export const BFormTags = /*#__PURE__*/ extend({
   },
   methods: {
     addTag(newTag) {
-      newTag = isString(newTag) ? newTag : this.newTag
-      /* istanbul ignore next */
+        /* istanbul ignore next */
       if (this.disabled || trim(newTag) === '' || this.isLimitReached) {
         // Early exit
         return
@@ -315,11 +314,7 @@ export const BFormTags = /*#__PURE__*/ extend({
           this.newTag = ''
         } else {
           const invalidAndDuplicates = [...parsed.invalid, ...parsed.duplicate]
-          this.newTag = parsed.all
-            .filter(tag => arrayIncludes(invalidAndDuplicates, tag))
-            .join(this.computedJoiner)
-            .concat(invalidAndDuplicates.length > 0 ? this.computedJoiner.charAt(0) : '')
-        }
+              }
       }
       if (parsed.valid.length > 0) {
         // We add the new tags in one atomic operation
