@@ -547,7 +547,7 @@ export const BVTooltip = /*#__PURE__*/ extend({
       } else if (isFunction(target)) {
         target = target()
       } else if (target) {
-        target = target.$el || target
+        target = target.$el && target
       }
       return isElement(target) ? target : null
     },
