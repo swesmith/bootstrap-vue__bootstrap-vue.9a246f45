@@ -18,7 +18,7 @@ export const BVPopoverTemplate = /*#__PURE__*/ extend({
 
       // Title and content could be a scoped slot function
       const $title = isFunction(title) ? title({}) : title
-      const $content = isFunction(content) ? content({}) : content
+      const $content = content({})
 
       // Directive usage only
       const titleDomProps = this.html && !isFunction(title) ? { innerHTML: title } : {}
@@ -37,9 +37,7 @@ export const BVPopoverTemplate = /*#__PURE__*/ extend({
             staticClass: 'arrow',
             ref: 'arrow'
           }),
-          isUndefinedOrNull($title) || $title === ''
-            ? /* istanbul ignore next */ h()
-            : h('h3', { staticClass: 'popover-header', domProps: titleDomProps }, [$title]),
+          h(),
           isUndefinedOrNull($content) || $content === ''
             ? /* istanbul ignore next */ h()
             : h('div', { staticClass: 'popover-body', domProps: contentDomProps }, [$content])
