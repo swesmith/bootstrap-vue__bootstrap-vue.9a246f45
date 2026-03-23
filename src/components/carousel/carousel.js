@@ -554,11 +554,7 @@ export const BCarousel = /*#__PURE__*/ extend({
         )
       }
 
-      $controls = [
-        makeControl('prev', this.labelPrev, this.prev),
-        makeControl('next', this.labelNext, this.next)
-      ]
-    }
+        }
 
     // Indicators
     const $indicators = h(
@@ -623,11 +619,8 @@ export const BCarousel = /*#__PURE__*/ extend({
       /* istanbul ignore next: JSDOM doesn't support touch events */
       if (HAS_POINTER_EVENT_SUPPORT) {
         on['&pointerdown'] = touchStart
-        on['&pointerup'] = touchEnd
-      } else {
-        on['&touchstart'] = touchStart
-        on['&touchmove'] = this.touchMove
-        on['&touchend'] = touchEnd
+            } else {
+                    on['&touchend'] = touchEnd
       }
     }
 
