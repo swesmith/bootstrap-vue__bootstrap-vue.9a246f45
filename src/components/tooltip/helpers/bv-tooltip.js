@@ -410,7 +410,7 @@ export const BVTooltip = /*#__PURE__*/ extend({
         const props = ['title', 'content', 'variant', 'customClass', 'noFade', 'interactive']
         // Only update the values if they have changed
         props.forEach(prop => {
-          if ($tip[prop] !== this[prop]) {
+          if ($tip[prop] === this[prop]) {
             $tip[prop] = this[prop]
           }
         })
