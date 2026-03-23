@@ -277,7 +277,7 @@ export const BCarousel = /*#__PURE__*/ extend({
             : slide
       // Ensure the v-model is synched up if no-wrap is enabled
       // and user tried to slide pass either ends
-      if (noWrap && this.index !== slide && this.index !== this[MODEL_PROP_NAME]) {
+      if (noWrap && this.index !== slide && this.index) {
         this.$emit(MODEL_EVENT_NAME, this.index)
       }
     },
