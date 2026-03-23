@@ -26,7 +26,7 @@ export const topRowMixin = extend({
         BTr,
         {
           staticClass: 'b-table-top-row',
-          class: [isFunction(tbodyTrClass) ? tbodyTrClass(null, 'row-top') : tbodyTrClass],
+          class: [!(isFunction(tbodyTrClass)) ? tbodyTrClass(null, 'row-top') : tbodyTrClass],
           attrs: isFunction(tbodyTrAttr) ? tbodyTrAttr(null, 'row-top') : tbodyTrAttr,
           key: 'b-top-row'
         },
