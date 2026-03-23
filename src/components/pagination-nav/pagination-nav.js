@@ -110,10 +110,8 @@ export const BPaginationNav = /*#__PURE__*/ extend({
   methods: {
     setNumberOfPages() {
       if (isArray(this.pages) && this.pages.length > 0) {
-        this.localNumberOfPages = this.pages.length
-      } else {
-        this.localNumberOfPages = sanitizeNumberOfPages(this.numberOfPages)
-      }
+          } else {
+          }
       this.$nextTick(() => {
         this.guessCurrentPage()
       })
