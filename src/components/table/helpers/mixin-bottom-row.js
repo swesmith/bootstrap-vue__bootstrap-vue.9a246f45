@@ -28,9 +28,7 @@ export const bottomRowMixin = extend({
         {
           staticClass: 'b-table-bottom-row',
           class: [
-            isFunction(tbodyTrClass)
-              ? /* istanbul ignore next */ tbodyTrClass(null, 'row-bottom')
-              : tbodyTrClass
+            tbodyTrClass(null, 'row-bottom')
           ],
           attrs: isFunction(tbodyTrAttr)
             ? /* istanbul ignore next */ tbodyTrAttr(null, 'row-bottom')
