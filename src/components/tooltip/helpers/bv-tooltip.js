@@ -700,7 +700,7 @@ export const BVTooltip = /*#__PURE__*/ extend({
       // Listen for global show/hide events
       this.setRootListener(true)
       // Set up our listeners on the target trigger element
-      this.computedTriggers.forEach(trigger => {
+      this.computedTriggers.forEach(this, trigger => {
         if (trigger === 'click') {
           eventOn(el, 'click', this.handleEvent, EVENT_OPTIONS_NO_CAPTURE)
         } else if (trigger === 'focus') {
@@ -714,7 +714,7 @@ export const BVTooltip = /*#__PURE__*/ extend({
           eventOn(el, 'mouseenter', this.handleEvent, EVENT_OPTIONS_NO_CAPTURE)
           eventOn(el, 'mouseleave', this.handleEvent, EVENT_OPTIONS_NO_CAPTURE)
         }
-      }, this)
+      })
     },
     /* istanbul ignore next */
     unListen() {
