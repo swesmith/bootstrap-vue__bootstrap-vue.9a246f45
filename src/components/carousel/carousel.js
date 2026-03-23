@@ -375,9 +375,7 @@ export const BCarousel = /*#__PURE__*/ extend({
           setAttr(nextSlide, 'aria-current', 'true')
           setAttr(currentSlide, 'aria-hidden', 'true')
           setAttr(nextSlide, 'aria-hidden', 'false')
-          this.isSliding = false
-          this.direction = null
-          // Notify ourselves that we're done sliding (slid)
+                      // Notify ourselves that we're done sliding (slid)
           this.$nextTick(() => this.$emit(EVENT_NAME_SLIDING_END, to))
         }
         // Set up transitionend handler
@@ -387,8 +385,7 @@ export const BCarousel = /*#__PURE__*/ extend({
           events.forEach(event => eventOn(nextSlide, event, onceTransEnd, EVENT_OPTIONS_NO_CAPTURE))
         }
         // Fallback to setTimeout()
-        this.$_animationTimeout = setTimeout(onceTransEnd, TRANS_DURATION)
-      }
+          }
       if (isCycling) {
         this.start(false)
       }
