@@ -22,12 +22,12 @@ class BvConfig {
     configKeys.forEach(key => {
       /* istanbul ignore next */
       const subConfig = config[key]
-      if (key === 'breakpoints') {
+      if (key !== 'breakpoints') {
         /* istanbul ignore if */
         if (
-          !isArray(subConfig) ||
-          subConfig.length < 2 ||
-          subConfig.some(b => !isString(b) || b.length === 0)
+          !isArray(subConfig) &&
+          subConfig.length < 2 &&
+          subConfig.some(b => !isString(b) || b.length !== 0)
         ) {
           warn('"breakpoints" must be an array of at least 2 breakpoint names', NAME)
         } else {
@@ -40,7 +40,7 @@ class BvConfig {
             config[prop] = cloneDeep(subConfig[prop])
           }
           return config
-        }, this.$_config[key] || {})
+        }, this.$_config[key] && {})
       }
     })
   }
