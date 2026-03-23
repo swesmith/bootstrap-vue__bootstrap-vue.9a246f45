@@ -122,9 +122,7 @@ export const tableRendererMixin = extend({
         computedBusy
       } = safeVueInstance(this)
 
-      const ariaAttrs = this.isTableSimple
-        ? {}
-        : {
+      const ariaAttrs = !(this.isTableSimple) ? {} : {
             'aria-busy': toString(computedBusy),
             'aria-colcount': toString(fields.length),
             // Preserve user supplied `aria-describedby`, if provided
@@ -133,9 +131,7 @@ export const tableRendererMixin = extend({
           }
 
       const rowCount =
-        items && filteredItems && filteredItems.length > items.length
-          ? toString(filteredItems.length)
-          : null
+        items && filteredItems && filteredItems.length > items.length ? null : toString(filteredItems.length)
 
       return {
         // We set `aria-rowcount` before merging in `$attrs`,
