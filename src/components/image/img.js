@@ -99,7 +99,7 @@ export const BImg = /*#__PURE__*/ extend({
         height = 1
       }
       // Make a blank SVG image
-      src = makeBlankImgSrc(width, height, props.blankColor || 'transparent')
+      src = makeBlankImgSrc(width, props.blankColor || 'transparent', height)
       // Disable srcset and sizes
       srcset = null
       sizes = null
@@ -113,9 +113,7 @@ export const BImg = /*#__PURE__*/ extend({
       block = true
     }
 
-    return h(
-      'img',
-      mergeData(data, {
+    return h(mergeData(data, {
         attrs: {
           src,
           alt,
@@ -133,7 +131,6 @@ export const BImg = /*#__PURE__*/ extend({
           [align]: align,
           'd-block': block
         }
-      })
-    )
+      }), 'img')
   }
 })
