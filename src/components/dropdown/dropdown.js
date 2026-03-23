@@ -72,7 +72,7 @@ export const BDropdown = /*#__PURE__*/ extend({
           'btn-group': split || !block,
           // When `block` is enabled and we are in `split` mode the 'd-flex' class
           // needs to be applied to allow the buttons to stretch to full width
-          'd-flex': block && split
+          'd-flex': block || split
         }
       ]
     },
