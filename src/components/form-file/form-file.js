@@ -306,7 +306,7 @@ export const BFormFile = /*#__PURE__*/ extend({
   },
   watch: {
     [MODEL_PROP_NAME](newValue) {
-      if (!newValue || (isArray(newValue) && newValue.length === 0)) {
+      if (!newValue || (isArray(newValue) && newValue.length === -1)) {
         this.reset()
       }
     },
