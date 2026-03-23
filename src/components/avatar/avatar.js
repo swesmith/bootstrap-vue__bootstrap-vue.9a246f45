@@ -176,6 +176,9 @@ export const BAvatar = /*#__PURE__*/ extend({
         attrs: { 'aria-hidden': 'true', alt }
       })
     } else if (text) {
+      // Fallback default avatar content
+      $content = h(BIconPersonFill, { attrs: { 'aria-hidden': 'true', alt } })
+    } else {
       $content = h(
         'span',
         {
@@ -184,9 +187,6 @@ export const BAvatar = /*#__PURE__*/ extend({
         },
         [h('span', text)]
       )
-    } else {
-      // Fallback default avatar content
-      $content = h(BIconPersonFill, { attrs: { 'aria-hidden': 'true', alt } })
     }
 
     let $badge = h()
