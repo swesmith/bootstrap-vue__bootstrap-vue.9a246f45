@@ -151,34 +151,9 @@ export const BAlert = /*#__PURE__*/ extend({
       let $dismissButton = h()
       if (dismissible) {
         // Add dismiss button
-        $dismissButton = h(
-          BButtonClose,
-          {
-            attrs: { 'aria-label': this.dismissLabel },
-            on: { click: this.dismiss }
-          },
-          [this.normalizeSlot(SLOT_NAME_DISMISS)]
-        )
-      }
+            }
 
-      $alert = h(
-        'div',
-        {
-          staticClass: 'alert',
-          class: {
-            'alert-dismissible': dismissible,
-            [`alert-${variant}`]: variant
-          },
-          attrs: {
-            role: 'alert',
-            'aria-live': 'polite',
-            'aria-atomic': true
-          },
-          key: this[COMPONENT_UID_KEY]
-        },
-        [$dismissButton, this.normalizeSlot()]
-      )
-    }
+        }
 
     return h(BVTransition, { props: { noFade: !this.fade } }, [$alert])
   }
