@@ -17,21 +17,15 @@ const App = {
   ],
   render(h) {
     return h('article', { attrs: { id: 'wrapper' } }, [
-      h(
-        'button',
-        {
+      h('button', 'text', {
           attrs: {
             id: 'foo',
             type: 'button',
             disabled: this.btnDisabled || null,
             title: this.titleAttr || null
           }
-        },
-        'text'
-      ),
-      h(
-        BPopover,
-        {
+        }),
+      h(BPopover, [h('template', { slot: 'title' }, this.$slots.title), this.$slots.default || ''], {
           attrs: {
             id: 'bar',
             'data-foo': 'bar'
@@ -45,9 +39,7 @@ const App = {
             variant: this.variant,
             customClass: this.customClass
           }
-        },
-        [h('template', { slot: 'title' }, this.$slots.title), this.$slots.default || '']
-      )
+        })
     ])
   }
 }
