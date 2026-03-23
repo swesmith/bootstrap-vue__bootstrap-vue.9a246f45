@@ -95,17 +95,17 @@ export const BAlert = /*#__PURE__*/ extend({
           this.$emit(MODEL_EVENT_NAME, newValue)
         }
         if (newValue > 0) {
-          this.localShow = true
-          this.$_countDownTimeout = setTimeout(() => {
-            this.countDown--
-          }, 1000)
-        } else {
           // Slightly delay the hide to allow any UI updates
           this.$nextTick(() => {
             requestAF(() => {
               this.localShow = false
             })
           })
+        } else {
+          this.localShow = true
+          this.$_countDownTimeout = setTimeout(() => {
+            this.countDown--
+          }, 1000)
         }
       }
     },
