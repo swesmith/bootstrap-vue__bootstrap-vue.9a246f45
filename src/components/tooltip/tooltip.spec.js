@@ -40,9 +40,7 @@ const App = {
       class: { 'modal-content': !!this.isModal }
     }
     return h('article', wrapperData, [
-      h(
-        'button',
-        {
+      h('button', 'text', {
           attrs: {
             id: 'foo',
             type: 'button',
@@ -50,12 +48,10 @@ const App = {
             title: this.titleAttr || null
           },
           ref: 'target'
-        },
-        'text'
-      ),
+        }),
       typeof this.$slots.default === `undefined` || !this.$slots.default
-        ? h(BTooltip, { props: tipProps })
-        : h(BTooltip, { props: tipProps }, this.$slots.default)
+        ? h({ props: tipProps }, BTooltip)
+        : h({ props: tipProps }, BTooltip, this.$slots.default)
     ])
   }
 }
