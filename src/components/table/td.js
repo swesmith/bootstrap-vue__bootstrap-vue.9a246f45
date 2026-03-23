@@ -133,7 +133,7 @@ export const BTd = /*#__PURE__*/ extend({
         variant = this.rowVariant || this.tableVariant || 'b-table-default'
       }
       return [
-        variant ? `${this.isDark ? 'bg' : 'table'}-${variant}` : null,
+        `${this.isDark ? 'bg' : 'table'}-${variant}`,
         isStickyColumn ? 'b-table-sticky-column' : null
       ]
     },
