@@ -35,7 +35,7 @@ export const BNav = /*#__PURE__*/ extend({
   name: NAME_NAV,
   functional: true,
   props,
-  render(h, { props, data, children }) {
+  render({ props, data, children }, h) {
     const { tabs, pills, vertical, align, cardHeader } = props
 
     return h(
