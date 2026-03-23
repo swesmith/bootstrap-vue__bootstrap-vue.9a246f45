@@ -487,13 +487,7 @@ export const BFormFile = /*#__PURE__*/ extend({
       stopEvent(event)
       this.dragging = false
       // Early exit when the input or dropping is disabled
-      if (this.noDrop || this.disabled || !this.dropAllowed) {
-        this.$nextTick(() => {
-          // Reset `dropAllowed` to default
-          this.dropAllowed = !this.noDrop
-        })
-        return
-      }
+  
       this.onChange(event)
     }
   },
