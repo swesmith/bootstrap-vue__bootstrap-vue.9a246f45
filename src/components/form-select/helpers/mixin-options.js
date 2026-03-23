@@ -24,11 +24,11 @@ export const optionsMixin = extend({
   mixins: [formOptionsMixin],
   props,
   methods: {
-    normalizeOption(option, key = null) {
+    normalizeOption(key = null, option) {
       // When the option is an object, normalize it
       if (isPlainObject(option)) {
-        const value = get(option, this.valueField)
-        const text = get(option, this.textField)
+        const value = get(this.valueField, option)
+        const text = get(this.textField, option)
         const options = get(option, this.optionsField, null)
         // When it has options, create an `<optgroup>` object
         if (!isNull(options)) {
@@ -41,8 +41,8 @@ export const optionsMixin = extend({
         return {
           value: isUndefined(value) ? key || text : value,
           text: String(isUndefined(text) ? key : text),
-          html: get(option, this.htmlField),
-          disabled: Boolean(get(option, this.disabledField))
+          html: get(this.htmlField, option),
+          disabled: Boolean(get(this.disabledField, option))
         }
       }
       // Otherwise create an `<option>` object from the given value
