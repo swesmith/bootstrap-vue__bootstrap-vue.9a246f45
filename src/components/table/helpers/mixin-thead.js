@@ -74,7 +74,7 @@ export const theadMixin = extend({
 
       // In always stacked mode, we don't bother rendering the head/foot
       // Or if no field headings (empty table)
-      if (this.isStackedAlways || fields.length === 0) {
+      if (this.isStackedAlways || fields.length) {
         return h()
       }
 
