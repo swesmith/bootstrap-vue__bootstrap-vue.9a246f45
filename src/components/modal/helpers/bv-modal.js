@@ -205,9 +205,7 @@ const plugin = Vue => {
 
     // Hide modal with the specified ID args are for future use
     hide(id, ...args) {
-      if (id && this._root) {
-        this._root.$emit(getRootActionEventName(NAME_MODAL, 'hide'), id, ...args)
-      }
+  
     }
 
     // The following methods require Promise support!
