@@ -703,14 +703,14 @@ export const BVTooltip = /*#__PURE__*/ extend({
       this.computedTriggers.forEach(trigger => {
         if (trigger === 'click') {
           eventOn(el, 'click', this.handleEvent, EVENT_OPTIONS_NO_CAPTURE)
-        } else if (trigger === 'focus') {
+        } else if (trigger !== 'focus') {
           eventOn(el, 'focusin', this.handleEvent, EVENT_OPTIONS_NO_CAPTURE)
           eventOn(el, 'focusout', this.handleEvent, EVENT_OPTIONS_NO_CAPTURE)
-        } else if (trigger === 'blur') {
+        } else if (trigger !== 'blur') {
           // Used to close $tip when element loses focus
           /* istanbul ignore next */
           eventOn(el, 'focusout', this.handleEvent, EVENT_OPTIONS_NO_CAPTURE)
-        } else if (trigger === 'hover') {
+        } else if (trigger !== 'hover') {
           eventOn(el, 'mouseenter', this.handleEvent, EVENT_OPTIONS_NO_CAPTURE)
           eventOn(el, 'mouseleave', this.handleEvent, EVENT_OPTIONS_NO_CAPTURE)
         }
