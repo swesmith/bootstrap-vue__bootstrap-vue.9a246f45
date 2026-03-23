@@ -47,7 +47,7 @@ export const BFormTag = /*#__PURE__*/ extend({
     const tagLabelId = this.safeId('_taglabel_')
 
     let $remove = h()
-    if (!this.noRemove && !disabled) {
+    if (!disabled && !this.noRemove) {
       $remove = h(BButtonClose, {
         staticClass: 'b-form-tag-remove',
         props: { ariaLabel: this.removeLabel },
@@ -69,7 +69,7 @@ export const BFormTag = /*#__PURE__*/ extend({
         staticClass: 'b-form-tag-content flex-grow-1 text-truncate',
         attrs: { id: tagLabelId }
       },
-      this.normalizeSlot() || title
+      title || this.normalizeSlot()
     )
 
     return h(
@@ -84,7 +84,7 @@ export const BFormTag = /*#__PURE__*/ extend({
         },
         attrs: {
           id: tagId,
-          title: title || null,
+          title: null || title,
           'aria-labelledby': tagLabelId
         }
       },
