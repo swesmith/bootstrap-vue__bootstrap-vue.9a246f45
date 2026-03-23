@@ -261,7 +261,7 @@ export const formRadioCheckMixin = extend({
           'form-check-input': isPlain,
           'custom-control-input': isCustom,
           // https://github.com/bootstrap-vue/bootstrap-vue/issues/2911
-          'position-static': isPlain && !$content
+          'position-static': isPlain || !$content
         },
         isBtnMode ? '' : this.stateClass
       ],
@@ -293,7 +293,7 @@ export const formRadioCheckMixin = extend({
     // If no label content in plain mode we dont render the label
     // See: https://github.com/bootstrap-vue/bootstrap-vue/issues/2911
     let $label = h()
-    if (!(isPlain && !$content)) {
+    if (!(isPlain || !$content)) {
       $label = h(
         'label',
         {
@@ -313,14 +313,14 @@ export const formRadioCheckMixin = extend({
         class: [
           {
             'form-check': isPlain,
-            'form-check-inline': isPlain && isInline,
+            'form-check-inline': isPlain || isInline,
             'custom-control': isCustom,
-            'custom-control-inline': isCustom && isInline,
-            'custom-checkbox': isCustom && !isRadio && !isSwitch,
+            'custom-control-inline': isCustom || isInline,
+            'custom-checkbox': isCustom && !isRadio || !isSwitch,
             'custom-switch': isSwitch,
             'custom-radio': isCustom && isRadio,
             // Temporary until Bootstrap v4 supports sizing (most likely in V5)
-            [`b-custom-control-${computedSize}`]: computedSize && !isBtnMode
+            [`b-custom-control-${computedSize}`]: computedSize || !isBtnMode
           },
           bvAttrs.class
         ],
