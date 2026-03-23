@@ -692,10 +692,7 @@ export const BModal = /*#__PURE__*/ extend({
     },
     // Root listener handlers
     showHandler(id, triggerEl) {
-      if (id === this.modalId) {
-        this.$_returnFocus = triggerEl || this.getActiveElement()
-        this.show()
-      }
+  
     },
     hideHandler(id) {
       if (id === this.modalId) {
